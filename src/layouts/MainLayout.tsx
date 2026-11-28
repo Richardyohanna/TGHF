@@ -2,6 +2,8 @@
 import type { ReactNode } from "react";
 import Navbar from "../components/Navbar";
 import StickyNav from "../components/StickyNav";
+import FloatingDonateButton from "../components/FloatingDonateButton";
+import Footer from "../components/Footer";
 
 const MainLayout = ({ children }: { children: ReactNode }) => {
     return (
@@ -10,7 +12,8 @@ const MainLayout = ({ children }: { children: ReactNode }) => {
             <StickyNav />
 
             {children}
-
+            <FloatingDonateButton />
+            <Footer />
         </div>
     )
 }

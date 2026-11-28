@@ -1,105 +1,124 @@
+import { useRef } from "react";
 import { ArrowRight } from "lucide-react";
+import { motion, useInView, useReducedMotion } from "framer-motion";
+import { Link } from "react-router-dom";
+import Reveal from "../components/Reveal";
+import ScrollParallaxImage from "../components/ScrollParallaxImage";
 
-import educationImage from "../assets/42.jpeg";
-import farmingImage from "../assets/ai bake.jpeg";
-import feedingImage from "../assets/vegetables AI.jpeg";
+import { programmes } from "../programmes";
 
-const programmes = [
-  {
-    id: "farm-to-school",
-    title: "From Farm to School: Feed a Child",
-    description:
-      "We connect farmers and food businesses with organisations caring for children, helping fresh produce and other food reach community kitchens. We also help find ways for surplus produce to reach kitchens that can use it.",
-    image: feedingImage,
-    imageAlt: "A schoolgirl holding a bowl of food with classmates behind her",
-    imagePosition: "object-[center_48%]",
+const cardVariants = {
+  hidden: { opacity: 0, y: 18 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.5, ease: "easeOut" as const },
   },
-  {
-    id: "back-to-school",
-    title: "Back-to-School Support",
-    description:
-      "Our back-to-school fundraising brings community partners and supporters together to help children at RACO access the support they need for school.",
-    image: educationImage,
-    imageAlt: "A teacher reading with children gathered around a book",
-    imagePosition: "object-[center_42%]",
-  },
-  {
-    id: "women-girls-skills",
-    title: "Women and Girls Skills Development",
-    description:
-      "With partners including Project 100, we create practical training opportunities, including catering skills development for women.",
-    image: farmingImage,
-    imageAlt: "Foundation team members speaking with a farmer in a field",
-    imagePosition: "object-[center_45%]",
-  },
-];
+};
 
-const OurProgrammes = () => (
-  <section
-    id="programmes"
-    aria-labelledby="programmes-heading"
-    className="scroll-mt-12 bg-primary-blue px-5 py-16 sm:px-8 sm:py-20 lg:px-12 lg:py-20"
-  >
-    <div className="mx-auto max-w-7xl">
-      <header className="mx-auto mb-10 max-w-3xl text-center sm:mb-14">
-        <h2
-          id="programmes-heading"
-          className=" text-2xl font-bold uppercase leading-tight text-white sm:text-3xl lg:text-4xl"
+const OurProgrammes = ({ isPage = false }: { isPage?: boolean }) => {
+  const gridRef = useRef<HTMLDivElement>(null);
+  const reduceMotion = useReducedMotion();
+  const gridInView = useInView(gridRef, { once: false, amount: 0.12 });
+
+  return (
+    <section
+      id={isPage ? "programmes-page" : "programmes"}
+      aria-labelledby="programmes-heading"
+      className="scroll-mt-12 bg-primary-blue px-5 py-16 sm:px-8 sm:py-20 lg:px-12 lg:py-20"
+    >
+      <div className="mx-auto max-w-7xl">
+        <Reveal>
+          <header className="mx-auto mb-10 max-w-3xl text-center sm:mb-14">
+            <h2
+              id="programmes-heading"
+              className="text-2xl font-bold uppercase leading-tight text-white sm:text-3xl lg:text-4xl"
+            >
+              {isPage ? "Our Programmes" : "What We Do"}
+            </h2>
+            <p className="mt-5 text-base leading-relaxed text-white sm:text-lg">
+              Starting with what communities say they need, we bring partners
+              together to improve children&apos;s access to nutritious food,
+              support their education and create practical skills opportunities
+              for women and girls.
+            </p>
+          </header>
+        </Reveal>
+
+        <motion.div
+          ref={gridRef}
+          className="grid grid-cols-1 gap-6 sm:gap-8 md:grid-cols-2 lg:grid-cols-3"
+          variants={{
+            hidden: {},
+            visible: { transition: { staggerChildren: 0.12 } },
+          }}
+          initial={reduceMotion ? false : "hidden"}
+          animate={reduceMotion || gridInView ? "visible" : "hidden"}
         >
-          What We Do
-        </h2>
-
-        <p className="mt-5 text-base leading-relaxed text-white sm:text-lg">
-          Starting with what communities say they need, we bring partners
-          together to improve children&apos;s access to nutritious food, support
-          their education and create practical skills opportunities for women
-          and girls.
-        </p>
-      </header>
-
-      <div className="grid grid-cols-1 gap-6 sm:gap-8 md:grid-cols-2 lg:grid-cols-3">
-        {programmes.map((programme) => (
-          <article
-            id={programme.id}
-            key={programme.id}
-            className="group flex h-full flex-col overflow-hiddenbg-white bg-white shadow-lg transition duration-300 hover:-translate-y-1 hover:shadow-2xl motion-reduce:transform-none motion-reduce:transition-none md:last:col-span-2 md:last:mx-auto md:last:w-[calc(50%-1rem)] lg:last:col-span-1 lg:last:mx-0 lg:last:w-auto"
-          >
-            <div className="relative aspect-[16/10] overflow-hidden bg-slate-100">
-              <img
-                src={programme.image}
-                alt={programme.imageAlt}
-                loading="lazy"
-                className={`h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.035] motion-reduce:transition-none ${programme.imagePosition}`}
-              />
-            </div>
-            <div className="flex flex-1 flex-col p-6 sm:p-7">
-              <span
-                aria-hidden="true"
-                className="mb-4 h-1 w-10 rounded-full bg-primary-blue"
-              />
-              <h3 className="text-xl font-bold leading-snug text-[#0d1b4c] sm:text-2xl">
-                {programme.title}
-              </h3>
-              <p className="mt-3 flex-1 leading-relaxed text-slate-600">
-                {programme.description}
-              </p>
-              <a
-                href={`#${programme.id}`}
-                className="mt-6 inline-flex min-h-11 w-fit items-center gap-2 font-semibold text-primary-blue transition-colors hover:text-primary-green focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-blue"
-              >
-                Learn More
-                <ArrowRight
-                  size={17}
-                  aria-hidden="true"
-                  className="transition-transform group-hover:translate-x-1 motion-reduce:transition-none"
+          {programmes.map((programme) => (
+            <motion.article
+              id={programme.id}
+              key={programme.id}
+              variants={cardVariants}
+              whileHover={reduceMotion ? undefined : { y: -4 }}
+              whileTap={reduceMotion ? undefined : { scale: 0.99 }}
+              className="group flex h-full scroll-mt-20 flex-col overflow-hidden rounded-2xl bg-white shadow-lg transition-shadow duration-300 hover:shadow-2xl motion-reduce:transform-none motion-reduce:transition-none md:last:col-span-2 md:last:mx-auto md:last:w-[calc(50%-1rem)] lg:last:col-span-1 lg:last:mx-0 lg:last:w-auto"
+            >
+              <div className="relative aspect-[16/10] overflow-hidden rounded-t-2xl bg-slate-100">
+                <ScrollParallaxImage
+                  src={programme.image}
+                  alt={programme.imageAlt}
+                  objectPosition={programme.imagePosition}
+                  className="h-full w-full scale-[1.08] object-cover transition-transform duration-500 group-hover:scale-[1.12] motion-reduce:transition-none"
                 />
-              </a>
-            </div>
-          </article>
-        ))}
+              </div>
+              <div className="flex flex-1 flex-col p-6 sm:p-7">
+                <span
+                  aria-hidden="true"
+                  className="mb-4 h-1 w-10 rounded-full bg-primary-blue"
+                />
+                <h3 className="text-xl font-bold leading-snug text-[#0d1b4c] sm:text-2xl">
+                  {programme.title}
+                </h3>
+                <p className="mt-3 flex-1 leading-relaxed text-slate-600">
+                  {programme.description}
+                </p>
+                {!isPage && (
+                  <Link
+                    to={`/programmes#${programme.id}`}
+                    className="mt-6 inline-flex min-h-11 w-fit items-center gap-2 font-semibold text-primary-blue transition-colors hover:text-primary-green focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-blue"
+                  >
+                    Learn More
+                    <ArrowRight
+                      size={17}
+                      aria-hidden="true"
+                      className="transition-transform group-hover:translate-x-1 motion-reduce:transition-none"
+                    />
+                  </Link>
+                )}
+              </div>
+            </motion.article>
+          ))}
+        </motion.div>
+
+        {!isPage && (
+          <Reveal className="mt-10 flex justify-center sm:mt-12">
+            <Link
+              to="/programmes"
+              className="group inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border border-white/80 px-6 py-3 font-semibold text-white transition-colors hover:bg-white hover:text-primary-blue focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white active:scale-[0.98] motion-reduce:transform-none motion-reduce:transition-none"
+            >
+              Explore All Programmes
+              <ArrowRight
+                size={18}
+                aria-hidden="true"
+                className="transition-transform group-hover:translate-x-1 motion-reduce:transition-none"
+              />
+            </Link>
+          </Reveal>
+        )}
       </div>
-    </div>
-  </section>
-);
+    </section>
+  );
+};
 
 export default OurProgrammes;

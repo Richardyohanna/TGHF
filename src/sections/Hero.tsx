@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import type { TouchEvent } from "react";
+import { useInView, useReducedMotion } from "framer-motion";
 import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 
 import readingImg from "../assets/a1.jpeg";
@@ -55,7 +56,7 @@ const heroCss = `
   transform: scale(1);
   transition: opacity 0s linear 1200ms, transform 0s linear 1300ms;
 }
-.hero-photo.is-active {
+.hero-section.is-in-view .hero-photo.is-active {
   opacity: 1;
   transform: scale(1.07);
   transition: opacity 1200ms ease-in-out, transform 9000ms cubic-bezier(0.2, 0.6, 0.2, 1);
@@ -77,7 +78,7 @@ const heroCss = `
   transform: translateY(18px);
   transition: opacity 300ms ease, transform 300ms ease;
 }
-.hero-slide.is-active .hero-reveal {
+.hero-section.is-in-view .hero-slide.is-active .hero-reveal {
   opacity: 1;
   transform: none;
   transition:
@@ -89,7 +90,7 @@ const heroCss = `
   width: 0;
   transition: width 300ms ease;
 }
-.hero-slide.is-active .hero-bar {
+.hero-section.is-in-view .hero-slide.is-active .hero-bar {
   width: 2.5rem;
   transition: width 700ms ease-out 450ms;
 }
@@ -107,18 +108,22 @@ const heroCss = `
 const Hero = () => {
   const [active, setActive] = useState(0);
   const touchStart = useRef<{ x: number; y: number } | null>(null);
+  const heroRef = useRef<HTMLElement>(null);
+  const reduceMotion = useReducedMotion();
+  const isInView = useInView(heroRef, { once: false, amount: 0.25 });
 
   const next = () => setActive((i) => (i + 1) % slides.length);
   const prev = () => setActive((i) => (i - 1 + slides.length) % slides.length);
 
   // Autoplay. Resets whenever the slide changes, including manual clicks.
   useEffect(() => {
+    if (reduceMotion || !isInView) return;
     const id = setTimeout(
       () => setActive((i) => (i + 1) % slides.length),
       AUTOPLAY_MS
     );
     return () => clearTimeout(id);
-  }, [active]);
+  }, [active, isInView, reduceMotion]);
 
   const onTouchStart = (event: TouchEvent<HTMLDivElement>) => {
     if (event.touches.length !== 1) {
@@ -149,7 +154,13 @@ const Hero = () => {
   const step = (n: number) => ({ "--d": `${n * 150}ms` } as React.CSSProperties);
 
   return (
-    <section id="home" className="relative isolate overflow-hidden bg-white">
+    <section
+      ref={heroRef}
+      id="home"
+      className={`hero-section scroll-mt-20 relative isolate overflow-hidden bg-white ${
+        isInView ? "is-in-view" : ""
+      }`}
+    >
       <style>{heroCss}</style>
 
       <div
@@ -261,20 +272,26 @@ const Hero = () => {
                     className="hero-reveal mt-6 flex flex-col gap-3 lg:flex-row lg:flex-wrap"
                   >
                     <a
-                      href="#involved"
+                      href="#partnership"
                       tabIndex={isActive ? 0 : -1}
-                      className="inline-flex w-full items-center justify-center gap-3 rounded-sm bg-primary-blue px-5 py-3 text-xs font-semibold uppercase tracking-wide text-white transition-colors duration-300 hover:bg-primary-green lg:w-auto lg:py-2.5"
+                      className="group inline-flex w-full items-center justify-center gap-3 rounded-sm bg-primary-blue px-5 py-3 text-xs font-semibold uppercase tracking-wide text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-primary-green active:translate-y-0 active:scale-[0.98] motion-reduce:transform-none motion-reduce:transition-none lg:w-auto lg:py-2.5"
                     >
                       Offer Food
-                      <ArrowRight size={14} />
+                      <ArrowRight
+                        size={14}
+                        className="transition-transform group-hover:translate-x-1 motion-reduce:transition-none"
+                      />
                     </a>
                     <a
-                      href="#donate"
+                      href="#contact"
                       tabIndex={isActive ? 0 : -1}
-                      className="inline-flex w-full items-center justify-center gap-3 rounded-sm border border-primary-blue px-5 py-3 text-xs font-semibold uppercase tracking-wide text-primary-blue transition-colors duration-300 hover:bg-primary-blue hover:text-white lg:w-auto lg:py-2.5"
+                      className="group inline-flex w-full items-center justify-center gap-3 rounded-sm border border-primary-blue px-5 py-3 text-xs font-semibold uppercase tracking-wide text-primary-blue transition-all duration-300 hover:-translate-y-0.5 hover:bg-primary-blue hover:text-white active:translate-y-0 active:scale-[0.98] motion-reduce:transform-none motion-reduce:transition-none lg:w-auto lg:py-2.5"
                     >
                       Support Education
-                      <ArrowRight size={14} />
+                      <ArrowRight
+                        size={14}
+                        className="transition-transform group-hover:translate-x-1 motion-reduce:transition-none"
+                      />
                     </a>
                   </div>
                 </div>

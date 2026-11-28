@@ -1,53 +1,73 @@
-export type NavChild = { label: string; href: string };
-export type NavLink = {
+import { impactCategories } from "../impactStories";
+import { programmes } from "../programmes";
+
+export type NavigationLink = {
   label: string;
-  href: string;
-  children?: NavChild[];
-  activeSectionIds?: string[];
+  to: string;
 };
 
-export const navLinks: NavLink[] = [
+export type NavigationItem = NavigationLink & {
+  id: string;
+  children?: NavigationLink[];
+};
+
+export const programmeLinks: NavigationLink[] = programmes.map(
+  ({ id, title }) => ({
+    label: title,
+    to: `/programmes#${id}`,
+  }),
+);
+
+export const navigationItems: NavigationItem[] = [
   {
+    id: "home",
     label: "Home",
-    href: "#home",
+    to: "/",
     children: [
-      { label: "Who We Are", href: "#who-we-are" },
-      { label: "Our Programmes", href: "#programmes-preview" },
-      { label: "Partners", href: "#partners" },
-    ],
-  },
-  {
-    label: "About Us",
-    href: "#about",
-    children: [
-      { label: "Our Story", href: "#our-story" },
-      { label: "Mission & Vision", href: "#mission" },
-      { label: "Our Team", href: "#team" },
-    ],
-    activeSectionIds: ["#story"],
-  },
-  {
-    label: "Our Programmes",
-    href: "#programmes",
-    children: [
-      { label: "From Farm to School: Feed a Child", href: "#farm-to-school" },
-      { label: "Back-to-School Support", href: "#back-to-school" },
+      
+      { label: "Who We Are", to: "/#who-we-are" },
+      { label: "Our Programmes", to: "/#programmes" },
+      { label: "Our Impact", to: "/#impact-preview" },
       {
-        label: "Women and Girls Skills Development",
-        href: "#women-girls-skills",
+        label: "Working Together for Greater Impact",
+        to: "/#partnership",
       },
+      { label: "Contact TGHF", to: "/#contact" },
     ],
   },
-  { label: "Our Impact", href: "#impact" },
   {
-    label: "Get Involved",
-    href: "#involved",
-    children: [
-      { label: "Offer Food", href: "#offer-food" },
-      { label: "Donate", href: "#donate" },
-      { label: "Volunteer", href: "#volunteer" },
-      { label: "Partner With Us", href: "#partner" },
-    ],
+    id: "about",
+    label: "About Us",
+    to: "/about",
+    children: [{ label: "About Us", to: "/about#about-overview" }],
   },
-  { label: "Contact", href: "#contact" },
+  {
+    id: "programmes",
+    label: "Our Programmes",
+    to: "/programmes",
+    children: programmeLinks,
+  },
+  {
+    id: "impact",
+    label: "Our Impact",
+    to: "/impact",
+    children: impactCategories.map((category) => ({
+      label: category.label,
+      to: `/impact#${category.id}`,
+    })),
+  },
+  {
+    id: "get-involved",
+    label: "Get Involved",
+    to: "/get-involved",
+  },
+  {
+    id: "contact",
+    label: "Contact Us",
+    to: "/contact",
+  },
 ];
+
+export const footerQuickLinks: NavigationLink[] = navigationItems.map(
+  ({ label, to }) => ({ label, to }),
+);
