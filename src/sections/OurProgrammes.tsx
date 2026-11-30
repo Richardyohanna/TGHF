@@ -30,7 +30,7 @@ const OurProgrammes = ({ isPage = false }: { isPage?: boolean }) => {
     >
       <div className="mx-auto max-w-7xl">
         <Reveal>
-          <header className="mx-auto mb-10 uppercase max-w-3xl text-center sm:mb-14">
+          <header className="mx-auto mb-10 max-w-3xl text-center sm:mb-14">
             <h2
               id="programmes-heading"
               className="text-2xl font-bold uppercase leading-tight text-white sm:text-3xl lg:text-4xl"
