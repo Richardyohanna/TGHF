@@ -4,6 +4,7 @@ import { motion, useInView, useReducedMotion } from "framer-motion";
 import { Link } from "react-router-dom";
 import Reveal from "../components/Reveal";
 import ScrollParallaxImage from "../components/ScrollParallaxImage";
+import MobileCardCarousel from "../components/MobileCardCarousel";
 
 import { programmes } from "../programmes";
 
@@ -29,7 +30,7 @@ const OurProgrammes = ({ isPage = false }: { isPage?: boolean }) => {
     >
       <div className="mx-auto max-w-7xl">
         <Reveal>
-          <header className="mx-auto mb-10 max-w-3xl text-center sm:mb-14">
+          <header className="mx-auto mb-10 uppercase max-w-3xl text-center sm:mb-14">
             <h2
               id="programmes-heading"
               className="text-2xl font-bold uppercase leading-tight text-white sm:text-3xl lg:text-4xl"
@@ -37,17 +38,16 @@ const OurProgrammes = ({ isPage = false }: { isPage?: boolean }) => {
               {isPage ? "Our Programmes" : "What We Do"}
             </h2>
             <p className="mt-5 text-base leading-relaxed text-white sm:text-lg">
-              Starting with what communities say they need, we bring partners
-              together to improve children&apos;s access to nutritious food,
-              support their education and create practical skills opportunities
-              for women and girls.
+              Our primary focus is food redistribution: we connect safe surplus
+              food with children and communities while coordinating partnerships
+              that reduce avoidable waste. We also sustain wider community
+              programmes that support education and women and girls&apos; skills.
             </p>
           </header>
         </Reveal>
 
         <motion.div
           ref={gridRef}
-          className="grid grid-cols-1 gap-6 sm:gap-8 md:grid-cols-2 lg:grid-cols-3"
           variants={{
             hidden: {},
             visible: { transition: { staggerChildren: 0.12 } },
@@ -55,50 +55,56 @@ const OurProgrammes = ({ isPage = false }: { isPage?: boolean }) => {
           initial={reduceMotion ? false : "hidden"}
           animate={reduceMotion || gridInView ? "visible" : "hidden"}
         >
-          {programmes.map((programme) => (
-            <motion.article
-              id={programme.id}
-              key={programme.id}
-              variants={cardVariants}
-              whileHover={reduceMotion ? undefined : { y: -4 }}
-              whileTap={reduceMotion ? undefined : { scale: 0.99 }}
-              className="group flex h-full scroll-mt-20 flex-col overflow-hidden rounded-2xl bg-white shadow-lg transition-shadow duration-300 hover:shadow-2xl motion-reduce:transform-none motion-reduce:transition-none md:last:col-span-2 md:last:mx-auto md:last:w-[calc(50%-1rem)] lg:last:col-span-1 lg:last:mx-0 lg:last:w-auto"
-            >
-              <div className="relative aspect-[16/10] overflow-hidden rounded-t-2xl bg-slate-100">
-                <ScrollParallaxImage
-                  src={programme.image}
-                  alt={programme.imageAlt}
-                  objectPosition={programme.imagePosition}
-                  className="h-full w-full scale-[1.08] object-cover transition-transform duration-500 group-hover:scale-[1.12] motion-reduce:transition-none"
-                />
-              </div>
-              <div className="flex flex-1 flex-col p-6 sm:p-7">
-                <span
-                  aria-hidden="true"
-                  className="mb-4 h-1 w-10 rounded-full bg-primary-blue"
-                />
-                <h3 className="text-xl font-bold leading-snug text-[#0d1b4c] sm:text-2xl">
-                  {programme.title}
-                </h3>
-                <p className="mt-3 flex-1 leading-relaxed text-slate-600">
-                  {programme.description}
-                </p>
-                {!isPage && (
-                  <Link
-                    to={`/programmes#${programme.id}`}
-                    className="mt-6 inline-flex min-h-11 w-fit items-center gap-2 font-semibold text-primary-blue transition-colors hover:text-primary-green focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-blue"
-                  >
-                    Learn More
-                    <ArrowRight
-                      size={17}
-                      aria-hidden="true"
-                      className="transition-transform group-hover:translate-x-1 motion-reduce:transition-none"
-                    />
-                  </Link>
-                )}
-              </div>
-            </motion.article>
-          ))}
+          <MobileCardCarousel
+            ariaLabel="Our programmes"
+            indicatorTheme="light"
+            className="sm:gap-8"
+          >
+            {programmes.map((programme) => (
+              <motion.article
+                id={programme.id}
+                key={programme.id}
+                variants={cardVariants}
+                whileHover={reduceMotion ? undefined : { y: -4 }}
+                whileTap={reduceMotion ? undefined : { scale: 0.99 }}
+                className="group flex h-full scroll-mt-20 flex-col overflow-hidden rounded-2xl bg-white shadow-lg transition-shadow duration-300 hover:shadow-2xl motion-reduce:transform-none motion-reduce:transition-none"
+              >
+                <div className="relative aspect-[16/10] overflow-hidden rounded-t-2xl bg-slate-100">
+                  <ScrollParallaxImage
+                    src={programme.image}
+                    alt={programme.imageAlt}
+                    objectPosition={programme.imagePosition}
+                    className="h-full w-full scale-[1.08] object-cover transition-transform duration-500 group-hover:scale-[1.12] motion-reduce:transition-none"
+                  />
+                </div>
+                <div className="flex flex-1 flex-col p-6 sm:p-7">
+                  <span
+                    aria-hidden="true"
+                    className="mb-4 h-1 w-10 rounded-full bg-primary-blue"
+                  />
+                  <h3 className="text-xl font-bold leading-snug text-[#0d1b4c] sm:text-2xl">
+                    {programme.title}
+                  </h3>
+                  <p className="mt-3 flex-1 leading-relaxed text-slate-600">
+                    {programme.description}
+                  </p>
+                  {!isPage && (
+                    <Link
+                      to={`/programmes#${programme.id}`}
+                      className="mt-6 inline-flex min-h-11 w-fit items-center gap-2 font-semibold text-primary-blue transition-colors hover:text-primary-green focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-blue"
+                    >
+                      Learn More
+                      <ArrowRight
+                        size={17}
+                        aria-hidden="true"
+                        className="transition-transform group-hover:translate-x-1 motion-reduce:transition-none"
+                      />
+                    </Link>
+                  )}
+                </div>
+              </motion.article>
+            ))}
+          </MobileCardCarousel>
         </motion.div>
 
         {!isPage && (

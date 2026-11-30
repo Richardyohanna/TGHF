@@ -3,10 +3,14 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 import Button from "./Button";
-import logo from "../../public/logo.png";
 import NavigationMenu from "./NavigationMenu";
 
-const Navbar = () => {
+type NavbarProps = {
+  activeNavigationId: string | null;
+  activeSectionId: string | null;
+};
+
+const Navbar = ({ activeNavigationId, activeSectionId }: NavbarProps) => {
   const [menuOpen, setMenuOpen] = useState(false);
   const reduceMotion = useReducedMotion();
   const navigate = useNavigate();
@@ -32,19 +36,27 @@ const Navbar = () => {
           aria-label="The George Hopenest Foundation home"
         >
           <img
-            src={logo}
+            src="/logo.webp"
             alt="The George Hopenest Foundation"
+            width={512}
+            height={445}
+            fetchPriority="high"
+            decoding="async"
             className="h-auto w-auto max-h-14 max-w-[90px] sm:max-h-16 sm:max-w-[100px] lg:max-h-[159px] lg:max-w-[181px]"
           />
         </Link>
 
         <div className="hidden flex-col items-end gap-10 lg:flex">
           <div className="flex items-center gap-3">
-            <Button onClick={goToGetInvolved}>Donate Now</Button>
+            <Button onClick={goToGetInvolved}>Support Our Mission</Button>
             <Button onClick={goToGetInvolved}>Partner With Us</Button>
           </div>
 
-          <NavigationMenu variant="desktop" />
+          <NavigationMenu
+            variant="desktop"
+            activeNavigationId={activeNavigationId}
+            activeSectionId={activeSectionId}
+          />
         </div>
 
         <button
@@ -85,6 +97,8 @@ const Navbar = () => {
               <NavigationMenu
                 variant="mobile"
                 onNavigate={() => setMenuOpen(false)}
+                activeNavigationId={activeNavigationId}
+                activeSectionId={activeSectionId}
               />
               <div className="mt-4 flex flex-col gap-3 pb-2">
                 <Button onClick={goToGetInvolved}>Donate Now</Button>

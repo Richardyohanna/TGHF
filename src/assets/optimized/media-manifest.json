@@ -1,0 +1,24 @@
+{
+  "baseUrlEnvironmentVariable": "VITE_TGHF_MEDIA_BASE_URL",
+  "remotePathPrefix": "videos/",
+  "videos": [
+    {
+      "source": "src/assets/originals/videos/21.mp4",
+      "optimizedLocal": "src/assets/optimized/videos/21.mp4",
+      "remotePath": "videos/21.mp4",
+      "usedByWebsite": true
+    },
+    {
+      "source": "src/assets/originals/videos/37.mp4",
+      "optimizedLocal": "src/assets/optimized/videos/37.mp4",
+      "remotePath": "videos/37.mp4",
+      "usedByWebsite": true
+    },
+    {
+      "source": "src/assets/originals/videos/testimony.mp4",
+      "optimizedLocal": "src/assets/optimized/videos/testimony.mp4",
+      "remotePath": "videos/testimony.mp4",
+      "usedByWebsite": true
+    }
+  ]
+}

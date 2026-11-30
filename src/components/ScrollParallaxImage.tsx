@@ -8,7 +8,11 @@ import {
 
 type ScrollParallaxImageProps = {
   src: string;
+  srcSet?: string;
+  sizes?: string;
   alt: string;
+  width?: number;
+  height?: number;
   className?: string;
   objectPosition?: string;
   distance?: number;
@@ -16,7 +20,11 @@ type ScrollParallaxImageProps = {
 
 const ScrollParallaxImage = ({
   src,
+  srcSet,
+  sizes,
   alt,
+  width,
+  height,
   className,
   objectPosition,
   distance = 10,
@@ -41,8 +49,13 @@ const ScrollParallaxImage = ({
     >
       <img
         src={src}
+        srcSet={srcSet}
+        sizes={sizes}
         alt={alt}
+        width={width}
+        height={height}
         loading="lazy"
+        decoding="async"
         style={objectPosition ? { objectPosition } : undefined}
         className={className}
       />

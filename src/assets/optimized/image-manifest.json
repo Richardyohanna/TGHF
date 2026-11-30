@@ -1,0 +1,752 @@
+[
+  {
+    "source": "src/assets/originals/images/13.jpeg",
+    "optimized": "src/assets/optimized/images/13.webp",
+    "width": 1600,
+    "height": 900,
+    "sourceBytes": 300414,
+    "optimizedBytes": 254244,
+    "responsive480": {
+      "path": "src/assets/optimized/images/13-480.webp",
+      "width": 480,
+      "height": 270,
+      "bytes": 40138
+    },
+    "responsive960": {
+      "path": "src/assets/optimized/images/13-960.webp",
+      "width": 960,
+      "height": 540,
+      "bytes": 125526
+    }
+  },
+  {
+    "source": "src/assets/originals/images/13a.png",
+    "optimized": "src/assets/optimized/images/13a.webp",
+    "width": 1571,
+    "height": 848,
+    "sourceBytes": 2528438,
+    "optimizedBytes": 1508132
+  },
+  {
+    "source": "src/assets/originals/images/14.jpeg",
+    "optimized": "src/assets/optimized/images/14.webp",
+    "width": 1600,
+    "height": 1200,
+    "sourceBytes": 249506,
+    "optimizedBytes": 173504,
+    "responsive480": {
+      "path": "src/assets/optimized/images/14-480.webp",
+      "width": 480,
+      "height": 360,
+      "bytes": 30572
+    },
+    "responsive960": {
+      "path": "src/assets/optimized/images/14-960.webp",
+      "width": 960,
+      "height": 720,
+      "bytes": 84748
+    }
+  },
+  {
+    "source": "src/assets/originals/images/15.jpeg",
+    "optimized": "src/assets/optimized/images/15.webp",
+    "width": 1200,
+    "height": 1600,
+    "sourceBytes": 463996,
+    "optimizedBytes": 425942
+  },
+  {
+    "source": "src/assets/originals/images/16.jpeg",
+    "optimized": "src/assets/optimized/images/16.webp",
+    "width": 1200,
+    "height": 1600,
+    "sourceBytes": 548414,
+    "optimizedBytes": 532452,
+    "responsive480": {
+      "path": "src/assets/optimized/images/16-480.webp",
+      "width": 360,
+      "height": 480,
+      "bytes": 55406
+    },
+    "responsive960": {
+      "path": "src/assets/optimized/images/16-960.webp",
+      "width": 720,
+      "height": 960,
+      "bytes": 205572
+    }
+  },
+  {
+    "source": "src/assets/originals/images/19.jpeg",
+    "optimized": "src/assets/optimized/images/19.webp",
+    "width": 1200,
+    "height": 1600,
+    "sourceBytes": 562630,
+    "optimizedBytes": 539126,
+    "responsive480": {
+      "path": "src/assets/optimized/images/19-480.webp",
+      "width": 360,
+      "height": 480,
+      "bytes": 60242
+    },
+    "responsive960": {
+      "path": "src/assets/optimized/images/19-960.webp",
+      "width": 720,
+      "height": 960,
+      "bytes": 217250
+    }
+  },
+  {
+    "source": "src/assets/originals/images/25.jpeg",
+    "optimized": "src/assets/optimized/images/25.webp",
+    "width": 1440,
+    "height": 1920,
+    "sourceBytes": 447711,
+    "optimizedBytes": 324556
+  },
+  {
+    "source": "src/assets/originals/images/29.jpeg",
+    "optimized": "src/assets/optimized/images/29.webp",
+    "width": 1596,
+    "height": 876,
+    "sourceBytes": 182418,
+    "optimizedBytes": 146648,
+    "responsive480": {
+      "path": "src/assets/optimized/images/29-480.webp",
+      "width": 480,
+      "height": 263,
+      "bytes": 28608
+    },
+    "responsive960": {
+      "path": "src/assets/optimized/images/29-960.webp",
+      "width": 960,
+      "height": 527,
+      "bytes": 76350
+    }
+  },
+  {
+    "source": "src/assets/originals/images/34.jpeg",
+    "optimized": "src/assets/optimized/images/34.webp",
+    "width": 1920,
+    "height": 1440,
+    "sourceBytes": 789132,
+    "optimizedBytes": 686338
+  },
+  {
+    "source": "src/assets/originals/images/40.jpeg",
+    "optimized": "src/assets/optimized/images/40.webp",
+    "width": 1022,
+    "height": 1242,
+    "sourceBytes": 215825,
+    "optimizedBytes": 168424
+  },
+  {
+    "source": "src/assets/originals/images/42.jpeg",
+    "optimized": "src/assets/optimized/images/42.webp",
+    "width": 1179,
+    "height": 879,
+    "sourceBytes": 136206,
+    "optimizedBytes": 97508,
+    "responsive480": {
+      "path": "src/assets/optimized/images/42-480.webp",
+      "width": 480,
+      "height": 358,
+      "bytes": 34232
+    },
+    "responsive960": {
+      "path": "src/assets/optimized/images/42-960.webp",
+      "width": 960,
+      "height": 716,
+      "bytes": 76940
+    }
+  },
+  {
+    "source": "src/assets/originals/images/5.jpeg",
+    "optimized": "src/assets/optimized/images/5.webp",
+    "width": 1600,
+    "height": 1200,
+    "sourceBytes": 432279,
+    "optimizedBytes": 384658,
+    "responsive480": {
+      "path": "src/assets/optimized/images/5-480.webp",
+      "width": 480,
+      "height": 360,
+      "bytes": 46616
+    },
+    "responsive960": {
+      "path": "src/assets/optimized/images/5-960.webp",
+      "width": 960,
+      "height": 720,
+      "bytes": 157860
+    }
+  },
+  {
+    "source": "src/assets/originals/images/a1.jpeg",
+    "optimized": "src/assets/optimized/images/a1.webp",
+    "width": 1022,
+    "height": 1242,
+    "sourceBytes": 188723,
+    "optimizedBytes": 145764,
+    "responsive480": {
+      "path": "src/assets/optimized/images/a1-480.webp",
+      "width": 395,
+      "height": 480,
+      "bytes": 41622
+    },
+    "responsive960": {
+      "path": "src/assets/optimized/images/a1-960.webp",
+      "width": 790,
+      "height": 960,
+      "bytes": 107550
+    }
+  },
+  {
+    "source": "src/assets/originals/images/a2.jpeg",
+    "optimized": "src/assets/optimized/images/a2.webp",
+    "width": 1280,
+    "height": 854,
+    "sourceBytes": 148260,
+    "optimizedBytes": 103702,
+    "responsive480": {
+      "path": "src/assets/optimized/images/a2-480.webp",
+      "width": 480,
+      "height": 320,
+      "bytes": 27520
+    },
+    "responsive960": {
+      "path": "src/assets/optimized/images/a2-960.webp",
+      "width": 960,
+      "height": 641,
+      "bytes": 71726
+    }
+  },
+  {
+    "source": "src/assets/originals/images/ai bake.jpeg",
+    "optimized": "src/assets/optimized/images/ai bake.webp",
+    "width": 1080,
+    "height": 720,
+    "sourceBytes": 108664,
+    "optimizedBytes": 79480,
+    "responsive480": {
+      "path": "src/assets/optimized/images/ai bake-480.webp",
+      "width": 480,
+      "height": 320,
+      "bytes": 26608
+    },
+    "responsive960": {
+      "path": "src/assets/optimized/images/ai bake-960.webp",
+      "width": 960,
+      "height": 640,
+      "bytes": 66308
+    }
+  },
+  {
+    "source": "src/assets/originals/images/AI Catering.jpeg",
+    "optimized": "src/assets/optimized/images/AI Catering.webp",
+    "width": 1280,
+    "height": 702,
+    "sourceBytes": 152010,
+    "optimizedBytes": 119374
+  },
+  {
+    "source": "src/assets/originals/images/backdrop.png",
+    "optimized": "src/assets/optimized/images/backdrop.webp",
+    "width": 474,
+    "height": 505,
+    "sourceBytes": 7724,
+    "optimizedBytes": 2598
+  },
+  {
+    "source": "src/assets/originals/images/cake.jpeg",
+    "optimized": "src/assets/optimized/images/cake.webp",
+    "width": 1280,
+    "height": 720,
+    "sourceBytes": 118928,
+    "optimizedBytes": 83842,
+    "responsive480": {
+      "path": "src/assets/optimized/images/cake-480.webp",
+      "width": 480,
+      "height": 270,
+      "bytes": 24198
+    },
+    "responsive960": {
+      "path": "src/assets/optimized/images/cake-960.webp",
+      "width": 960,
+      "height": 540,
+      "bytes": 60148
+    }
+  },
+  {
+    "source": "src/assets/originals/images/Community Food Support in Action.png",
+    "optimized": "src/assets/optimized/images/Community Food Support in Action.webp",
+    "width": 1920,
+    "height": 654,
+    "sourceBytes": 2301158,
+    "optimizedBytes": 188312
+  },
+  {
+    "source": "src/assets/originals/images/Community Outreach and Learning Day.png",
+    "optimized": "src/assets/optimized/images/Community Outreach and Learning Day.webp",
+    "width": 1672,
+    "height": 941,
+    "sourceBytes": 3215290,
+    "optimizedBytes": 476296
+  },
+  {
+    "source": "src/assets/originals/images/Curved green photo edge.png",
+    "optimized": "src/assets/optimized/images/Curved green photo edge.webp",
+    "width": 568,
+    "height": 327,
+    "sourceBytes": 3707,
+    "optimizedBytes": 990
+  },
+  {
+    "source": "src/assets/originals/images/Curved green underline (1).png",
+    "optimized": "src/assets/optimized/images/Curved green underline (1).webp",
+    "width": 191,
+    "height": 15,
+    "sourceBytes": 785,
+    "optimizedBytes": 364
+  },
+  {
+    "source": "src/assets/originals/images/Curved green underline.png",
+    "optimized": "src/assets/optimized/images/Curved green underline.webp",
+    "width": 191,
+    "height": 15,
+    "sourceBytes": 813,
+    "optimizedBytes": 372
+  },
+  {
+    "source": "src/assets/originals/images/f2.jpeg",
+    "optimized": "src/assets/optimized/images/f2.webp",
+    "width": 1179,
+    "height": 1427,
+    "sourceBytes": 312429,
+    "optimizedBytes": 269352,
+    "responsive480": {
+      "path": "src/assets/optimized/images/f2-480.webp",
+      "width": 397,
+      "height": 480,
+      "bytes": 72682
+    },
+    "responsive960": {
+      "path": "src/assets/optimized/images/f2-960.webp",
+      "width": 793,
+      "height": 960,
+      "bytes": 179432
+    }
+  },
+  {
+    "source": "src/assets/originals/images/food-support-impact.jpg",
+    "optimized": "src/assets/optimized/images/food-support-impact.webp",
+    "width": 1600,
+    "height": 545,
+    "sourceBytes": 159830,
+    "optimizedBytes": 121804
+  },
+  {
+    "source": "src/assets/originals/images/George Hopenest Farm Visit.png",
+    "optimized": "src/assets/optimized/images/George Hopenest Farm Visit.webp",
+    "width": 1920,
+    "height": 654,
+    "sourceBytes": 2554537,
+    "optimizedBytes": 231196
+  },
+  {
+    "source": "src/assets/originals/images/Green upper curve (1).png",
+    "optimized": "src/assets/optimized/images/Green upper curve (1).webp",
+    "width": 165,
+    "height": 72,
+    "sourceBytes": 1611,
+    "optimizedBytes": 876
+  },
+  {
+    "source": "src/assets/originals/images/handshake.jpg",
+    "optimized": "src/assets/optimized/images/handshake.webp",
+    "width": 810,
+    "height": 810,
+    "sourceBytes": 150896,
+    "optimizedBytes": 86858
+  },
+  {
+    "source": "src/assets/originals/images/ifgreen-foods.jpeg",
+    "optimized": "src/assets/optimized/images/ifgreen-foods.webp",
+    "width": 726,
+    "height": 421,
+    "sourceBytes": 18036,
+    "optimizedBytes": 9364
+  },
+  {
+    "source": "src/assets/originals/images/Joyful Blue Uniform Group Portrait.png",
+    "optimized": "src/assets/optimized/images/Joyful Blue Uniform Group Portrait.webp",
+    "width": 1692,
+    "height": 930,
+    "sourceBytes": 2492833,
+    "optimizedBytes": 277386
+  },
+  {
+    "source": "src/assets/originals/images/Joyful Schoolyard Meal Gathering.png",
+    "optimized": "src/assets/optimized/images/Joyful Schoolyard Meal Gathering.webp",
+    "width": 1920,
+    "height": 654,
+    "sourceBytes": 2272343,
+    "optimizedBytes": 200744
+  },
+  {
+    "source": "src/assets/originals/images/legend-supermarket.jpeg",
+    "optimized": "src/assets/optimized/images/legend-supermarket.webp",
+    "width": 526,
+    "height": 180,
+    "sourceBytes": 10764,
+    "optimizedBytes": 7294
+  },
+  {
+    "source": "src/assets/originals/images/limlim.jpeg",
+    "optimized": "src/assets/optimized/images/limlim.webp",
+    "width": 834,
+    "height": 886,
+    "sourceBytes": 34346,
+    "optimizedBytes": 16616
+  },
+  {
+    "source": "src/assets/originals/images/manjat-farms.jpeg",
+    "optimized": "src/assets/optimized/images/manjat-farms.webp",
+    "width": 392,
+    "height": 387,
+    "sourceBytes": 23408,
+    "optimizedBytes": 15334
+  },
+  {
+    "source": "src/assets/originals/images/manjat_partnership.jpeg",
+    "optimized": "src/assets/optimized/images/manjat_partnership.webp",
+    "width": 810,
+    "height": 1080,
+    "sourceBytes": 120903,
+    "optimizedBytes": 115382,
+    "responsive480": {
+      "path": "src/assets/optimized/images/manjat_partnership-480.webp",
+      "width": 360,
+      "height": 480,
+      "bytes": 31348
+    }
+  },
+  {
+    "source": "src/assets/originals/images/PACO Commission Charity Group Portrait.png",
+    "optimized": "src/assets/optimized/images/PACO Commission Charity Group Portrait.webp",
+    "width": 1673,
+    "height": 940,
+    "sourceBytes": 2919457,
+    "optimizedBytes": 386992
+  },
+  {
+    "source": "src/assets/originals/images/profundis-farms.jpeg",
+    "optimized": "src/assets/optimized/images/profundis-farms.webp",
+    "width": 972,
+    "height": 180,
+    "sourceBytes": 17813,
+    "optimizedBytes": 10760
+  },
+  {
+    "source": "src/assets/originals/images/reading.png",
+    "optimized": "src/assets/optimized/images/reading.webp",
+    "width": 486,
+    "height": 494,
+    "sourceBytes": 391915,
+    "optimizedBytes": 256226
+  },
+  {
+    "source": "src/assets/originals/images/shake.jpeg",
+    "optimized": "src/assets/optimized/images/shake.webp",
+    "width": 1280,
+    "height": 854,
+    "sourceBytes": 104580,
+    "optimizedBytes": 75208,
+    "responsive480": {
+      "path": "src/assets/optimized/images/shake-480.webp",
+      "width": 480,
+      "height": 320,
+      "bytes": 13802
+    },
+    "responsive960": {
+      "path": "src/assets/optimized/images/shake-960.webp",
+      "width": 960,
+      "height": 641,
+      "bytes": 46542
+    }
+  },
+  {
+    "source": "src/assets/originals/images/Smiling Schoolchildren with Green Bowl.png",
+    "optimized": "src/assets/optimized/images/Smiling Schoolchildren with Green Bowl.webp",
+    "width": 1672,
+    "height": 941,
+    "sourceBytes": 2355276,
+    "optimizedBytes": 258228
+  },
+  {
+    "source": "src/assets/originals/images/tghf working team.jpeg",
+    "optimized": "src/assets/optimized/images/tghf working team.webp",
+    "width": 915,
+    "height": 472,
+    "sourceBytes": 100526,
+    "optimizedBytes": 77498,
+    "responsive480": {
+      "path": "src/assets/optimized/images/tghf working team-480.webp",
+      "width": 480,
+      "height": 248,
+      "bytes": 30842
+    }
+  },
+  {
+    "source": "src/assets/originals/images/vegetables AI.jpeg",
+    "optimized": "src/assets/optimized/images/vegetables AI.webp",
+    "width": 1280,
+    "height": 960,
+    "sourceBytes": 280540,
+    "optimizedBytes": 239432,
+    "responsive480": {
+      "path": "src/assets/optimized/images/vegetables AI-480.webp",
+      "width": 480,
+      "height": 360,
+      "bytes": 53938
+    },
+    "responsive960": {
+      "path": "src/assets/optimized/images/vegetables AI-960.webp",
+      "width": 960,
+      "height": 720,
+      "bytes": 164716
+    }
+  },
+  {
+    "source": "src/assets/originals/images/manjat/manjat1.jpeg",
+    "optimized": "src/assets/optimized/images/manjat/manjat1.webp",
+    "width": 810,
+    "height": 1080,
+    "sourceBytes": 197779,
+    "optimizedBytes": 219014
+  },
+  {
+    "source": "src/assets/originals/images/manjat/manjat10.jpeg",
+    "optimized": "src/assets/optimized/images/manjat/manjat10.webp",
+    "width": 810,
+    "height": 1080,
+    "sourceBytes": 162695,
+    "optimizedBytes": 178106
+  },
+  {
+    "source": "src/assets/originals/images/manjat/manjat11.jpeg",
+    "optimized": "src/assets/optimized/images/manjat/manjat11.webp",
+    "width": 810,
+    "height": 1080,
+    "sourceBytes": 197536,
+    "optimizedBytes": 225644
+  },
+  {
+    "source": "src/assets/originals/images/manjat/manjat12.jpeg",
+    "optimized": "src/assets/optimized/images/manjat/manjat12.webp",
+    "width": 810,
+    "height": 1080,
+    "sourceBytes": 120909,
+    "optimizedBytes": 119868
+  },
+  {
+    "source": "src/assets/originals/images/manjat/manjat13.jpeg",
+    "optimized": "src/assets/optimized/images/manjat/manjat13.webp",
+    "width": 810,
+    "height": 1080,
+    "sourceBytes": 70594,
+    "optimizedBytes": 54452
+  },
+  {
+    "source": "src/assets/originals/images/manjat/manjat14.jpeg",
+    "optimized": "src/assets/optimized/images/manjat/manjat14.webp",
+    "width": 810,
+    "height": 1080,
+    "sourceBytes": 74853,
+    "optimizedBytes": 55892
+  },
+  {
+    "source": "src/assets/originals/images/manjat/manjat2.jpeg",
+    "optimized": "src/assets/optimized/images/manjat/manjat2.webp",
+    "width": 810,
+    "height": 1080,
+    "sourceBytes": 129920,
+    "optimizedBytes": 121320
+  },
+  {
+    "source": "src/assets/originals/images/manjat/manjat3.jpeg",
+    "optimized": "src/assets/optimized/images/manjat/manjat3.webp",
+    "width": 810,
+    "height": 1080,
+    "sourceBytes": 136065,
+    "optimizedBytes": 128074
+  },
+  {
+    "source": "src/assets/originals/images/manjat/manjat4.jpeg",
+    "optimized": "src/assets/optimized/images/manjat/manjat4.webp",
+    "width": 810,
+    "height": 1080,
+    "sourceBytes": 176263,
+    "optimizedBytes": 186056
+  },
+  {
+    "source": "src/assets/originals/images/manjat/manjat5.jpeg",
+    "optimized": "src/assets/optimized/images/manjat/manjat5.webp",
+    "width": 810,
+    "height": 1080,
+    "sourceBytes": 180334,
+    "optimizedBytes": 193640
+  },
+  {
+    "source": "src/assets/originals/images/manjat/manjat6.jpeg",
+    "optimized": "src/assets/optimized/images/manjat/manjat6.webp",
+    "width": 810,
+    "height": 1080,
+    "sourceBytes": 181005,
+    "optimizedBytes": 200934
+  },
+  {
+    "source": "src/assets/originals/images/manjat/manjat7.jpeg",
+    "optimized": "src/assets/optimized/images/manjat/manjat7.webp",
+    "width": 810,
+    "height": 1080,
+    "sourceBytes": 241688,
+    "optimizedBytes": 290428
+  },
+  {
+    "source": "src/assets/originals/images/manjat/manjat8.jpeg",
+    "optimized": "src/assets/optimized/images/manjat/manjat8.webp",
+    "width": 810,
+    "height": 1080,
+    "sourceBytes": 244034,
+    "optimizedBytes": 294798
+  },
+  {
+    "source": "src/assets/originals/images/manjat/manjat9.jpeg",
+    "optimized": "src/assets/optimized/images/manjat/manjat9.webp",
+    "width": 810,
+    "height": 1080,
+    "sourceBytes": 217578,
+    "optimizedBytes": 248632
+  },
+  {
+    "source": "src/assets/originals/images/TGHF Hero/Active slide indicator.png",
+    "optimized": "src/assets/optimized/images/TGHF Hero/Active slide indicator.webp",
+    "width": 8,
+    "height": 8,
+    "sourceBytes": 294,
+    "optimizedBytes": 128
+  },
+  {
+    "source": "src/assets/originals/images/TGHF Hero/Curved green photo edge.png",
+    "optimized": "src/assets/optimized/images/TGHF Hero/Curved green photo edge.webp",
+    "width": 568,
+    "height": 327,
+    "sourceBytes": 3701,
+    "optimizedBytes": 974
+  },
+  {
+    "source": "src/assets/originals/images/TGHF Hero/Gold photo curve.png",
+    "optimized": "src/assets/optimized/images/TGHF Hero/Gold photo curve.webp",
+    "width": 390,
+    "height": 76,
+    "sourceBytes": 2225,
+    "optimizedBytes": 948
+  },
+  {
+    "source": "src/assets/originals/images/TGHF Hero/Green upper curve.png",
+    "optimized": "src/assets/optimized/images/TGHF Hero/Green upper curve.webp",
+    "width": 165,
+    "height": 72,
+    "sourceBytes": 1594,
+    "optimizedBytes": 864
+  },
+  {
+    "source": "src/assets/originals/images/TGHF Hero/Hero.png",
+    "optimized": "src/assets/optimized/images/TGHF Hero/Hero.webp",
+    "width": 1024,
+    "height": 327,
+    "sourceBytes": 455418,
+    "optimizedBytes": 284898
+  },
+  {
+    "source": "src/assets/originals/images/TGHF Hero/Lower corner wash.png",
+    "optimized": "src/assets/optimized/images/TGHF Hero/Lower corner wash.webp",
+    "width": 124,
+    "height": 88,
+    "sourceBytes": 926,
+    "optimizedBytes": 306
+  },
+  {
+    "source": "src/assets/originals/images/TGHF Hero/PACO Commission Charity Group Portrait.png",
+    "optimized": "src/assets/optimized/images/TGHF Hero/PACO Commission Charity Group Portrait.webp",
+    "width": 175,
+    "height": 167,
+    "sourceBytes": 2273,
+    "optimizedBytes": 624
+  },
+  {
+    "source": "src/assets/originals/images/TGHF Hero/Reading with children.png",
+    "optimized": "src/assets/optimized/images/TGHF Hero/Reading with children.webp",
+    "width": 604,
+    "height": 327,
+    "sourceBytes": 449732,
+    "optimizedBytes": 290792
+  },
+  {
+    "source": "src/assets/originals/images/TGHF Hero/Second slide indicator.png",
+    "optimized": "src/assets/optimized/images/TGHF Hero/Second slide indicator.webp",
+    "width": 8,
+    "height": 8,
+    "sourceBytes": 312,
+    "optimizedBytes": 144
+  },
+  {
+    "source": "src/assets/originals/images/TGHF Hero/Upper corner wash.png",
+    "optimized": "src/assets/optimized/images/TGHF Hero/Upper corner wash.webp",
+    "width": 83,
+    "height": 74,
+    "sourceBytes": 879,
+    "optimizedBytes": 298
+  },
+  {
+    "source": "src/assets/originals/images/TGHF Hero/White text panel.png",
+    "optimized": "src/assets/optimized/images/TGHF Hero/White text panel.webp",
+    "width": 570,
+    "height": 327,
+    "sourceBytes": 3185,
+    "optimizedBytes": 852
+  },
+  {
+    "source": "src/assets/originals/images/tghf/images/community-video-poster.jpg",
+    "optimized": "src/assets/optimized/images/tghf/images/community-video-poster.webp",
+    "width": 464,
+    "height": 832,
+    "sourceBytes": 59575,
+    "optimizedBytes": 43330
+  },
+  {
+    "source": "src/assets/originals/images/tghf/images/story-video-poster.jpg",
+    "optimized": "src/assets/optimized/images/tghf/images/story-video-poster.webp",
+    "width": 464,
+    "height": 832,
+    "sourceBytes": 50238,
+    "optimizedBytes": 34242
+  },
+  {
+    "source": "src/assets/originals/images/tghf/images/testimony-video-poster.jpg",
+    "optimized": "src/assets/optimized/images/tghf/images/testimony-video-poster.webp",
+    "width": 352,
+    "height": 624,
+    "sourceBytes": 68866,
+    "optimizedBytes": 53204
+  },
+  {
+    "source": "src/assets/originals/public/logo.png",
+    "optimized": "public/logo.webp",
+    "width": 512,
+    "height": 445,
+    "sourceBytes": 1144385,
+    "optimizedBytes": 125234,
+    "sourceWidth": 1346,
+    "sourceHeight": 1169
+  }
+]

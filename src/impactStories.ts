@@ -1,8 +1,18 @@
-import foodAtRaco from "./assets/13.jpeg";
-import racoOrphanage from "./assets/5.jpeg";
-import classroomLearning from "./assets/40.jpeg";
-import cateringTraining from "./assets/cake.jpeg";
-import bakingTraining from "./assets/ai bake.jpeg";
+import foodAtRaco from "./assets/optimized/images/13.webp";
+import foodAtRacoSmall from "./assets/optimized/images/13-480.webp";
+import foodAtRacoMedium from "./assets/optimized/images/13-960.webp";
+import racoOrphanage from "./assets/optimized/images/5.webp";
+import racoOrphanageSmall from "./assets/optimized/images/5-480.webp";
+import racoOrphanageMedium from "./assets/optimized/images/5-960.webp";
+import classroomLearning from "./assets/optimized/images/42.webp";
+import classroomLearningSmall from "./assets/optimized/images/42-480.webp";
+import classroomLearningMedium from "./assets/optimized/images/42-960.webp";
+import cateringTraining from "./assets/optimized/images/cake.webp";
+import cateringTrainingSmall from "./assets/optimized/images/cake-480.webp";
+import cateringTrainingMedium from "./assets/optimized/images/cake-960.webp";
+import bakingTraining from "./assets/optimized/images/ai bake.webp";
+import bakingTrainingSmall from "./assets/optimized/images/ai bake-480.webp";
+import bakingTrainingMedium from "./assets/optimized/images/ai bake-960.webp";
 
 export type ImpactCategoryId =
   | "feed-a-child"
@@ -13,6 +23,9 @@ export type ImpactCategoryId =
 
 export type ImpactImage = {
   src: string;
+  srcSet: string;
+  width: number;
+  height: number;
   alt: string;
   caption: string;
 };
@@ -91,30 +104,45 @@ export const impactCategories: {
 
 const foodAtRacoImage: ImpactImage = {
   src: foodAtRaco,
+  srcSet: `${foodAtRacoSmall} 480w, ${foodAtRacoMedium} 960w, ${foodAtRaco} 1600w`,
+  width: 1600,
+  height: 900,
   alt: "Children and food supplies at a RACO Child Orphanage event",
   caption: "Food supplies at a RACO Child Orphanage event.",
 };
 
 const racoOrphanageImage: ImpactImage = {
   src: racoOrphanage,
+  srcSet: `${racoOrphanageSmall} 480w, ${racoOrphanageMedium} 960w, ${racoOrphanage} 1600w`,
+  width: 1600,
+  height: 1200,
   alt: "RACO Child Orphanage building with a food supply visible outside",
   caption: "RACO Child Orphanage in Ibeju-Lekki.",
 };
 
 const classroomImage: ImpactImage = {
   src: classroomLearning,
+  srcSet: `${classroomLearningSmall} 480w, ${classroomLearningMedium} 960w, ${classroomLearning} 1179w`,
+  width: 1179,
+  height: 879,
   alt: "Pupils seated at desks during a classroom lesson",
   caption: "Pupils learning in a classroom.",
 };
 
 const cateringImage: ImpactImage = {
   src: cateringTraining,
+  srcSet: `${cateringTrainingSmall} 480w, ${cateringTrainingMedium} 960w, ${cateringTraining} 1280w`,
+  width: 1280,
+  height: 720,
   alt: "Women taking part in a practical catering activity",
   caption: "Practical catering skills activity.",
 };
 
 const bakingImage: ImpactImage = {
   src: bakingTraining,
+  srcSet: `${bakingTrainingSmall} 480w, ${bakingTrainingMedium} 960w, ${bakingTraining} 1080w`,
+  width: 1080,
+  height: 720,
   alt: "A woman practicing cake decorating",
   caption: "A participant practicing baking and cake decorating.",
 };

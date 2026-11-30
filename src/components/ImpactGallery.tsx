@@ -66,7 +66,11 @@ const ImpactGallery = ({
           >
             <img
               src={image.src}
+              srcSet={image.srcSet}
+              sizes="(max-width: 640px) 46vw, 30vw"
               alt={image.alt}
+              width={image.width}
+              height={image.height}
               loading="lazy"
               decoding="async"
               className="aspect-[4/3] w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.035] motion-reduce:transform-none motion-reduce:transition-none"
@@ -122,7 +126,12 @@ const ImpactGallery = ({
             <figure className="relative">
               <img
                 src={activeImage.src}
+                srcSet={activeImage.srcSet}
+                sizes="94vw"
                 alt={activeImage.alt}
+                width={activeImage.width}
+                height={activeImage.height}
+                decoding="async"
                 className="mx-auto max-h-[72vh] w-full bg-black/20 object-contain"
               />
               <figcaption className="px-4 py-3 text-sm text-white/85 sm:px-6">

@@ -1,7 +1,15 @@
 import { useEffect, useState } from "react";
 import NavigationMenu from "./NavigationMenu";
 
-const StickyNav = () => {
+type StickyNavProps = {
+  activeNavigationId: string | null;
+  activeSectionId: string | null;
+};
+
+const StickyNav = ({
+  activeNavigationId,
+  activeSectionId,
+}: StickyNavProps) => {
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
@@ -23,7 +31,11 @@ const StickyNav = () => {
       aria-hidden={!isVisible}
       inert={!isVisible}
     >
-      <NavigationMenu variant="sticky" />
+      <NavigationMenu
+        variant="sticky"
+        activeNavigationId={activeNavigationId}
+        activeSectionId={activeSectionId}
+      />
     </div>
   );
 };

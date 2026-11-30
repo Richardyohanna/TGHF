@@ -1,8 +1,8 @@
-import OurProgrammes from "../sections/OurProgrammes";
+// import OurProgrammes from "../sections/OurProgrammes";
 
 const Programmes = () => (
   <main>
-    <OurProgrammes isPage />
+    {/* <OurProgrammes isPage /> */}
   </main>
 );
 

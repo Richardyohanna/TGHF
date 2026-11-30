@@ -1,10 +1,10 @@
-import { Mail, MapPin, Phone } from "lucide-react";
-import { Link } from "react-router-dom";
-import { contactInfo } from "../contactInfo";
+// import { Mail, MapPin, Phone } from "lucide-react";
+// import { Link } from "react-router-dom";
+// import { contactInfo } from "../contactInfo";
 
 const Contact = () => (
   <main>
-    <section
+    {/* <section
       id="contact-us"
       aria-labelledby="contact-heading"
       className="bg-white px-5 py-16 sm:px-8 sm:py-20 lg:px-12 lg:py-24"
@@ -20,8 +20,8 @@ const Contact = () => (
           Contact The George Hopenest Foundation
         </h1>
         <p className="mt-5 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg">
-          For questions about our work, partnerships or ways to get involved,
-          contact us using the details below.
+          Discuss a food donation, recurring partnership, logistics support or
+          another way to get involved using the details below.
         </p>
         <div className="mt-9 grid gap-5 md:grid-cols-3">
           <a
@@ -61,7 +61,7 @@ const Contact = () => (
           Explore Ways to Get Involved
         </Link>
       </div>
-    </section>
+    </section> */}
   </main>
 );
 

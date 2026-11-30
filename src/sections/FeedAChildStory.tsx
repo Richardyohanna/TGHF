@@ -1,6 +1,8 @@
 import { motion, useReducedMotion, type Variants } from "framer-motion";
-import underline from "../assets/Curved green underline (1).png";
-import founderImage from "../assets/f2.jpeg";
+import underline from "../assets/optimized/images/Curved green underline (1).webp";
+import founderImage from "../assets/optimized/images/f2.webp";
+import founderImageSmall from "../assets/optimized/images/f2-480.webp";
+import founderImageMedium from "../assets/optimized/images/f2-960.webp";
 
 // 👉 Replace with your founder photo (import from assets or paste a link)
 const FOUNDER_IMAGE = founderImage;
@@ -118,7 +120,13 @@ const FeedAChildStory = () => {
           >
             <img
               src={FOUNDER_IMAGE}
+              srcSet={`${founderImageSmall} 480w, ${founderImageMedium} 960w, ${FOUNDER_IMAGE} 1179w`}
+              sizes="(max-width: 768px) 80vw, 42vw"
               alt="Queenette Martins, founder of Feed a Child"
+              width={1179}
+              height={1427}
+              loading="lazy"
+              decoding="async"
               className="h-full w-full object-cover"
             />
             {/* Gentle gradient so the photo blends into the blue */}

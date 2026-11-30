@@ -23,11 +23,11 @@ const Footer = () => (
             className="inline-flex rounded-xl bg-white p-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
           >
             <img
-              src="/logo.png"
+              src="/logo.webp"
               alt="The George Hopenest Foundation"
               className="h-auto w-44"
-              width="181"
-              height="159"
+              width="512"
+              height="445"
               loading="lazy"
             />
           </Link>

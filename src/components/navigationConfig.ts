@@ -26,7 +26,7 @@ export const navigationItems: NavigationItem[] = [
     children: [
       
       { label: "Who We Are", to: "/#who-we-are" },
-      { label: "Our Programmes", to: "/#programmes" },
+      { label: "What We Do", to: "/#programmes" },
       { label: "Our Impact", to: "/#impact-preview" },
       {
         label: "Working Together for Greater Impact",

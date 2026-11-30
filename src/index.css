@@ -111,7 +111,11 @@ html {
   white-space: nowrap;
 }
 
-.quick-nav__link:hover,
+.quick-nav__link:hover:not(.quick-nav__link--active) {
+  border-color: var(--primary-green);
+  color: var(--primary-green);
+}
+
 .quick-nav__link--active {
   border-color: var(--primary-blue);
   color: var(--primary-blue);

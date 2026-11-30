@@ -1,0 +1,131 @@
+import video21 from "../assets/optimized/videos/21.mp4";
+import video37 from "../assets/optimized/videos/37.mp4";
+import testimonyVideo from "../assets/optimized/videos/testimony.mp4";
+import storyVideoPoster from "../assets/optimized/images/tghf/images/story-video-poster.webp";
+import communityVideoPoster from "../assets/optimized/images/tghf/images/community-video-poster.webp";
+import testimonyVideoPoster from "../assets/optimized/images/tghf/images/testimony-video-poster.webp";
+import photo5 from "../assets/optimized/images/5.webp";
+import photo5Small from "../assets/optimized/images/5-480.webp";
+import photo5Medium from "../assets/optimized/images/5-960.webp";
+import photo13 from "../assets/optimized/images/13.webp";
+import photo13Small from "../assets/optimized/images/13-480.webp";
+import photo13Medium from "../assets/optimized/images/13-960.webp";
+import photo14 from "../assets/optimized/images/14.webp";
+import photo14Small from "../assets/optimized/images/14-480.webp";
+import photo14Medium from "../assets/optimized/images/14-960.webp";
+import photo16 from "../assets/optimized/images/16.webp";
+import photo16Small from "../assets/optimized/images/16-480.webp";
+import photo16Medium from "../assets/optimized/images/16-960.webp";
+import photo19 from "../assets/optimized/images/19.webp";
+import photo19Small from "../assets/optimized/images/19-480.webp";
+import photo19Medium from "../assets/optimized/images/19-960.webp";
+import { getTghfVideoUrl } from "../utils/mediaStorage";
+
+export interface TGHFVideo {
+  id: string;
+  title: string;
+  description: string;
+  category: string;
+  thumbnail: string;
+  videoUrl: string;
+  thumbnailWidth: number;
+  thumbnailHeight: number;
+}
+
+export interface TGHFPhoto {
+  id: string;
+  image: string;
+  title: string;
+  category: string;
+  alt: string;
+  srcSet: string;
+  width: number;
+  height: number;
+}
+
+export const tghfVideos: TGHFVideo[] = [
+  {
+    id: "foundation-message",
+    title: "A Message from the Founder.",
+    description: "A personal message from the founder of The George Hopenest Foundation.",
+    category: "Our Story",
+    thumbnail: storyVideoPoster,
+    videoUrl: getTghfVideoUrl("21.mp4", video21),
+    thumbnailWidth: 464,
+    thumbnailHeight: 832,
+  },
+  {
+    id: "community-visit",
+    title: "A Visit with Children",
+    description: "A brief video from a visit with children in a classroom setting.",
+    category: "Community Support",
+    thumbnail: communityVideoPoster,
+    videoUrl: getTghfVideoUrl("37.mp4", video37),
+    thumbnailWidth: 464,
+    thumbnailHeight: 832,
+  },
+  {
+    id: "girl-testimony",
+    title: "A Girl's Testimony",
+    description: "A girl shares a personal message about support for children's education.",
+    category: "Testimonies",
+    thumbnail: testimonyVideoPoster,
+    videoUrl: getTghfVideoUrl("testimony.mp4", testimonyVideo),
+    thumbnailWidth: 352,
+    thumbnailHeight: 624,
+  },
+];
+
+export const tghfPhotos: TGHFPhoto[] = [
+  {
+    id: "school-community",
+    image: photo5,
+    srcSet: `${photo5Small} 480w, ${photo5Medium} 960w, ${photo5} 1600w`,
+    width: 1600,
+    height: 1200,
+    title: "A community visit at school",
+    category: "Community Support",
+    alt: "School children gathered with community visitors outside their school.",
+  },
+  {
+    id: "community-food-support",
+    image: photo13,
+    srcSet: `${photo13Small} 480w, ${photo13Medium} 960w, ${photo13} 1600w`,
+    width: 1600,
+    height: 900,
+    title: "Community food support",
+    category: "Community Support",
+    alt: "Community members gathered with donated food supplies.",
+  },
+  {
+    id: "community-fundraising",
+    image: photo14,
+    srcSet: `${photo14Small} 480w, ${photo14Medium} 960w, ${photo14} 1600w`,
+    width: 1600,
+    height: 1200,
+    title: "A community fundraising moment",
+    category: "Community Support",
+    alt: "A group of young people holding fundraising cheques.",
+  },
+  {
+    id: "children-community-visit",
+    image: photo16,
+    srcSet: `${photo16Small} 480w, ${photo16Medium} 960w, ${photo16} 1200w`,
+    width: 1200,
+    height: 1600,
+    title: "Connecting with children",
+    category: "Education and Child Support",
+    alt: "Foundation representatives and children together outdoors.",
+  },
+  {
+    id: "team-outreach",
+    image: photo19,
+    srcSet: `${photo19Small} 480w, ${photo19Medium} 960w, ${photo19} 1200w`,
+    width: 1200,
+    height: 1600,
+    title: "The TGHF team in the community",
+    category: "Community Outreach",
+    alt: "Members of the TGHF team gathered during an outdoor visit.",
+  },
+
+];

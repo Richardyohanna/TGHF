@@ -2,19 +2,19 @@ import { useRef } from "react";
 import { useInView } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
-import legend from "../assets/legend-supermarket.jpeg";
-import manjat from "../assets/manjat-farms.jpeg";
-import limlim from "../assets/limlim.jpeg";
-import profundis from "../assets/profundis-farms.jpeg";
-import ifgreen from "../assets/ifgreen-foods.jpeg";
+import legend from "../assets/optimized/images/legend-supermarket.webp";
+import manjat from "../assets/optimized/images/manjat-farms.webp";
+import limlim from "../assets/optimized/images/limlim.webp";
+import profundis from "../assets/optimized/images/profundis-farms.webp";
+import ifgreen from "../assets/optimized/images/ifgreen-foods.webp";
 import Reveal from "../components/Reveal";
 
 const partnerLogos = [
-  { name: "Legend Supermarket", src: legend },
-  { name: "Manjat Farms Limited", src: manjat },
-  { name: "Limlim", src: limlim },
-  { name: "Profundis Farms Nigeria Limited", src: profundis },
-  { name: "IfGreen Foods", src: ifgreen },
+  { name: "Legend Supermarket", src: legend, width: 526, height: 180 },
+  { name: "Manjat Farms Limited", src: manjat, width: 392, height: 387 },
+  { name: "Limlim", src: limlim, width: 834, height: 886 },
+  { name: "Profundis Farms Nigeria Limited", src: profundis, width: 972, height: 180 },
+  { name: "IfGreen Foods", src: ifgreen, width: 726, height: 421 },
 ];
 
 // Scrolling logo strip: the list is shown twice and slid by exactly half its width, so the loop never jumps
@@ -126,10 +126,17 @@ const WhoWeAre = () => {
               The George Hopenest Foundation
             </h3>
             <p className="mx-auto mt-4 max-w-3xl text-base leading-relaxed text-[#0d1b4c] sm:text-lg lg:mx-0 xl:text-xl">
-              We bring communities, farmers, food businesses and other partners
-              together to improve children&apos;s access to nutritious food and
-              education, and to create practical skills opportunities for women
-              and girls.
+              TGHF is a humanitarian and community development foundation
+              focused on redirecting safe surplus food to children and
+              communities that need it. We connect food businesses, farmers,
+              manufacturers and distributors with underserved schools and
+              community partners.
+            </p>
+            <p className="mx-auto mt-3 max-w-3xl text-base leading-relaxed text-[#0d1b4c] sm:text-lg lg:mx-0 xl:text-xl">
+              Our work addresses two practical needs at once: preventing
+              avoidable food waste and helping children access regular, varied
+              meals. Better nutrition supports wellbeing, learning and the
+              foundation&apos;s wider programmes for women and girls.
             </p>
 
             <Link
@@ -168,7 +175,8 @@ const WhoWeAre = () => {
                 }}
               >
                 <div className="hopenest-track flex w-max items-center">
-                  {[...partnerLogos, ...partnerLogos].map(({ name, src }, i) => {
+                  {[...partnerLogos, ...partnerLogos].map(
+                    ({ name, src, width, height }, i) => {
                     const isCopy = i >= partnerLogos.length;
 
                     return (
@@ -182,13 +190,17 @@ const WhoWeAre = () => {
                         <img
                           src={src}
                           alt={isCopy ? "" : name}
+                          width={width}
+                          height={height}
                           className="h-full w-full object-contain"
                           loading="lazy"
+                          decoding="async"
                           draggable={false}
                         />
                       </div>
                     );
-                  })}
+                    },
+                  )}
                 </div>
               </div>
             </div>

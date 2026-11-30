@@ -1,59 +1,87 @@
-import { ArrowRight } from "lucide-react";
-import { Link } from "react-router-dom";
-import Reveal from "../components/Reveal";
+import AboutHero from "../sections/AboutHero";
+import AboutTeamSection from "../sections/AboutTeamSection";
+import AboutUs from "../sections/AboutUs";
+import AboutWhoWeAre from "../sections/AboutWhoWeAre";
+import VideoShowcase from "../sections/VideoShowcase";
+
+
+import type { TeamMember } from "../sections/AboutTeamSection";
+
+export const trustees: TeamMember[] = [
+  {
+    id: "trustee-1",
+    name: "Queenette Martins",
+    position: "Founder & Chairperson, Board of Trustees",
+    image: "https://i.pravatar.cc/600?img=47",
+    bio: "Provides the vision and leadership behind the Foundation, guiding its mission to connect available resources with vulnerable individuals and communities while building meaningful partnerships for humanitarian support."
+  },
+  {
+    id: "trustee-2",
+    name: "Mrs. Vera Idoko Martins",
+    position: "Member, Board of Trustees",
+    image: "https://i.pravatar.cc/600?img=47",
+    bio: "Contributes to the Foundation's strategic direction and governance, supporting partnerships and initiatives that make essential resources more accessible to underserved communities."
+  },
+  {
+    id: "trustee-3",
+    name: "Mrs. Maria Habib",
+    position: "Educational Director, Board of Trustees",
+    image: "https://i.pravatar.cc/600?img=47",
+    bio: "Provides guidance on the Foundation's educational support efforts, helping advance initiatives that address children's learning needs and create better opportunities for their future."
+  },
+  {
+    id: "trustee-4",
+    name: "Dr. Roy Habib",
+    position: "Member, Board of Trustees",
+    image: "https://i.pravatar.cc/600?img=47",
+    bio: "Supports the Foundation's humanitarian objectives through strategic guidance and oversight, helping strengthen its efforts to connect available resources with people and communities in need."
+  }
+];
+
+export const advisors: TeamMember[] = [
+  {
+    id: "advisor-1",
+    name: "Mr. Samuel Nwankwo",
+    position: "Lead Advisory Member",
+    image: "https://i.pravatar.cc/600?img=47",
+    bio: "Provides professional guidance on organisational growth, partnerships, and strategic development."
+  },
+  {
+    id: "advisor-2",
+    name: "Dr. Amina Yusuf",
+    position: "Community Development Advisor",
+    image: "https://i.pravatar.cc/600?img=47",
+    bio: "Offers advisory support on community engagement and sustainable development initiatives."
+  },
+  {
+    id: "advisor-3",
+    name: "Mrs. Victoria James",
+    position: "Humanitarian Development Advisor",
+    image: "https://i.pravatar.cc/600?img=47",
+    bio: "Provides guidance on humanitarian engagement and programmes supporting vulnerable communities."
+  },
+  {
+    id: "advisor-4",
+    name: "Mr. Michael Eze",
+    position: "Partnerships Advisor",
+    image: "https://i.pravatar.cc/600?img=47",
+    bio: "Supports partnership development and collaboration with organisations and potential donors."
+  }
+];
+
 
 const About = () => (
-  <main>
-    <section
-      id="about-overview"
-      aria-labelledby="about-heading"
-      className="scroll-mt-16 bg-white px-5 py-16 sm:px-8 sm:py-20 lg:px-12 lg:py-24"
-    >
-      <Reveal>
-        <div className="mx-auto max-w-4xl">
-          <p className="text-sm font-bold uppercase tracking-[0.18em] text-primary-green">
-            About TGHF
-          </p>
-          <h1
-            id="about-heading"
-            className="mt-3 text-3xl font-bold leading-tight text-primary-blue sm:text-4xl lg:text-5xl"
-          >
-            Listening to communities. Bringing people together.
-          </h1>
-          <p className="mt-6 text-lg leading-relaxed text-slate-700">
-            The George Hopenest Foundation works with farmers, food businesses,
-            community organisations and other partners to improve children&apos;s
-            access to nutritious food, support their education and create
-            practical skills opportunities for women and girls.
-          </p>
-          <p className="mt-4 text-base leading-relaxed text-slate-600 sm:text-lg">
-            Our work begins by listening to communities and understanding their
-            needs. We then connect people and organisations who can help, and
-            coordinate their contributions so support can reach the communities
-            it is intended for.
-          </p>
-          <div className="mt-9 flex flex-wrap gap-3">
-            <Link
-              to="/programmes"
-              className="group inline-flex min-h-11 items-center gap-2 rounded-lg bg-primary-blue px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-primary-green focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-blue"
-            >
-              Explore Our Programmes
-              <ArrowRight
-                size={17}
-                aria-hidden="true"
-                className="transition-transform group-hover:translate-x-1 motion-reduce:transition-none"
-              />
-            </Link>
-            <Link
-              to="/impact"
-              className="inline-flex min-h-11 items-center rounded-lg border border-primary-blue px-5 py-3 text-sm font-semibold text-primary-blue transition-colors hover:bg-blue-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-blue"
-            >
-              See Our Impact
-            </Link>
-          </div>
-        </div>
-      </Reveal>
-    </section>
+  <main className="bg-white">
+    <AboutUs />
+    <AboutHero />
+    <AboutWhoWeAre />
+    <AboutTeamSection
+      trustees={trustees}
+      advisors={advisors}
+    />
+    <VideoShowcase />
+
+
   </main>
 );
 

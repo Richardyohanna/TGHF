@@ -1,36 +1,45 @@
 import { useEffect, useRef, useState } from "react";
 import type { TouchEvent } from "react";
 import { useInView, useReducedMotion } from "framer-motion";
-import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 
-import readingImg from "../assets/a1.jpeg";
-import schoolchildrenImg from "../assets/a2.jpeg";
-import greenEdge from "../assets/Curved green photo edge.png";
-import whitePanel from "../assets/TGHF Hero/White text panel.png";
-import greenUpperCurve from "../assets/Green upper curve (1).png";
-import goldPhotoCurve from "../assets/TGHF Hero/Gold photo curve.png";
-// import lowerWash from "../assets/TGHF Hero/Lower corner wash.png";
-import dotActive from "../assets/TGHF Hero/Active slide indicator.png";
-import dotIdle from "../assets/TGHF Hero/Second slide indicator.png";
+import readingImg from "../assets/optimized/images/a1.webp";
+import readingImgSmall from "../assets/optimized/images/a1-480.webp";
+import readingImgMedium from "../assets/optimized/images/a1-960.webp";
+import schoolchildrenImg from "../assets/optimized/images/a2.webp";
+import schoolchildrenImgSmall from "../assets/optimized/images/a2-480.webp";
+import schoolchildrenImgMedium from "../assets/optimized/images/a2-960.webp";
+import greenEdge from "../assets/optimized/images/Curved green photo edge.webp";
+import whitePanel from "../assets/optimized/images/TGHF Hero/White text panel.webp";
+import greenUpperCurve from "../assets/optimized/images/Green upper curve (1).webp";
+import goldPhotoCurve from "../assets/optimized/images/TGHF Hero/Gold photo curve.webp";
+import dotActive from "../assets/optimized/images/TGHF Hero/Active slide indicator.webp";
+import dotIdle from "../assets/optimized/images/TGHF Hero/Second slide indicator.webp";
 
 const slides = [
-  {
-    image: readingImg,
-    alt: "A volunteer reading with schoolchildren",
-    position: "object-[center_5%]",
-    blue: "Every child deserves",
-    green: "room to grow",
-    text: "We work alongside communities and partners to help children access food and education and to create opportunities for women and young people",
-  },
-  {
-    // Placeholder second slide, replace with your real content
+   {
     image: schoolchildrenImg,
+    imageSrcSet: `${schoolchildrenImgSmall} 480w, ${schoolchildrenImgMedium} 960w, ${schoolchildrenImg} 1280w`,
+    imageWidth: 1280,
+    imageHeight: 854,
     alt: "Smiling schoolchildren holding a bowl of food",
     position: "object-[70%_center]",
+    blue: "Turning Surplus Food into",
+    green: "Greater Purpose.",
+    text: "TGHF coordinates suitable food donations and redirects them to children, rural schools and community partners."
+  },
+  {
+    image: readingImg,
+    imageSrcSet: `${readingImgSmall} 480w, ${readingImgMedium} 960w, ${readingImg} 1022w`,
+    imageWidth: 1022,
+    imageHeight: 1242,
+    alt: "A volunteer reading with schoolchildren",
+    position: "object-[center_5%]",
     blue: "Helping children eat well and",
     green: "stay in school.",
-    text: "Before we ask children what they want to be when they grow up, we must make sure they have what they need to grow."
+    text: "Before we ask children what they want to be when they grow up, we must make sure they have what they need to grow.",
   },
+
 ];
 
 const AUTOPLAY_MS = 8000;
@@ -209,8 +218,15 @@ const Hero = () => {
                 <img
                   key={s.alt}
                   src={s.image}
+                  srcSet={s.imageSrcSet}
+                  sizes="(min-width: 1024px) 59vw, 100vw"
                   alt={s.alt}
                   aria-hidden={!isActive}
+                  width={s.imageWidth}
+                  height={s.imageHeight}
+                  loading={isActive ? "eager" : "lazy"}
+                  fetchPriority={isActive && i === 0 ? "high" : "auto"}
+                  decoding="async"
                   className={`hero-photo absolute inset-0 h-full w-full object-cover will-change-transform ${s.position} ${
                     isActive ? "is-active z-10" : "z-0"
                   }`}
@@ -254,7 +270,7 @@ const Hero = () => {
 
                   <Heading
                     style={step(1)}
-                    className="hero-reveal text-[clamp(1.6rem,6.5vw,2.4rem)] font-extrabold uppercase leading-[1.1] text-primary-blue lg:text-[clamp(1.5rem,3.4vw,4rem)]"
+                    className="hero-reveal text-[clamp(1.6rem,6.5vw,2.4rem)] font-extrabold uppercase leading-[1.3] text-primary-blue lg:text-[clamp(1.5rem,3.0vw,3.5rem)]"
                   >
                     {s.blue}{" "}
                     <span className="text-primary-green">{s.green}</span>
@@ -274,24 +290,24 @@ const Hero = () => {
                     <a
                       href="#partnership"
                       tabIndex={isActive ? 0 : -1}
-                      className="group inline-flex w-full items-center justify-center gap-3 rounded-sm bg-primary-blue px-5 py-3 text-xs font-semibold uppercase tracking-wide text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-primary-green active:translate-y-0 active:scale-[0.98] motion-reduce:transform-none motion-reduce:transition-none lg:w-auto lg:py-2.5"
+                      className="group inline-flex w-full items-center justify-center gap-3 rounded-sm bg-primary-blue px-5 py-3 text-sm font-semibold uppercase tracking-wide text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-primary-green active:translate-y-0 active:scale-[0.98] motion-reduce:transform-none motion-reduce:transition-none lg:w-auto lg:py-2.5"
                     >
-                      Offer Food
-                      <ArrowRight
+                      Partner With Us
+                      {/* <ArrowRight
                         size={14}
                         className="transition-transform group-hover:translate-x-1 motion-reduce:transition-none"
-                      />
+                      /> */}
                     </a>
                     <a
-                      href="#contact"
+                      href={i === 0 ? "#partnership" : "#education"}
                       tabIndex={isActive ? 0 : -1}
-                      className="group inline-flex w-full items-center justify-center gap-3 rounded-sm border border-primary-blue px-5 py-3 text-xs font-semibold uppercase tracking-wide text-primary-blue transition-all duration-300 hover:-translate-y-0.5 hover:bg-primary-blue hover:text-white active:translate-y-0 active:scale-[0.98] motion-reduce:transform-none motion-reduce:transition-none lg:w-auto lg:py-2.5"
+                      className="group inline-flex w-full items-center justify-center gap-3 rounded-sm border border-primary-blue px-5 py-3 text-sm font-semibold uppercase tracking-wide text-primary-blue transition-all duration-300 hover:-translate-y-0.5 hover:bg-primary-blue hover:text-white active:translate-y-0 active:scale-[0.98] motion-reduce:transform-none motion-reduce:transition-none lg:w-auto lg:py-2.5"
                     >
-                      Support Education
-                      <ArrowRight
+                      {i === 0 ? "Help Redirect Surplus" : "Support Education"}
+                      {/* <ArrowRight
                         size={14}
                         className="transition-transform group-hover:translate-x-1 motion-reduce:transition-none"
-                      />
+                      /> */}
                     </a>
                   </div>
                 </div>

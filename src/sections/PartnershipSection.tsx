@@ -11,9 +11,12 @@ import { ArrowRight, Handshake, Sprout, Users } from "lucide-react";
 import { Link } from "react-router-dom";
 import Reveal from "../components/Reveal";
 
-import backdrop from "../assets/backdrop.png";
-import reading from "../assets/shake.jpeg";
-import handshake from "../assets/manjat_partnership.jpeg";
+import backdrop from "../assets/optimized/images/backdrop.webp";
+import reading from "../assets/optimized/images/shake.webp";
+import readingSmall from "../assets/optimized/images/shake-480.webp";
+import readingMedium from "../assets/optimized/images/shake-960.webp";
+import handshake from "../assets/optimized/images/manjat_partnership.webp";
+import handshakeSmall from "../assets/optimized/images/manjat_partnership-480.webp";
 
 /**
  * Every photo is cut to the same tilted, rounded frame (drawn from the original
@@ -24,12 +27,18 @@ import handshake from "../assets/manjat_partnership.jpeg";
 const slides = [
   {
     src: reading,
+    srcSet: `${readingSmall} 480w, ${readingMedium} 960w, ${reading} 1280w`,
+    width: 1280,
+    height: 854,
     alt: "A TGHF volunteer reading with children in school uniform",
     caption: "Reading with children",
     position: "50% 50%",
   },
   {
     src: handshake,
+    srcSet: `${handshakeSmall} 480w, ${handshake} 810w`,
+    width: 810,
+    height: 1080,
     alt: "Two people shaking hands to seal a partnership agreement",
     caption: "Partnership agreed",
     position: "50% 55%",
@@ -130,7 +139,13 @@ function PhotoFrame() {
           <motion.img
             key={slides[index].src}
             src={slides[index].src}
+            srcSet={slides[index].srcSet}
+            sizes="(max-width: 520px) 90vw, 460px"
             alt={slides[index].alt}
+            width={slides[index].width}
+            height={slides[index].height}
+            loading="lazy"
+            decoding="async"
             className="absolute inset-0 h-full w-full object-cover"
             style={{ objectPosition: slides[index].position }}
             initial={{ opacity: 0, scale: reduceMotion ? 1 : 1.06 }}
@@ -187,7 +202,7 @@ export default function PartnershipSection() {
           {/* <p className="text-sm font-bold uppercase tracking-[0.2em] text-primary-blue">
             Our Partnership
           </p> */}
-          <h2 className=" text-2xl font-extrabold tracking-tight md:text-4xl">
+          <h2 className=" text-center text-2xl font-bold uppercase leading-[1.08] text-primary-blue sm:text-3xl lg:text-4xl">
             Working Together for Greater Impact
           </h2>
           <p className="mx-auto mt-5 text-[#0d1b4c] max-w-2xl text-base leading-relaxed md:text-lg">

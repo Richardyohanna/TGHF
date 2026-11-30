@@ -6,7 +6,7 @@ import {
   useReducedMotion,
 } from "framer-motion";
 import { ChevronDown } from "lucide-react";
-import { NavLink } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 
 import {
   navigationItems,
@@ -17,11 +17,19 @@ import {
 type NavigationMenuProps = {
   variant: "desktop" | "sticky" | "mobile";
   onNavigate?: () => void;
+  activeNavigationId: string | null;
+  activeSectionId: string | null;
 };
 
-const NavigationMenu = ({ variant, onNavigate }: NavigationMenuProps) => {
+const NavigationMenu = ({
+  variant,
+  onNavigate,
+  activeNavigationId,
+  activeSectionId,
+}: NavigationMenuProps) => {
   const [openMenu, setOpenMenu] = useState<string | null>(null);
   const reduceMotion = useReducedMotion();
+  const { pathname } = useLocation();
   const triggerRefs = useRef(new Map<string, HTMLButtonElement>());
   const submenuRefs = useRef(new Map<string, HTMLUListElement>());
   const isMobile = variant === "mobile";
@@ -58,27 +66,45 @@ const NavigationMenu = ({ variant, onNavigate }: NavigationMenuProps) => {
     links[nextIndex].focus();
   };
 
-  const renderSubmenuItem = (link: NavigationLink) => (
+  const isSubmenuLinkActive = (link: NavigationLink) => {
+    const hashIndex = link.to.indexOf("#");
+    const targetPath = hashIndex < 0 ? link.to : link.to.slice(0, hashIndex);
+    const targetHash = hashIndex < 0 ? "" : link.to.slice(hashIndex + 1);
+    const normalizedTargetPath = targetPath || "/";
+
+    return (
+      pathname === normalizedTargetPath &&
+      (targetHash
+        ? activeSectionId === targetHash
+        : activeNavigationId === normalizedTargetPath)
+    );
+  };
+
+  const renderSubmenuItem = (link: NavigationLink) => {
+    const isActive = isSubmenuLinkActive(link);
+
+    return (
     <li key={`${link.label}-${link.to}`}>
-      <NavLink
+      <Link
         to={link.to}
         onClick={closeMenu}
-        className={({ isActive }) =>
-          `flex min-h-11 items-center rounded-lg px-3 py-2 text-sm leading-snug transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-primary-blue ${
-            isActive
-              ? "bg-blue-50 font-semibold text-primary-blue"
-              : "text-slate-700 hover:bg-blue-50 hover:text-primary-blue"
-          }`
-        }
+        aria-current={isActive ? "location" : undefined}
+        className={`flex min-h-11 items-center rounded-lg px-3 py-2 text-sm leading-snug transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-primary-blue ${
+          isActive
+            ? "bg-blue-50 font-semibold text-primary-blue"
+            : "text-slate-700 hover:bg-green-50 hover:text-primary-blue"
+        }`}
       >
         {link.label}
-      </NavLink>
+      </Link>
     </li>
-  );
+    );
+  };
 
   const renderDesktopItem = (item: NavigationItem) => {
     const hasChildren = Boolean(item.children?.length);
     const isOpen = openMenu === item.id;
+    const isActive = activeNavigationId === item.id;
 
     return (
       <li
@@ -123,11 +149,13 @@ const NavigationMenu = ({ variant, onNavigate }: NavigationMenuProps) => {
         }}
       >
         <div className="flex items-center">
-          <NavLink
+          <Link
             to={item.to}
-            end={item.to === "/"}
             onClick={() => setOpenMenu(null)}
-            className={({ isActive }) =>
+            aria-current={
+              isActive ? (pathname === item.to ? "page" : "location") : undefined
+            }
+            className={
               isSticky
                 ? `quick-nav__link${isActive ? " quick-nav__link--active" : ""}`
                 : `flex min-h-11 items-center border-b-2 px-1 pb-1 text-sm font-medium transition-colors xl:text-base ${
@@ -138,7 +166,7 @@ const NavigationMenu = ({ variant, onNavigate }: NavigationMenuProps) => {
             }
           >
             {item.label}
-          </NavLink>
+          </Link>
 
           {hasChildren && (
             <button
@@ -202,24 +230,25 @@ const NavigationMenu = ({ variant, onNavigate }: NavigationMenuProps) => {
   const renderMobileItem = (item: NavigationItem) => {
     const hasChildren = Boolean(item.children?.length);
     const isOpen = openMenu === item.id;
+    const isActive = activeNavigationId === item.id;
 
     return (
       <li key={item.id} className="border-b border-slate-100 last:border-0">
         <div className="flex items-center gap-2">
-          <NavLink
+          <Link
             to={item.to}
-            end={item.to === "/"}
             onClick={closeMenu}
-            className={({ isActive }) =>
-              `flex min-h-12 flex-1 items-center py-3 text-sm font-semibold transition-colors ${
-                isActive
-                  ? "text-primary-blue"
-                  : "text-gray-800 hover:text-primary-blue"
-              }`
+            aria-current={
+              isActive ? (pathname === item.to ? "page" : "location") : undefined
             }
+            className={`flex min-h-12 flex-1 items-center py-3 text-sm font-semibold transition-colors ${
+              isActive
+                ? "text-primary-blue"
+                : "text-gray-800 hover:text-primary-blue"
+            }`}
           >
             {item.label}
-          </NavLink>
+          </Link>
 
           {hasChildren && (
             <button
@@ -256,19 +285,20 @@ const NavigationMenu = ({ variant, onNavigate }: NavigationMenuProps) => {
               <ul className="mb-3 ml-2 border-l-2 border-primary-blue/15 pl-3">
                 {item.children?.map((link) => (
                   <li key={`${link.label}-${link.to}`}>
-                    <NavLink
+                    <Link
                       to={link.to}
                       onClick={closeMenu}
-                      className={({ isActive }) =>
-                        `flex min-h-11 items-center rounded-md px-3 py-2 text-sm leading-snug transition-colors ${
-                          isActive
-                            ? "bg-blue-50 font-semibold text-primary-blue"
-                            : "text-slate-700 hover:bg-blue-50 hover:text-primary-blue"
-                        }`
+                      aria-current={
+                        isSubmenuLinkActive(link) ? "location" : undefined
                       }
+                      className={`flex min-h-11 items-center rounded-md px-3 py-2 text-sm leading-snug transition-colors ${
+                        isSubmenuLinkActive(link)
+                          ? "bg-blue-50 font-semibold text-primary-blue"
+                          : "text-slate-700 hover:bg-green-50 hover:text-primary-blue"
+                      }`}
                     >
                       {link.label}
-                    </NavLink>
+                    </Link>
                   </li>
                 ))}
               </ul>

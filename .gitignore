@@ -11,6 +11,14 @@ node_modules
 dist
 dist-ssr
 *.local
+.env
+.env.*
+!.env.example
+
+# High-resolution source media is retained locally after verified optimization
+/src/assets/originals/
+/src/assets/videos/*.mp4
+/src/assets/manjat/*.mp4
 
 # Editor directories and files
 .vscode/*
