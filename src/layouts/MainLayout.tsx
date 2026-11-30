@@ -154,11 +154,15 @@ const MainLayout = ({ children }: { children: ReactNode }) => {
     const activeNavigationId =
         normalizedPathname === "/"
             ? homepageSectionNavigationIds[activeSectionId] ?? "home"
-            : routeNavigationIds[normalizedPathname] ?? null;
+            : normalizedPathname.startsWith("/programmes/")
+              ? "programmes"
+              : routeNavigationIds[normalizedPathname] ?? null;
     const currentSectionId =
         normalizedPathname === "/"
             ? activeSectionId
-            : hash.slice(1) || null;
+            : normalizedPathname.startsWith("/programmes/")
+              ? normalizedPathname.split("/")[2] ?? null
+              : hash.slice(1) || null;
 
     return (
         <div className="min-h-screen">

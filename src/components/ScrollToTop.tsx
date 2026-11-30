@@ -2,13 +2,20 @@ import { useLayoutEffect } from "react";
 import { useLocation, useNavigationType } from "react-router-dom";
 
 const ScrollToTop = () => {
-  const { hash, pathname } = useLocation();
+  const { hash, pathname, state } = useLocation();
   const navigationType = useNavigationType();
   const prefersReducedMotion = window.matchMedia(
     "(prefers-reduced-motion: reduce)",
   ).matches;
+  const restoringImpactScroll =
+    pathname === "/impact" &&
+    state !== null &&
+    typeof state === "object" &&
+    "restoreImpactScroll" in state &&
+    state.restoreImpactScroll === true;
 
   useLayoutEffect(() => {
+    if (restoringImpactScroll) return;
     if (navigationType === "POP" && !hash) return;
 
     if (hash) {
@@ -34,7 +41,7 @@ const ScrollToTop = () => {
         behavior: prefersReducedMotion ? "auto" : "smooth",
       });
     }
-  }, [hash, navigationType, pathname, prefersReducedMotion]);
+  }, [hash, navigationType, pathname, prefersReducedMotion, restoringImpactScroll]);
 
   return null;
 };

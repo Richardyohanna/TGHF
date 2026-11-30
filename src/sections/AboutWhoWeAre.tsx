@@ -58,7 +58,7 @@ const AboutWhoWeAre = () => {
 
       <section
         aria-labelledby="mission-heading"
-        className="relative overflow-hidden bg-[#F3F8FC] px-5 py-20 sm:px-8 sm:py-24 lg:px-12 lg:py-28"
+        className="relative isolate overflow-hidden bg-[#F3F8FC] px-5 py-12 sm:px-8 sm:py-14 lg:px-12 lg:py-16 scroll-mt-28"
       >
         {/* Decorative background elements */}
         <div className="pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full border border-[#0756A3]/[0.06]" />
@@ -70,13 +70,13 @@ const AboutWhoWeAre = () => {
           {/* Section heading */}
           <motion.div
             {...reveal()}
-            className="mx-auto mb-14 max-w-3xl text-center sm:mb-16"
+            className="mx-auto mb-8 max-w-3xl text-center sm:mb-10"
           >
 
 
             <h2
               id="mission-heading"
-              className="mt-5 text-2xl uppercase font-extrabold leading-tight tracking-tight text-primary-blue sm:text-4xl lg:text-4xl"
+              className="mt-0 scroll-mt-28 text-2xl uppercase font-extrabold leading-tight tracking-tight text-primary-blue sm:text-4xl lg:text-4xl"
             >
               Driven by Purpose.
               <span className="block text-[#1682C5]">
@@ -97,7 +97,7 @@ const AboutWhoWeAre = () => {
             {/* OUR MISSION */}
             <motion.article
               {...reveal(0.05)}
-              className="group relative flex min-h-[390px] flex-col overflow-hidden rounded-2xl bg-[#063B70] p-8 text-white shadow-xl shadow-[#063B70]/10 transition-all duration-500 hover:-translate-y-1 sm:p-10 lg:p-12"
+              className="group relative flex min-h-[340px] flex-col overflow-hidden rounded-2xl bg-[#063B70] p-8 text-white shadow-xl shadow-[#063B70]/10 transition-all duration-500 hover:-translate-y-1 sm:p-10 lg:p-12"
             >
               {/* Decorative background */}
               <div className="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full border border-white/10 transition-transform duration-700 group-hover:scale-110" />
@@ -123,7 +123,7 @@ const AboutWhoWeAre = () => {
                 </div>
               </div>
 
-              <div className="relative mt-12 flex-1 sm:mt-16">
+              <div className="relative mt-8 flex-1 sm:mt-10">
                 <h3 className="text-2xl uppercase font-extrabold tracking-tight sm:text-4xl">
                   Our Mission
                 </h3>
@@ -148,7 +148,7 @@ const AboutWhoWeAre = () => {
             {/* OUR VISION */}
             <motion.article
               {...reveal(0.12)}
-              className="group relative flex min-h-[390px] flex-col overflow-hidden rounded-2xl border border-[#0756A3]/10 bg-white p-8 shadow-lg shadow-[#063B70]/[0.05] transition-all duration-500 hover:-translate-y-1 hover:shadow-xl sm:p-10 lg:p-12"
+              className="group relative flex min-h-[340px] flex-col overflow-hidden rounded-2xl border border-[#0756A3]/10 bg-white p-8 shadow-lg shadow-[#063B70]/[0.05] transition-all duration-500 hover:-translate-y-1 hover:shadow-xl sm:p-10 lg:p-12"
             >
               {/* Decorative background */}
               <div className="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full border border-[#0756A3]/[0.07] transition-transform duration-700 group-hover:scale-110" />
@@ -174,7 +174,7 @@ const AboutWhoWeAre = () => {
                 </div>
               </div>
 
-              <div className="relative mt-12 flex-1 sm:mt-16">
+              <div className="relative mt-8 flex-1 sm:mt-10">
                 <h3 className="text-2xl uppercase font-extrabold tracking-tight text-[#063B70] sm:text-4xl">
                   Our Vision
                 </h3>
@@ -200,7 +200,7 @@ const AboutWhoWeAre = () => {
           {/* Closing statement */}
           <motion.div
             {...reveal(0.18)}
-            className="mx-auto mt-14 max-w-3xl text-center sm:mt-16"
+            className="mx-auto mt-8 max-w-3xl text-center sm:mt-10"
           >
             <p className="text-base font-semibold leading-relaxed text-[#063B70] sm:text-lg">
               Together, we can turn available resources into meaningful
@@ -214,7 +214,7 @@ const AboutWhoWeAre = () => {
 
       <section
         aria-labelledby="values-heading"
-        className="px-5 mt-20 sm:px-8  lg:px-12"
+        className="px-5 pt-10 pb-12 sm:px-8 sm:pt-12 lg:px-12 lg:pt-14"
       >
         <div className="mx-auto max-w-6xl">
           <motion.header {...reveal()} className="max-w-3xl">

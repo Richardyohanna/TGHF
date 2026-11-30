@@ -28,7 +28,7 @@ const Navbar = ({ activeNavigationId, activeSectionId }: NavbarProps) => {
       }}
       className="sticky top-0 z-50 bg-white shadow-sm lg:relative"
     >
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 lg:justify-around lg:px-8">
+      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-2 sm:px-6 sm:py-2.5 lg:justify-around lg:px-8 lg:py-0">
         <Link
           to="/"
           onClick={() => setMenuOpen(false)}
@@ -93,7 +93,7 @@ const Navbar = ({ activeNavigationId, activeSectionId }: NavbarProps) => {
             transition={{ duration: reduceMotion ? 0 : 0.22, ease: "easeInOut" }}
             className="overflow-hidden border-t border-gray-100 bg-white lg:hidden"
           >
-            <div className="max-h-[calc(100dvh-4rem)] overflow-y-auto px-4 py-3">
+            <div className="max-h-[calc(100dvh-5rem)] overflow-y-auto px-4 py-3">
               <NavigationMenu
                 variant="mobile"
                 onNavigate={() => setMenuOpen(false)}

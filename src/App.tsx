@@ -8,6 +8,7 @@ import Contact from "./pages/Contact";
 import GetInvolved from "./pages/GetInvolved";
 import Home from "./pages/Home";
 import Impact from "./pages/Impact";
+import ImpactStoryPage from "./pages/ImpactStoryPage";
 import Programmes from "./pages/Programmes";
 
 function App() {
@@ -18,6 +19,8 @@ function App() {
         <Route path="/" element={<Home />} />
         <Route path="/about" element={<About />} />
         <Route path="/programmes" element={<Programmes />} />
+        <Route path="/programmes/:programmeId" element={<Programmes />} />
+        <Route path="/impact/:slug" element={<ImpactStoryPage />} />
         <Route path="/impact" element={<Impact />} />
         <Route path="/get-involved" element={<GetInvolved />} />
         <Route path="/contact" element={<Contact />} />

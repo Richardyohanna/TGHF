@@ -76,7 +76,7 @@ const NavigationMenu = ({
       pathname === normalizedTargetPath &&
       (targetHash
         ? activeSectionId === targetHash
-        : activeNavigationId === normalizedTargetPath)
+        : true)
     );
   };
 
@@ -110,18 +110,9 @@ const NavigationMenu = ({
       <li
         key={item.id}
         className="relative"
-        onMouseEnter={() => hasChildren && setOpenMenu(item.id)}
         onMouseLeave={(event) => {
           if (!event.currentTarget.contains(document.activeElement)) {
             setOpenMenu(null);
-          }
-        }}
-        onFocus={(event) => {
-          const focusEnteredFromOutside =
-            !(event.relatedTarget instanceof Node) ||
-            !event.currentTarget.contains(event.relatedTarget);
-          if (hasChildren && focusEnteredFromOutside) {
-            setOpenMenu(item.id);
           }
         }}
         onBlur={(event) => {
@@ -152,6 +143,7 @@ const NavigationMenu = ({
           <Link
             to={item.to}
             onClick={() => setOpenMenu(null)}
+            onMouseEnter={() => hasChildren && setOpenMenu(item.id)}
             aria-current={
               isActive ? (pathname === item.to ? "page" : "location") : undefined
             }

@@ -1,63 +1,230 @@
-// import { Link } from "react-router-dom";
+import { useEffect } from "react";
+import type { MouseEvent } from "react";
+import { motion, useReducedMotion } from "framer-motion";
+import {
+  ArrowRight,
+  Activity,
+  BookOpen,
+  HeartHandshake,
+  MapPin,
+  Sprout,
+  Users,
+} from "lucide-react";
+import { Link } from "react-router-dom";
 
-const Impact = () => (
-  <main className="bg-white px-5 py-16 sm:px-8 sm:py-20 lg:px-12 lg:py-24">
-    {/* <div className="mx-auto max-w-5xl">
-      <p className="text-sm font-bold uppercase tracking-[0.18em] text-primary-green">
-        Our Impact
-      </p>
-      <h1 className="mt-3 text-3xl font-bold leading-tight text-primary-blue sm:text-4xl lg:text-5xl">
-        Practical support, measured responsibly
-      </h1>
-      <p className="mt-5 max-w-3xl text-lg leading-relaxed text-slate-600">
-        TGHF documents its work through the partnerships it coordinates and
-        the community programmes it supports. We do not present estimates or
-        unsupported figures as foundation-wide impact.
-      </p>
+import Reveal from "../components/Reveal";
+import { impactActivities, impactCategories } from "../impactStories";
+import {
+  impactListScrollKey,
+  impactStoryPageContent,
+  type ImpactStoryImage,
+} from "../impactPageContent";
 
-      <div className="mt-12 grid gap-6 md:grid-cols-3">
-        <article className="rounded-2xl border border-slate-200 p-6">
-          <h2 className="text-xl font-bold text-primary-blue">Food Redistribution</h2>
-          <p className="mt-3 leading-relaxed text-slate-600">
-            Suitable surplus food is coordinated through partner arrangements
-            and directed to underserved children, rural schools and community
-            organisations.
-          </p>
-        </article>
-        <article className="rounded-2xl border border-slate-200 p-6">
-          <h2 className="text-xl font-bold text-primary-blue">Child Wellbeing</h2>
-          <p className="mt-3 leading-relaxed text-slate-600">
-            Access to regular and varied meals supports children&apos;s wellbeing
-            and their ability to participate in learning.
-          </p>
-        </article>
-        <article className="rounded-2xl border border-slate-200 p-6">
-          <h2 className="text-xl font-bold text-primary-blue">Community Development</h2>
-          <p className="mt-3 leading-relaxed text-slate-600">
-            TGHF&apos;s wider work includes education support and practical skills
-            development for women and girls.
-          </p>
-        </article>
-      </div>
+const categoryIcons = {
+  "feed-a-child": Sprout,
+  "education-support": BookOpen,
+  "women-skills": HeartHandshake,
+  "community-health": Activity,
+  "displaced-communities": Users,
+  "community-outreach": Users,
+};
 
-      <section className="mt-12 rounded-2xl bg-primary-blue p-7 text-white sm:p-10">
-        <h2 className="text-2xl font-bold">A specific implementation partnership</h2>
-        <p className="mt-4 max-w-3xl leading-relaxed text-white/85">
-          RACO Child &amp; Rural Care Initiative&apos;s free school in Ibeju-Lekki,
-          Lagos, supports 95 children across nursery, primary and secondary
-          education. It is one example of a community partnership and should
-          not be presented as the total number of children reached by TGHF.
-        </p>
+const Impact = () => {
+  const reduceMotion = useReducedMotion();
+
+  useEffect(() => {
+    const savedScroll = window.sessionStorage.getItem(impactListScrollKey);
+    if (savedScroll === null) return;
+
+    const scrollY = Number(savedScroll);
+    if (!Number.isFinite(scrollY)) {
+      window.sessionStorage.removeItem(impactListScrollKey);
+      return;
+    }
+
+    const frame = window.requestAnimationFrame(() => {
+      window.scrollTo({ top: scrollY, behavior: "instant" });
+      window.sessionStorage.removeItem(impactListScrollKey);
+    });
+
+    return () => window.cancelAnimationFrame(frame);
+  }, []);
+
+  const rememberListPosition = (event: MouseEvent<HTMLAnchorElement>) => {
+    if (
+      event.button !== 0 ||
+      event.metaKey ||
+      event.ctrlKey ||
+      event.shiftKey ||
+      event.altKey
+    ) {
+      return;
+    }
+
+    window.sessionStorage.setItem(impactListScrollKey, String(window.scrollY));
+  };
+
+  return (
+    <main className="bg-white text-slate-700">
+      <section
+        aria-labelledby="impact-page-heading"
+        className="relative isolate overflow-hidden bg-[#063B70] text-white"
+      >
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_85%_15%,rgba(61,161,219,0.42),transparent_38%),linear-gradient(125deg,#063B70_15%,#0A4B83_100%)]"
+        />
+        <Reveal>
+          <div className="mx-auto max-w-7xl px-5 py-14 sm:px-8 sm:py-18 lg:px-12 lg:py-20">
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#BFE6FF] sm:text-sm">
+              Stories from our communities
+            </p>
+            <h1
+              id="impact-page-heading"
+              className="mt-4 max-w-3xl text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl lg:text-5xl"
+            >
+              Our Impact
+            </h1>
+            <p className="mt-5 max-w-3xl text-base leading-relaxed text-white/85 sm:text-lg">
+              Explore documented activities, partnerships and community work
+              supported by The George Hopenest Foundation. Each story shares
+              what is known about the work and its reach.
+            </p>
+          </div>
+        </Reveal>
+        <div className="absolute bottom-0 left-0 right-0 h-1 bg-primary-green" />
       </section>
 
-      <Link
-        to="/get-involved"
-        className="mt-9 inline-flex min-h-11 items-center justify-center rounded-lg bg-primary-blue px-5 py-3 font-semibold text-white transition-colors hover:bg-primary-green"
+      <section
+        aria-labelledby="impact-stories-heading"
+        className="px-5 py-12 sm:px-8 sm:py-16 lg:px-12 lg:py-20"
       >
-        Help Create Impact
-      </Link>
-    </div> */}
-  </main>
-);
+        <div className="mx-auto max-w-7xl">
+          <div className="mb-8 max-w-2xl sm:mb-10">
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-primary-blue">
+              Field notes and stories
+            </p>
+            <h2
+              id="impact-stories-heading"
+              className="mt-2 text-2xl font-bold text-[#063B70] sm:text-3xl"
+            >
+              Work across communities
+            </h2>
+          </div>
+
+          <div className="grid items-stretch gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-7">
+            {impactActivities.map((story, index) => {
+              const category = impactCategories.find(
+                ({ id }) => id === story.categoryId,
+              );
+              const Icon = categoryIcons[story.categoryId];
+              const cover: ImpactStoryImage | undefined =
+                story.gallery[0] ??
+                impactStoryPageContent[story.id]?.cover;
+              const summary =
+                impactStoryPageContent[story.id]?.summary ??
+                story.description;
+              const storyUrl = `/impact/${story.id}`;
+
+              return (
+                <Reveal
+                  key={story.id}
+                  delay={Math.min(index * 0.06, 0.3)}
+                  className="h-full"
+                >
+                  <motion.article
+                    whileHover={reduceMotion ? undefined : { y: -4 }}
+                    className="group flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_4px_18px_rgba(15,23,42,0.06)] transition-[border-color,box-shadow] duration-300 hover:border-blue-200 hover:shadow-[0_12px_30px_rgba(15,23,42,0.11)]"
+                  >
+                    {cover ? (
+                      <Link
+                        to={storyUrl}
+                        onClick={rememberListPosition}
+                        aria-label={`Read ${story.title}`}
+                        className="relative block overflow-hidden bg-slate-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-primary-blue"
+                      >
+                        <img
+                          src={cover.src}
+                          srcSet={cover.srcSet}
+                          sizes="(max-width: 767px) 92vw, (max-width: 1023px) 46vw, 31vw"
+                          alt={cover.alt}
+                          width={cover.width}
+                          height={cover.height}
+                          loading="lazy"
+                          decoding="async"
+                          className="aspect-[4/3] w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.035] motion-reduce:transform-none motion-reduce:transition-none"
+                        />
+                      </Link>
+                    ) : (
+                      <div
+                        aria-hidden="true"
+                        className="flex aspect-[4/3] items-center justify-center bg-gradient-to-br from-blue-50 via-[#eaf4fb] to-blue-100 text-primary-blue"
+                      >
+                        <Icon size={42} strokeWidth={1.5} />
+                      </div>
+                    )}
+
+                    <div className="flex flex-1 flex-col p-5 sm:p-6">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <span className="inline-flex items-center gap-2 rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-primary-blue">
+                          <Icon size={14} aria-hidden="true" />
+                          {category?.label}
+                        </span>
+                        {story.period && (
+                          <span className="text-xs font-medium text-slate-500">
+                            {story.period}
+                          </span>
+                        )}
+                      </div>
+
+                      <h3 className="mt-4 text-xl font-bold leading-snug text-[#102A56] transition-colors duration-300 group-hover:text-primary-blue sm:text-[1.35rem]">
+                        <Link
+                          to={storyUrl}
+                          onClick={rememberListPosition}
+                          className="rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-blue"
+                        >
+                          {story.title}
+                        </Link>
+                      </h3>
+                      <p className="mt-3 flex-1 text-sm leading-6 text-slate-600 sm:text-[0.95rem]">
+                        {summary}
+                      </p>
+
+                      {story.location && (
+                        <div className="mt-4 flex items-start gap-2 text-sm text-slate-500">
+                          <MapPin
+                            size={16}
+                            className="mt-0.5 shrink-0 text-primary-blue"
+                            aria-hidden="true"
+                          />
+                          <span>{story.location}</span>
+                        </div>
+                      )}
+
+                      <div className="mt-5 border-t border-slate-100 pt-4">
+                        <Link
+                          to={storyUrl}
+                          onClick={rememberListPosition}
+                          className="group/read inline-flex min-h-10 items-center gap-2 text-sm font-bold text-primary-blue transition-colors hover:text-primary-green focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-blue"
+                        >
+                          Read Full Story
+                          <ArrowRight
+                            size={17}
+                            aria-hidden="true"
+                            className="transition-transform group-hover/read:translate-x-1"
+                          />
+                        </Link>
+                      </div>
+                    </div>
+                  </motion.article>
+                </Reveal>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+    </main>
+  );
+};
 
 export default Impact;

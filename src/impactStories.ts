@@ -1,6 +1,7 @@
 import foodAtRaco from "./assets/optimized/images/13.webp";
 import foodAtRacoSmall from "./assets/optimized/images/13-480.webp";
 import foodAtRacoMedium from "./assets/optimized/images/13-960.webp";
+import secondRacoDelivery from "./assets/optimized/images/13a.webp";
 import racoOrphanage from "./assets/optimized/images/5.webp";
 import racoOrphanageSmall from "./assets/optimized/images/5-480.webp";
 import racoOrphanageMedium from "./assets/optimized/images/5-960.webp";
@@ -10,20 +11,39 @@ import classroomLearningMedium from "./assets/optimized/images/42-960.webp";
 import cateringTraining from "./assets/optimized/images/cake.webp";
 import cateringTrainingSmall from "./assets/optimized/images/cake-480.webp";
 import cateringTrainingMedium from "./assets/optimized/images/cake-960.webp";
-import bakingTraining from "./assets/optimized/images/ai bake.webp";
-import bakingTrainingSmall from "./assets/optimized/images/ai bake-480.webp";
-import bakingTrainingMedium from "./assets/optimized/images/ai bake-960.webp";
+import manjatPartnership from "./assets/optimized/images/manjat_partnership.webp";
+import manjatFarm1 from "./assets/optimized/images/manjat/manjat1.webp";
+import manjatFarm2 from "./assets/optimized/images/manjat/manjat2.webp";
+import manjatFarm3 from "./assets/optimized/images/manjat/manjat3.webp";
+import manjatFarm4 from "./assets/optimized/images/manjat/manjat4.webp";
+import manjatFarm5 from "./assets/optimized/images/manjat/manjat5.webp";
+import manjatFarm6 from "./assets/optimized/images/manjat/manjat6.webp";
+import manjatFarm7 from "./assets/optimized/images/manjat/manjat7.webp";
+import manjatFarm8 from "./assets/optimized/images/manjat/manjat8.webp";
+import manjatFarm9 from "./assets/optimized/images/manjat/manjat9.webp";
+import manjatFarm10 from "./assets/optimized/images/manjat/manjat10.webp";
+import manjatFarm11 from "./assets/optimized/images/manjat/manjat11.webp";
+import manjatFarm12 from "./assets/optimized/images/manjat/manjat12.webp";
+import manjatFarm13 from "./assets/optimized/images/manjat/manjat13.webp";
+import manjatFarm14 from "./assets/optimized/images/manjat/manjat14.webp";
+import communityOutreach from "./assets/tghf/images/22.jpeg";
+import girlsGathering from "./assets/tghf/images/25.jpeg";
+import girlsSchoolVisit from "./assets/tghf/images/27.jpeg";
+import girlsEducationSigns from "./assets/tghf/images/28.jpeg";
+import girlsSchoolGroup from "./assets/tghf/images/30.jpeg";
+import girlsSchoolActivity from "./assets/tghf/images/31.jpeg";
 
 export type ImpactCategoryId =
   | "feed-a-child"
   | "education-support"
   | "women-skills"
   | "community-health"
-  | "displaced-communities";
+  | "displaced-communities"
+  | "community-outreach";
 
 export type ImpactImage = {
   src: string;
-  srcSet: string;
+  srcSet?: string;
   width: number;
   height: number;
   alt: string;
@@ -52,14 +72,9 @@ export type ImpactActivity = {
   categoryId: ImpactCategoryId;
   title: string;
   period?: string;
-  location: string;
+  location?: string;
   description: string;
   partners: string[];
-  achievements?: {
-    value: string;
-    label: string;
-    context: string;
-  }[];
   sections?: ImpactSection[];
   gallery: ImpactImage[];
   homepagePreview?: ImpactPreview;
@@ -100,6 +115,12 @@ export const impactCategories: {
     description:
       "Support for people displaced from their homes and communities.",
   },
+  {
+    id: "community-outreach",
+    label: "Community Outreach",
+    description:
+      "Documented visits and outreach with local communities.",
+  },
 ];
 
 const foodAtRacoImage: ImpactImage = {
@@ -138,13 +159,168 @@ const cateringImage: ImpactImage = {
   caption: "Practical catering skills activity.",
 };
 
-const bakingImage: ImpactImage = {
-  src: bakingTraining,
-  srcSet: `${bakingTrainingSmall} 480w, ${bakingTrainingMedium} 960w, ${bakingTraining} 1080w`,
-  width: 1080,
-  height: 720,
-  alt: "A woman practicing cake decorating",
-  caption: "A participant practicing baking and cake decorating.",
+const manjatPartnershipImage: ImpactImage = {
+  src: manjatPartnership,
+  width: 810,
+  height: 1080,
+  alt: "TGHF and Manjat Group representatives at a partnership event",
+  caption: "TGHF and Manjat Group representatives at a partnership event.",
+};
+
+const manjatFarmImages: ImpactImage[] = [
+  {
+    src: manjatFarm1,
+    width: 810,
+    height: 1080,
+    alt: "A TGHF visitor observes crops at Manjat Group's farm",
+    caption: "A TGHF visitor observes crops at Manjat Group's farm.",
+  },
+  {
+    src: manjatFarm2,
+    width: 810,
+    height: 1080,
+    alt: "A TGHF visitor observes crops at Manjat Group's farm",
+    caption: "A TGHF visitor observes crops at Manjat Group's farm.",
+  },
+  {
+    src: manjatFarm3,
+    width: 810,
+    height: 1080,
+    alt: "A TGHF visitor observes crops at Manjat Group's farm",
+    caption: "A TGHF visitor observes crops at Manjat Group's farm.",
+  },
+  {
+    src: manjatFarm4,
+    width: 810,
+    height: 1080,
+    alt: "A visit to the growing area at Manjat Group's farm",
+    caption: "A visit to the growing area at Manjat Group's farm.",
+  },
+  {
+    src: manjatFarm5,
+    width: 810,
+    height: 1080,
+    alt: "A visit to the growing area at Manjat Group's farm",
+    caption: "A visit to the growing area at Manjat Group's farm.",
+  },
+  {
+    src: manjatFarm6,
+    width: 810,
+    height: 1080,
+    alt: "A visit to the growing area at Manjat Group's farm",
+    caption: "A visit to the growing area at Manjat Group's farm.",
+  },
+  {
+    src: manjatFarm7,
+    width: 810,
+    height: 1080,
+    alt: "A visit to the growing area at Manjat Group's farm",
+    caption: "A visit to the growing area at Manjat Group's farm.",
+  },
+  {
+    src: manjatFarm8,
+    width: 810,
+    height: 1080,
+    alt: "A visit to the growing area at Manjat Group's farm",
+    caption: "A visit to the growing area at Manjat Group's farm.",
+  },
+  {
+    src: manjatFarm9,
+    width: 810,
+    height: 1080,
+    alt: "A visit to the growing area at Manjat Group's farm",
+    caption: "A visit to the growing area at Manjat Group's farm.",
+  },
+  {
+    src: manjatFarm10,
+    width: 810,
+    height: 1080,
+    alt: "TGHF and a Manjat Group farmer discuss the farm's produce",
+    caption: "TGHF and a Manjat Group farmer discuss the farm's produce.",
+  },
+  {
+    src: manjatFarm11,
+    width: 810,
+    height: 1080,
+    alt: "TGHF and a Manjat Group farmer discuss the farm's produce",
+    caption: "TGHF and a Manjat Group farmer discuss the farm's produce.",
+  },
+  {
+    src: manjatFarm12,
+    width: 810,
+    height: 1080,
+    alt: "TGHF and Manjat Group representatives at the farm",
+    caption: "TGHF and Manjat Group representatives at the farm.",
+  },
+  {
+    src: manjatFarm13,
+    width: 810,
+    height: 1080,
+    alt: "TGHF and Manjat Group representatives at the farm",
+    caption: "TGHF and Manjat Group representatives at the farm.",
+  },
+  {
+    src: manjatFarm14,
+    width: 810,
+    height: 1080,
+    alt: "TGHF and Manjat Group representatives at the farm",
+    caption: "TGHF and Manjat Group representatives at the farm.",
+  },
+];
+
+const secondRacoDeliveryImage: ImpactImage = {
+  src: secondRacoDelivery,
+  width: 1571,
+  height: 848,
+  alt: "Children gathered with Manjat rice and food supplies at a RACO event",
+  caption: "Children and food supplies at a RACO event; Manjat rice is visible.",
+};
+
+const girlsEducationImages: ImpactImage[] = [
+  {
+    src: girlsGathering,
+    width: 1536,
+    height: 2048,
+    alt: "Students gathered in a hall with a community representative",
+    caption: "Students and a community representative at a school gathering.",
+  },
+  {
+    src: girlsSchoolVisit,
+    width: 1536,
+    height: 2048,
+    alt: "A community representative with students outside a school",
+    caption: "Students and a community representative outside a school.",
+  },
+  {
+    src: girlsEducationSigns,
+    width: 1152,
+    height: 2048,
+    alt: "Students holding signs supporting girls' education and opportunity",
+    caption: "Students share messages supporting girls' education and opportunity.",
+  },
+  {
+    src: girlsSchoolGroup,
+    width: 1596,
+    height: 877,
+    alt: "Students gathered with a community representative at an event",
+    caption: "Students gather with a community representative.",
+  },
+  {
+    src: girlsSchoolActivity,
+    width: 1062,
+    height: 573,
+    alt: "Students taking part in a gathering with a community representative",
+    caption: "Students take part in a school gathering.",
+  },
+];
+
+const communityOutreachImage: ImpactImage = {
+  src: communityOutreach,
+  width: 963,
+  height: 1280,
+  alt: "A TGHF volunteer holding a carton among community members at a gathering",
+  caption:
+    "A TGHF volunteer holds a carton among community members at a gathering.",
 };
 
 export const impactActivities: ImpactActivity[] = [
@@ -155,7 +331,7 @@ export const impactActivities: ImpactActivity[] = [
     period: "27 October & 12 November 2026",
     location: "RACO Child Orphanage, Ibeju-Lekki, Lagos State",
     description:
-      "TGHF connects farmers and food businesses with community organisations caring for children. In 2026, the foundation established a partnership with Manjat Group and formalised its partnership with RACO Child Orphanage, helping food contributions reach the home's kitchen.",
+      "In 2026, TGHF partnered with Manjat Group and RACO Child Orphanage to coordinate farm produce and pantry staples for the home's kitchen, alongside contributions from other food businesses.",
     partners: [
       "Manjat Group",
       "RACO Child Orphanage",
@@ -164,40 +340,29 @@ export const impactActivities: ImpactActivity[] = [
       "Halim Poultry",
       "Profundis Farm",
     ],
-    achievements: [
-      {
-        value: "50 tubers",
-        label: "of yam delivered to RACO",
-        context: "27 October 2026",
-      },
-    ],
     sections: [
       {
-        heading: "27 October 2026 · Manjat Group delivery",
+        heading: "Working with Manjat Group",
         paragraphs: [
-          "The delivery to RACO Child Orphanage included:",
-        ],
-        bullets: [
-          "50 tubers of yam",
-          "5 bags of rice",
-          "5 bags of beans",
+          "TGHF's partnership with Manjat Group connected farm produce with RACO Child Orphanage. A delivery to the home included yam, rice and beans.",
+          "Photographs document the partnership and a visit to Manjat Group's growing operation.",
         ],
       },
       {
         heading: "12 November 2026 · Food collection partners",
         paragraphs: [
-          "A further collection brought food products and agricultural produce to RACO.",
+          "A further collection brought food products and agricultural produce to RACO from partner businesses.",
         ],
         table: {
           columns: ["Contributing partner", "Food contributed"],
           rows: [
-            ["Eden Farms", "5 crates of tomatoes"],
+            ["Eden Farms", "Tomatoes"],
             [
               "Limlim Foods",
-              "4 large sacks of garri, 2 sacks of sweet potatoes and 2 sacks of onions",
+              "Garri, sweet potatoes and onions",
             ],
-            ["Halim Poultry", "20 crates of eggs"],
-            ["Profundis Farm", "20 crates of eggs"],
+            ["Halim Poultry", "Eggs"],
+            ["Profundis Farm", "Eggs"],
           ],
         },
       },
@@ -208,13 +373,19 @@ export const impactActivities: ImpactActivity[] = [
         ],
       },
       {
-        heading: "Supporting a home caring for children",
+        heading: "Supporting RACO's kitchen",
         paragraphs: [
-          "The deliveries supported a home caring for 158 children. RACO reported that the children in its care were aged 1–18 at the time.",
+          "The deliveries supported the kitchen at RACO Child Orphanage, a home caring for children.",
         ],
       },
     ],
-    gallery: [foodAtRacoImage, racoOrphanageImage],
+    gallery: [
+      manjatPartnershipImage,
+      ...manjatFarmImages,
+      foodAtRacoImage,
+      secondRacoDeliveryImage,
+      racoOrphanageImage,
+    ],
     homepagePreview: {
       headline: "Delivering Food Support to Children in Lagos",
       period: "October & November 2026",
@@ -230,15 +401,8 @@ export const impactActivities: ImpactActivity[] = [
     period: "2025",
     location: "LEA Primary School, Zhidu",
     description:
-      "Through the Project 100 Initiative, 34 children at LEA Primary School, Zhidu, received support in 2025.",
+      "Through the Project 100 Initiative, children at LEA Primary School in Zhidu received educational support during 2025.",
     partners: ["Project 100 Initiative"],
-    achievements: [
-      {
-        value: "34",
-        label: "children supported",
-        context: "LEA Primary School, Zhidu · 2025",
-      },
-    ],
     gallery: [classroomImage],
     homepagePreview: {
       headline: "Supporting Children's Education",
@@ -264,8 +428,7 @@ export const impactActivities: ImpactActivity[] = [
           "Ahead of the school session that began on 7 September 2026, RACO identified education needs for:",
         ],
         bullets: [
-          "55 nursery and primary pupils",
-          "40 secondary students, including 21 boarding students",
+          "Nursery and primary pupils, as well as secondary students, including those in boarding.",
         ],
       },
       {
@@ -277,7 +440,7 @@ export const impactActivities: ImpactActivity[] = [
       {
         heading: "Education support funding",
         paragraphs: [
-          "On 16 November 2026, TGHF prepared a bank instruction for ₦400,000 in education support funding for RACO. The campaign helped bring specific education needs to donors and mobilise support.",
+          "On 16 November 2026, TGHF prepared a bank instruction for education support funding for RACO. The campaign helped bring specific education needs to donors and mobilise support.",
         ],
       },
     ],
@@ -300,16 +463,9 @@ export const impactActivities: ImpactActivity[] = [
     period: "2025",
     location: "Makurdi, Benue State",
     description:
-      "In 2025, TGHF partnered with Project 100 Initiatives to facilitate catering and practical skills training for women. The activity aimed to help participants develop useful skills for work or enterprise and recorded 25 participants.",
+      "In 2025, TGHF partnered with Project 100 Initiatives to facilitate catering and practical skills training for women in Makurdi.",
     partners: ["Project 100 Initiatives"],
-    achievements: [
-      {
-        value: "25",
-        label: "women participated",
-        context: "Catering skills training · Makurdi · 2025",
-      },
-    ],
-    gallery: [cateringImage, bakingImage],
+    gallery: [],
     homepagePreview: {
       headline: "Women Gain Practical Skills for Economic Opportunities",
       period: "2025 · Makurdi, Benue State",
@@ -339,6 +495,24 @@ export const impactActivities: ImpactActivity[] = [
     partners: [],
     gallery: [],
   },
+  {
+    id: "girls-education-outreach",
+    categoryId: "education-support",
+    title: "Girls' Education and Opportunity Outreach",
+    description:
+      "Photographs document a school gathering with messages supporting girls' education and opportunity. The available record does not identify the school, date or follow-up.",
+    partners: [],
+    gallery: girlsEducationImages,
+  },
+  {
+    id: "community-outreach-visit",
+    categoryId: "community-outreach",
+    title: "Community Outreach Visit",
+    description:
+      "A project photograph records a TGHF volunteer with a carton among community members. The available material does not identify the location, date or contents.",
+    partners: [],
+    gallery: [communityOutreachImage],
+  },
 ];
 
 const hasHomepagePreview = (
@@ -347,30 +521,3 @@ const hasHomepagePreview = (
   activity.homepagePreview !== undefined;
 
 export const homepageImpactStories = impactActivities.filter(hasHomepagePreview);
-
-export const impactAchievements = [
-  {
-    value: "50",
-    unit: "tubers of yam",
-    label: "delivered to RACO",
-    context: "27 October 2026",
-  },
-  {
-    value: "34",
-    unit: "children",
-    label: "supported through Project 100",
-    context: "LEA Primary School, Zhidu · 2025",
-  },
-  {
-    value: "25",
-    unit: "women",
-    label: "participated in catering skills training",
-    context: "Project 100 Initiatives · 2025",
-  },
-  {
-    value: "158",
-    unit: "children",
-    label: "in RACO's care when reported",
-    context: "RACO Child Orphanage · Ibeju-Lekki",
-  },
-];

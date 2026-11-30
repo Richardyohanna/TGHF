@@ -14,7 +14,7 @@ export type NavigationItem = NavigationLink & {
 export const programmeLinks: NavigationLink[] = programmes.map(
   ({ id, title }) => ({
     label: title,
-    to: `/programmes#${id}`,
+    to: `/programmes/${id}`,
   }),
 );
 
@@ -39,7 +39,13 @@ export const navigationItems: NavigationItem[] = [
     id: "about",
     label: "About Us",
     to: "/about",
-    children: [{ label: "About Us", to: "/about#about-overview" }],
+    children: [
+      { label: "Our Story", to: "/about#about-overview" },
+      { label: "Our Vision & Mission", to: "/about#mission-heading" },
+      { label: "Our Team", to: "/about#our-team" },
+      { label: "Board of Trustees", to: "/about#board-of-trustees" },
+      { label: "Managing Team", to: "/about#management-team" },
+    ],
   },
   {
     id: "programmes",

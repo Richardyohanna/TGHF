@@ -17,9 +17,11 @@ interface AboutTeamSectionProps {
 }
 
 const LeadershipGroup = ({
+  id,
   title,
   members,
 }: {
+  id: string;
   title: string;
   members: TeamMember[];
 }) => {
@@ -34,7 +36,10 @@ const LeadershipGroup = ({
         transition={{ duration: 0.5 }}
         className="mb-9 flex flex-col items-center justify-center border-b border-slate-200 pb-7 text-center"
       >
-        <h3 className="text-2xl uppercase font-extrabold tracking-tight text-[#063B70] sm:text-3xl">
+        <h3
+          id={id}
+          className="text-2xl uppercase font-extrabold tracking-tight text-[#063B70] sm:text-3xl"
+        >
           {title}
         </h3>
       </motion.div>
@@ -110,24 +115,10 @@ const AboutTeamSection = ({
     >
       <div className="mx-auto max-w-7xl">
 
-        {/* <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="mx-auto max-w-3xl text-center"
-        >
-          <h2
-            id="team-heading"
-            className="text-3xl font-extrabold leading-tight tracking-tight text-[#063B70] sm:text-4xl lg:text-5xl"
-          >
-            Our Team
-          </h2>
-        </motion.div> */}
-
         {/* Board of Trustees */}
         <div className="mt-12 sm:mt-16">
           <LeadershipGroup
+            id="board-of-trustees"
             title="Board of Trustees"
             members={trustees}
           />
@@ -136,6 +127,7 @@ const AboutTeamSection = ({
         {/* Board of Advisory */}
         <div className="mt-20 sm:mt-24">
           <LeadershipGroup
+            id="board-of-advisory"
             title="Board of Advisory"
             members={advisors}
           />
@@ -144,6 +136,7 @@ const AboutTeamSection = ({
         {/* Management Team */}
         <div className="mt-20 sm:mt-24">
           <LeadershipGroup
+            id="management-team"
             title="Management Team"
             members={management}
           />

@@ -53,27 +53,33 @@ const ImpactGallery = ({
 
   return (
     <>
-      <div className="grid grid-cols-2 gap-3">
+      <div
+        className={
+          images.length === 1
+            ? "mx-auto max-w-3xl"
+            : "columns-1 gap-4 sm:columns-2 lg:columns-3"
+        }
+      >
         {images.map((image, index) => (
           <button
             key={image.src}
             type="button"
             onClick={() => setActiveIndex(index)}
             aria-label={`Open photo ${index + 1} of ${images.length}: ${image.caption}`}
-            className={`group relative block w-full overflow-hidden rounded-xl bg-slate-100 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-blue ${
-              images.length === 1 ? "col-span-2" : ""
+            className={`group relative mb-4 block w-full break-inside-avoid overflow-hidden rounded-2xl bg-slate-100 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-blue ${
+              images.length === 1 ? "mb-0" : ""
             }`}
           >
             <img
               src={image.src}
               srcSet={image.srcSet}
-              sizes="(max-width: 640px) 46vw, 30vw"
+              sizes="(max-width: 639px) 92vw, (max-width: 1023px) 46vw, 31vw"
               alt={image.alt}
               width={image.width}
               height={image.height}
               loading="lazy"
               decoding="async"
-              className="aspect-[4/3] w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.035] motion-reduce:transform-none motion-reduce:transition-none"
+              className="block h-auto w-full object-contain transition-transform duration-500 ease-out group-hover:scale-[1.035] motion-reduce:transform-none motion-reduce:transition-none"
             />
             <span className="sr-only">{image.caption}</span>
           </button>
