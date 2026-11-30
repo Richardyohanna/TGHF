@@ -142,7 +142,7 @@ const AboutUs = () => {
 
             <h2
               id="who-we-are-heading"
-              className="text-3xl font-bold uppercase leading-tight text-primary-blue sm:text-5xl "
+              className="text-2xl font-bold uppercase leading-tight text-primary-blue sm:text-4xl "
             >
               Who We Are
             </h2>
@@ -155,66 +155,23 @@ const AboutUs = () => {
 
             <div className="mx-auto mt-6 max-w-4xl space-y-5 text-base leading-[1.9] text-slate-600 sm:text-lg">
 
-              <p>
-                The George Hopenest Foundation (TGHF) is a humanitarian
-                organisation committed to connecting available resources
-                with people and communities that need them most. At the
-                heart of our work is a simple but powerful belief: what
-                one organisation considers surplus could be exactly what
-                another person needs.
-              </p>
-
-              <p>
-                Every day, companies, businesses, institutions, food
-                producers, and other organisations have surplus food,
-                essential supplies, and valuable resources that they
-                may no longer need or may otherwise dispose of. At the
-                same time, children, families, and vulnerable communities
-                struggle to access some of these basic necessities.
-              </p>
-
-              <p>
-                We exist to bridge this gap. Rather than manufacturing
-                or producing these resources ourselves, we identify and
-                approach organisations and individuals with available
-                resources, establish partnerships, and coordinate the
-                collection and redistribution of their contributions to
-                those who need them.
-              </p>
-
-              <p>
-                Our role is to create a meaningful connection between
-                those who have resources to give and those who genuinely
-                need support. Through responsible resource redistribution,
-                we seek to ensure that valuable items do not go to waste
-                while vulnerable people go without essential necessities.
-              </p>
-
-              <p>
-                Beyond resource redistribution, our commitment to
-                humanitarian development also extends to supporting
-                initiatives that promote children's education and
-                provide women and girls with opportunities to acquire
-                practical skills and improve their circumstances.
-                We believe that everyone deserves access to opportunities
-                that can help them build a better future.
-              </p>
-
-              <p>
-                We recognise that meaningful change cannot be achieved
-                by one organisation alone. It requires collaboration
-                between businesses, farmers, institutions, community
-                organisations, individuals, and everyone willing to
-                contribute towards improving lives.
-              </p>
-
-              <p className="font-semibold text-[#0d1b4c]">
-                At The George Hopenest Foundation, we believe that
-                resources should reach people, generosity should create
-                opportunities, and no valuable contribution should be
-                without purpose.
-              </p>
-
+            <p >
+              
+              The George Hopenest Foundation (TGHF) is a nonprofit organisation that helps children access nutritious food and stay in school. 
+              We also work with local partners to help women and girls learn practical skills they can use to earn a living.
+              
+            </p>
+            <p >
+              Our work begins with listening. We hear directly from children in rural and displaced communities and from caregivers at 
+              orphanages about what matters most to them. Their priorities guide the support we provide and the partnerships we build.
+             
+            </p>
+            <p >
+              Through our From Farm to School programme, we work with farmers, food manufacturers and distributors to collect donated 
+              produce and rescue surplus food. By delivering this food to kitchens where caregivers prepare meals for children, we help 
+              reduce food waste and keep nutritious ingredients on the menu.
+             
+            </p>
             </div>
 
 

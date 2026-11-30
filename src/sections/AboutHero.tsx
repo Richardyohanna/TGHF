@@ -42,7 +42,7 @@ const AboutHero = () => {
           initial={entrance}
           animate={{ opacity: 1, y: 0 }}
           transition={t(0.65, 0.08)}
-          className="text-3xl sm:text-5xl font-extrabold leading-[1.08] tracking-tight text-white [text-shadow:0_2px_16px_rgba(0,0,0,0.6),0_1px_3px_rgba(0,0,0,0.5)]"
+          className="text-2xl uppercase sm:text-4xl font-extrabold leading-[1.08] tracking-tight text-white [text-shadow:0_2px_16px_rgba(0,0,0,0.6),0_1px_3px_rgba(0,0,0,0.5)]"
         >
           The Story Behind{" "}
           Feed a Child

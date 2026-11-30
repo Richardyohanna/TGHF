@@ -76,7 +76,7 @@ const AboutWhoWeAre = () => {
 
             <h2
               id="mission-heading"
-              className="mt-5 text-3xl font-extrabold leading-tight tracking-tight text-primary-blue sm:text-4xl lg:text-5xl"
+              className="mt-5 text-2xl uppercase font-extrabold leading-tight tracking-tight text-primary-blue sm:text-4xl lg:text-4xl"
             >
               Driven by Purpose.
               <span className="block text-[#1682C5]">
@@ -124,17 +124,17 @@ const AboutWhoWeAre = () => {
               </div>
 
               <div className="relative mt-12 flex-1 sm:mt-16">
-                <h3 className="text-3xl font-extrabold tracking-tight sm:text-4xl">
+                <h3 className="text-2xl uppercase font-extrabold tracking-tight sm:text-4xl">
                   Our Mission
                 </h3>
 
                 <div className="mt-5 h-1 w-14 rounded-full bg-[#65B8EE]" />
 
                 <p className="mt-7 max-w-xl text-lg font-medium leading-[1.85] text-white/90 sm:text-xl">
-                  To bridge the gap between available resources and
-                  unmet needs by connecting organisations, businesses,
-                  and individuals willing to give with vulnerable
-                  children, individuals, and communities in need.
+                  To fight childhood hunger and create lasting pathways out of poverty
+                  by rescuing surplus food for vulnerable children, supporting their education, 
+                  and equipping women and girls with practical skills to earn a living.
+
                 </p>
               </div>
 {/* 
@@ -175,18 +175,16 @@ const AboutWhoWeAre = () => {
               </div>
 
               <div className="relative mt-12 flex-1 sm:mt-16">
-                <h3 className="text-3xl font-extrabold tracking-tight text-[#063B70] sm:text-4xl">
+                <h3 className="text-2xl uppercase font-extrabold tracking-tight text-[#063B70] sm:text-4xl">
                   Our Vision
                 </h3>
 
                 <div className="mt-5 h-1 w-14 rounded-full bg-[#1682C5]" />
 
                 <p className="mt-7 max-w-xl text-lg font-medium leading-[1.85] text-slate-600 sm:text-xl">
-                  To create a society where valuable resources are
-                  not unnecessarily wasted while people go without
-                  basic necessities, and where compassion,
-                  collaboration, and responsible giving help build
-                  stronger and more supported communities.
+                    A world where every child is well nourished and free to learn, and every woman and girl 
+                    has the skills and opportunity to build a thriving, independent life.
+
                 </p>
               </div>
 
@@ -223,7 +221,7 @@ const AboutWhoWeAre = () => {
 
             <h2
               id="values-heading"
-              className="mt-3 text-3xl font-extrabold text-[#063B70] sm:text-5xl"
+              className="mt-3 uppercase text-2xl font-extrabold text-[#063B70] sm:text-4xl"
             >
               The Values That Guide Us
             </h2>
@@ -262,7 +260,7 @@ const AboutWhoWeAre = () => {
             </p>
             <h2
               id="leadership-heading"
-              className="mt-3 text-3xl font-extrabold leading-tight sm:text-4xl"
+              className="mt-3 text-2xl font-extrabold leading-tight sm:text-4xl"
             >
               The People Behind Our Mission
             </h2>
@@ -307,7 +305,7 @@ const AboutWhoWeAre = () => {
           <Eye size={28} className="mx-auto text-[#159447]" aria-hidden="true" />
           <h2
             id="partner-heading"
-            className="mt-5 text-3xl font-extrabold leading-tight text-[#063B70] sm:text-4xl"
+            className="mt-5 text-2xl font-extrabold leading-tight text-[#063B70] sm:text-4xl"
           >
             Together, We Can Make a Difference.
           </h2>

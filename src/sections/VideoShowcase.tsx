@@ -80,7 +80,7 @@ const VideoShowcase = () => {
 
         <h2
           id="stories-heading"
-          className="mt-3 text-3xl font-extrabold leading-tight tracking-tight text-[#063B70] sm:text-4xl lg:text-5xl"
+          className="mt-3 text-2xl uppercase font-extrabold leading-tight tracking-tight text-[#063B70] sm:text-4xl lg:text-4xl"
         >
           Stories of Hope in Action.
         </h2>
@@ -155,6 +155,7 @@ const VideoShowcase = () => {
               </div>
             </motion.div>
 
+
             <motion.aside
               initial={entrance}
               whileInView={visible}
@@ -167,60 +168,97 @@ const VideoShowcase = () => {
               aria-label="Available videos"
               className="flex min-w-0 flex-col"
             >
-              <h4 className="border-b border-slate-200 pb-3 text-xs font-bold uppercase tracking-[0.16em] text-slate-500">
-                More Stories
-              </h4>
-              <ul className="divide-y divide-slate-200 lg:max-h-[27rem] lg:overflow-y-auto">
-                {tghfVideos.map((video) => {
-                  const isActive = video.id === activeVideo.id;
-                  return (
-                    <li key={video.id}>
-                      <button
-                        type="button"
-                        onClick={() => selectVideo(video)}
-                        aria-pressed={isActive}
-                        className={`group flex w-full gap-4 py-4 text-left transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0756A3] ${
-                          isActive ? "text-[#063B70]" : "text-slate-700 hover:text-[#0756A3]"
-                        }`}
-                      >
-                        <span className="relative aspect-video w-32 shrink-0 overflow-hidden bg-[#063B70] sm:w-40 lg:w-36">
-                          <img
-                            src={video.thumbnail}
-                            alt=""
-                            width={video.thumbnailWidth}
-                            height={video.thumbnailHeight}
-                            loading="lazy"
-                            decoding="async"
-                            className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105 motion-reduce:transition-none"
-                          />
-                          <span className="absolute inset-0 flex items-center justify-center bg-[#063B70]/15">
-                            <span
-                              aria-hidden="true"
-                              className={`flex h-9 w-9 items-center justify-center rounded-full text-white ${
-                                isActive ? "bg-[#0756A3]" : "bg-black/55"
-                              }`}
-                            >
-                              <span className="ml-0.5 border-y-[6px] border-l-[9px] border-y-transparent border-l-white" />
+              <div className="mb-3 flex items-center justify-between border-b border-slate-200 pb-3">
+                <h4 className="text-xs font-bold uppercase tracking-[0.16em] text-slate-500">
+                  More Stories
+                </h4>
+                <span className="text-xs text-slate-400">
+                  {tghfVideos.length} videos
+                </span>
+              </div>
+
+              {/* Scrollable video list */}
+              <div
+                className="
+                  max-h-[28rem]
+                  min-h-0
+                  overflow-y-scroll
+                  overscroll-contain
+                  pr-2
+                  [scrollbar-width:thin]
+                  [scrollbar-color:#94a3b8_transparent]
+                "
+                tabIndex={0}
+                aria-label="Scroll through available videos"
+              >
+                <ul className="divide-y divide-slate-200">
+                  {tghfVideos.map((video) => {
+                    const isActive = video.id === activeVideo.id;
+
+                    return (
+                      <li key={video.id}>
+                        <button
+                          type="button"
+                          onClick={() => selectVideo(video)}
+                          aria-pressed={isActive}
+                          className={`group flex w-full gap-3 py-4 text-left transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0756A3] ${
+                            isActive
+                              ? "bg-blue-50/70 text-[#063B70]"
+                              : "text-slate-700 hover:bg-white hover:text-[#0756A3]"
+                          }`}
+                        >
+                          {/* Video thumbnail */}
+                          <span className="relative aspect-video w-28 shrink-0 overflow-hidden rounded-md bg-[#063B70] sm:w-36">
+                            <img
+                              src={video.thumbnail}
+                              alt=""
+                              width={video.thumbnailWidth}
+                              height={video.thumbnailHeight}
+                              loading="lazy"
+                              decoding="async"
+                              className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                            />
+
+                            <span className="absolute inset-0 flex items-center justify-center bg-black/15">
+                              <span
+                                aria-hidden="true"
+                                className={`flex h-9 w-9 items-center justify-center rounded-full text-white ${
+                                  isActive ? "bg-[#0756A3]" : "bg-black/60"
+                                }`}
+                              >
+                                <span className="ml-0.5 border-y-[6px] border-l-[9px] border-y-transparent border-l-white" />
+                              </span>
                             </span>
                           </span>
-                        </span>
-                        <span className="min-w-0 self-center">
-                          <span className="block text-[11px] font-bold uppercase tracking-[0.12em] text-[#1682C5]">
-                            {video.category}
+
+                          {/* Video information */}
+                          <span className="min-w-0 flex-1 self-center">
+                            <span className="block text-[10px] font-bold uppercase tracking-[0.12em] text-[#1682C5]">
+                              {video.category}
+                            </span>
+
+                            <span className="mt-1 block text-sm font-bold leading-snug sm:text-base">
+                              {video.title}
+                            </span>
+
+                            <span className="mt-1 line-clamp-2 block text-xs leading-relaxed text-slate-500 sm:text-sm">
+                              {video.description}
+                            </span>
+
+                            {isActive && (
+                              <span className="mt-2 inline-block text-[10px] font-bold uppercase tracking-wider text-[#0756A3]">
+                                Now Playing
+                              </span>
+                            )}
                           </span>
-                          <span className="mt-1 block font-bold leading-snug">
-                            {video.title}
-                          </span>
-                          <span className="mt-1 line-clamp-2 block text-sm leading-relaxed text-slate-500">
-                            {video.description}
-                          </span>
-                        </span>
-                      </button>
-                    </li>
-                  );
-                })}
-              </ul>
+                        </button>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
             </motion.aside>
+
           </div>
         </div>
       </section>

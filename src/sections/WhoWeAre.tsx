@@ -122,21 +122,25 @@ const WhoWeAre = () => {
         <div className="mx-auto mt-8 grid max-w-7xl grid-cols-1 items-stretch gap-8 sm:mt-10 sm:gap-10 lg:grid-cols-[minmax(0,1.85fr)_minmax(18rem,1fr)] lg:gap-14 xl:gap-20">
           {/* Text + moving logo strip that fills the leftover space */}
           <div className="flex min-w-0 flex-col text-center lg:text-left">
-            <h3 className="text-[clamp(1.05rem,4.5vw,1.75rem)] font-bold uppercase leading-[1.15] text-primary-blue">
+            {/* <h3 className="text-[clamp(1.05rem,4.5vw,1.75rem)] font-bold uppercase leading-[1.15] text-primary-blue">
               The George Hopenest Foundation
-            </h3>
+            </h3> */}
             <p className="mx-auto mt-4 max-w-3xl text-base leading-relaxed text-[#0d1b4c] sm:text-lg lg:mx-0 xl:text-xl">
-              TGHF is a humanitarian and community development foundation
-              focused on redirecting safe surplus food to children and
-              communities that need it. We connect food businesses, farmers,
-              manufacturers and distributors with underserved schools and
-              community partners.
+              
+              The George Hopenest Foundation (TGHF) is a nonprofit organisation that helps children access nutritious food and stay in school. 
+              We also work with local partners to help women and girls learn practical skills they can use to earn a living.
+              
             </p>
             <p className="mx-auto mt-3 max-w-3xl text-base leading-relaxed text-[#0d1b4c] sm:text-lg lg:mx-0 xl:text-xl">
-              Our work addresses two practical needs at once: preventing
-              avoidable food waste and helping children access regular, varied
-              meals. Better nutrition supports wellbeing, learning and the
-              foundation&apos;s wider programmes for women and girls.
+              Our work begins with listening. We hear directly from children in rural and displaced communities and from caregivers at 
+              orphanages about what matters most to them. Their priorities guide the support we provide and the partnerships we build.
+             
+            </p>
+            <p className="mx-auto mt-3 max-w-3xl text-base leading-relaxed text-[#0d1b4c] sm:text-lg lg:mx-0 xl:text-xl">
+              Through our From Farm to School programme, we work with farmers, food manufacturers and distributors to collect donated 
+              produce and rescue surplus food. By delivering this food to kitchens where caregivers prepare meals for children, we help 
+              reduce food waste and keep nutritious ingredients on the menu.
+             
             </p>
 
             <Link
@@ -207,21 +211,28 @@ const WhoWeAre = () => {
 
           </div>
 
-          {/* Social card: compact on phones, two columns on tablets, a list on desktop */}
-          <div className="mx-auto w-full max-w-sm self-start rounded-3xl bg-primary-blue p-4 shadow-lg sm:max-w-2xl sm:p-5 lg:mx-0 lg:max-w-sm">
-            <p className="px-2 text-lg font-bold text-white">Follow our work</p>
-            <p className="mt-1 px-2 text-sm text-white/80">
-              Official social profile links will be added when confirmed.
+          {/* Social card: icon row on phones, labelled cards on larger screens */}
+          <div className="mx-auto w-full max-w-sm self-start rounded-3xl bg-primary-blue p-3 shadow-lg sm:max-w-2xl sm:p-5 lg:mx-0 lg:max-w-sm">
+            <p className="px-2 text-lg font-bold text-white">Follow Our Work</p>
+            <p className="mt-1 px-2 text-xs leading-relaxed text-white/80 sm:text-sm">
+              Official profile links are not available yet.
             </p>
 
-            <ul className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:flex lg:flex-col">
+            <ul
+              aria-label="Social media platforms"
+              className="mt-3 flex items-center lg:items-start justify-between gap-1 sm:mt-4 sm:grid sm:grid-cols-2 sm:gap-2 lg:flex lg:flex-col"
+            >
               {socialPlatforms.map(({ name, icon }) => (
-                <li key={name}>
-                  <div className="group flex min-h-12 cursor-pointer items-center gap-4 rounded-2xl border border-transparent px-3 py-2 text-white transition-all duration-300 ease-out hover:translate-x-1 hover:border-white/20 hover:bg-white hover:text-primary-blue sm:py-2.5">
-                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white/15 transition-all duration-300 group-hover:bg-primary-blue/10">
+                <li key={name} className="flex min-w-0 justify-center sm:justify-start">
+                  <div className="group flex min-h-11 items-center justify-center gap-3 rounded-xl border border-transparent px-1.5 py-1.5 text-white transition-colors duration-300 hover:border-white/20 hover:bg-white/10 sm:w-full sm:justify-start sm:rounded-2xl sm:px-3 sm:py-2.5">
+                    <span
+                      role="img"
+                      aria-label={name}
+                      className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/15 transition-colors duration-300 group-hover:bg-white/25 sm:h-11 sm:w-11"
+                    >
                       <svg
                         viewBox="0 0 24 24"
-                        className="h-5 w-5 transition-colors duration-300"
+                        className="h-5 w-5"
                         fill="currentColor"
                         aria-hidden="true"
                         xmlns="http://www.w3.org/2000/svg"
@@ -230,7 +241,7 @@ const WhoWeAre = () => {
                       </svg>
                     </span>
 
-                    <span className="text-base font-semibold transition-colors duration-300">
+                    <span className="hidden text-base font-semibold sm:inline">
                       {name}
                     </span>
                   </div>

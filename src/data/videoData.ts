@@ -1,5 +1,7 @@
 import video21 from "../assets/optimized/videos/21.mp4";
 import video37 from "../assets/optimized/videos/37.mp4";
+import veraVideo from "../assets/optimized/videos/vera-idoko.mp4";
+import veraVideoPoster from "../assets/optimized/images/tghf/images/vera-video-poster.webp";
 import testimonyVideo from "../assets/optimized/videos/testimony.mp4";
 import storyVideoPoster from "../assets/optimized/images/tghf/images/story-video-poster.webp";
 import communityVideoPoster from "../assets/optimized/images/tghf/images/community-video-poster.webp";
@@ -51,6 +53,16 @@ export const tghfVideos: TGHFVideo[] = [
     category: "Our Story",
     thumbnail: storyVideoPoster,
     videoUrl: getTghfVideoUrl("21.mp4", video21),
+    thumbnailWidth: 464,
+    thumbnailHeight: 832,
+  },
+    {
+    id: "vera-message",
+    title: "A Message from the Executive Director",
+    description: "A personal message from Vera Idoko Martins, the Executive Director.",
+    category: "Our Story",
+    thumbnail: veraVideoPoster,
+    videoUrl: getTghfVideoUrl("vera-idoko.mp4", veraVideo),
     thumbnailWidth: 464,
     thumbnailHeight: 832,
   },

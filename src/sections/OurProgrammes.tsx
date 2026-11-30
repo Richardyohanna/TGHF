@@ -38,10 +38,11 @@ const OurProgrammes = ({ isPage = false }: { isPage?: boolean }) => {
               {isPage ? "Our Programmes" : "What We Do"}
             </h2>
             <p className="mt-5 text-base leading-relaxed text-white sm:text-lg">
-              Our primary focus is food redistribution: we connect safe surplus
-              food with children and communities while coordinating partnerships
-              that reduce avoidable waste. We also sustain wider community
-              programmes that support education and women and girls&apos; skills.
+                  No child should have to learn on an empty stomach. Our primary focus
+                  is fighting childhood hunger by rescuing good, surplus food and turning 
+                  it into daily, nutritious meals for children in need. We also work alongside 
+                  local partners to help children stay in school and empower women and girls 
+                  with practical skills to earn a living.
             </p>
           </header>
         </Reveal>
