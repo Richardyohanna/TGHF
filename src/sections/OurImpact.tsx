@@ -60,10 +60,16 @@ const OurImpact = () => {
                 delay={index * 0.08}
                 className="h-full"
               >
-                <motion.article
-                  whileHover={reduceMotion ? undefined : { y: -5 }}
-                  className="group relative flex h-full flex-col overflow-hidden mt-2 rounded-2xl border border-slate-200 bg-white p-6 shadow-[0_4px_18px_rgba(15,23,42,0.06)] transition-all duration-300 hover:border-blue-200 hover:shadow-[0_12px_30px_rgba(15,23,42,0.10)] sm:p-7"
+                <Link
+                  to={`/impact/${story.id}`}
+                  state={{ returnToHomepageImpact: true }}
+                  aria-label={`Read full story: ${preview.headline}`}
+                  className="block h-full cursor-pointer rounded-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-blue"
                 >
+                  <motion.article
+                    whileHover={reduceMotion ? undefined : { y: -5 }}
+                    className="group relative mt-2 flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white p-6 shadow-[0_4px_18px_rgba(15,23,42,0.06)] transition-all duration-300 hover:border-blue-200 hover:shadow-[0_12px_30px_rgba(15,23,42,0.10)] sm:p-7"
+                  >
 
 
                   {/* Category and Period */}
@@ -92,24 +98,20 @@ const OurImpact = () => {
 
                     {/* Read More */}
                     <div className="mt-7 border-t border-slate-100 pt-5">
-                      <Link
-                        to={`/impact#${story.id}`}
-                        aria-label={`Read more about ${preview.headline}`}
-                        className="group/link inline-flex min-h-10 items-center gap-2 text-sm font-bold text-primary-blue transition-colors duration-300 hover:text-primary-green focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-blue"
-                      >
+                      <span className="group/read inline-flex min-h-10 items-center gap-2 text-sm font-bold text-primary-blue transition-colors duration-300 group-hover:text-primary-green">
                         Read Full Story
 
                         <ArrowUpRight
                           size={17}
                           aria-hidden="true"
-                          className="transition-transform duration-300 group-hover/link:translate-x-1 group-hover/link:-translate-y-1"
+                          className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
                         />
-                      </Link>
+                      </span>
                     </div>
 
                   </div>
-
-                </motion.article>
+                  </motion.article>
+                </Link>
               </Reveal>
             );
 

@@ -1,5 +1,5 @@
 import { ArrowLeft, MapPin } from "lucide-react";
-import { Link, useParams } from "react-router-dom";
+import { Link, useLocation, useParams } from "react-router-dom";
 
 import ImpactGallery from "../components/ImpactGallery";
 import PagePlaceholder from "../components/PagePlaceholder";
@@ -40,7 +40,13 @@ const StorySection = ({ section }: { section: ImpactSection }) => (
 
 const ImpactStoryPage = () => {
   const { slug } = useParams();
+  const location = useLocation();
   const story = impactActivities.find((activity) => activity.id === slug);
+  const returnToHomepage =
+    location.state !== null &&
+    typeof location.state === "object" &&
+    "returnToHomepageImpact" in location.state &&
+    location.state.returnToHomepageImpact === true;
 
   if (!story) return <PagePlaceholder title="Page not found" />;
 
@@ -54,7 +60,9 @@ const galleryCover = story.gallery.find(
 
   const cover: ImpactStoryImage | undefined =
     galleryCover ??
-    (pageContent?.cover?.src?.trim() ? pageContent.cover : undefined);
+    (pageContent?.cover?.src?.trim()
+      ? pageContent.cover
+      : story.homepagePreview?.image);
   const narrative =
     pageContent?.narrative ?? story.sections ?? [];
   const intro =
@@ -70,12 +78,12 @@ const galleryCover = story.gallery.find(
         >
           <div className="mx-auto max-w-7xl">
             <Link
-              to="/impact"
-              state={{ restoreImpactScroll: true }}
+              to={returnToHomepage ? "/#impact-preview" : "/impact"}
+              state={returnToHomepage ? undefined : { restoreImpactScroll: true }}
               className="inline-flex min-h-11 items-center gap-2 rounded-lg px-2 text-sm font-semibold text-primary-blue transition-colors hover:bg-blue-50 hover:text-primary-green focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-blue"
             >
               <ArrowLeft size={18} aria-hidden="true" />
-              Back to Our Impact
+              {returnToHomepage ? "Back to Home" : "Back to Our Impact"}
             </Link>
 
           <div
