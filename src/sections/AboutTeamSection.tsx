@@ -194,7 +194,7 @@ const AboutTeamSection = ({
       <AnimatePresence>
         {selectedMember && (
           <motion.div
-            className="fixed inset-0 z-[100] flex items-center justify-center overflow-y-auto bg-slate-950/50 px-4 py-6 backdrop-blur-md sm:px-6"
+            className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/50 p-3 backdrop-blur-md sm:p-6"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -212,21 +212,21 @@ const AboutTeamSection = ({
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.96, y: 20 }}
               transition={{ duration: 0.25 }}
-              className="relative my-auto w-full max-w-2xl overflow-hidden rounded-3xl bg-white shadow-2xl"
+              className="relative flex max-h-[85dvh] w-full max-w-[42rem] flex-col overflow-hidden rounded-2xl bg-white shadow-2xl sm:rounded-3xl"
             >
               {/* Modal Header */}
-              <div className="relative bg-[#F3F8FC] px-6 pb-6 pt-7 sm:px-9 sm:pt-9">
+              <div className="relative shrink-0 bg-[#F3F8FC] px-4 pb-4 pt-4 sm:px-9 sm:pb-6 sm:pt-9">
                 <button
                   type="button"
                   onClick={() => setSelectedMember(null)}
                   aria-label="Close biography"
-                  className="absolute right-5 top-5 flex h-10 w-10 items-center justify-center rounded-full bg-white text-slate-600 shadow-sm transition-colors hover:bg-[#EAF2F9] hover:text-[#063B70]"
+                  className="absolute right-3 top-3 flex h-11 w-11 items-center justify-center rounded-full bg-white text-slate-600 shadow-sm transition-colors hover:bg-[#EAF2F9] hover:text-[#063B70] sm:right-5 sm:top-5"
                 >
                   <X size={20} />
                 </button>
 
-                <div className="flex flex-col items-center gap-5 pr-6 text-center sm:flex-row sm:items-center sm:text-left">
-                  <div className="h-28 w-28 shrink-0 overflow-hidden rounded-2xl bg-[#EAF2F9] sm:h-32 sm:w-32">
+                <div className="flex flex-col items-center gap-3 pr-10 text-center sm:flex-row sm:items-center sm:gap-5 sm:pr-12 sm:text-left">
+                  <div className="h-20 w-20 shrink-0 overflow-hidden rounded-2xl bg-[#EAF2F9] sm:h-32 sm:w-32">
                     {selectedMember.member.image ? (
                       <img
                         src={selectedMember.member.image}
@@ -265,22 +265,22 @@ const AboutTeamSection = ({
               </div>
 
               {/* Biography Content */}
-              <div className="max-h-[55vh] overflow-y-auto px-6 py-7 sm:px-9 sm:py-8">
-                <h4 className="mb-4 text-sm font-extrabold uppercase tracking-wider text-[#063B70]">
+              <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 py-4 sm:px-9 sm:py-8">
+                <h4 className="mb-3 text-sm font-extrabold uppercase tracking-wider text-[#063B70] sm:mb-4">
                   About {selectedMember.group}
                 </h4>
 
-                <p className="whitespace-pre-line text-sm leading-8 text-slate-600 sm:text-base">
+                <p className="whitespace-pre-line text-sm leading-7 text-slate-600 sm:text-base sm:leading-8">
                   {selectedMember.member.bio}
                 </p>
               </div>
 
               {/* Modal Footer */}
-              <div className="border-t border-slate-100 px-6 py-4 text-right sm:px-9">
+              <div className="shrink-0 border-t border-slate-100 px-4 py-3 text-right sm:px-9 sm:py-4">
                 <button
                   type="button"
                   onClick={() => setSelectedMember(null)}
-                  className="rounded-full bg-[#063B70] px-7 py-3 text-sm font-bold text-white transition-colors hover:bg-[#0756A3] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1682C5] focus-visible:ring-offset-2"
+                  className="min-h-11 rounded-full bg-[#063B70] px-7 py-2.5 text-sm font-bold text-white transition-colors hover:bg-[#0756A3] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1682C5] focus-visible:ring-offset-2"
                 >
                   Close
                 </button>

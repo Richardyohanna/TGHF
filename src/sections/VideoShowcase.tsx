@@ -370,7 +370,7 @@ const VideoShowcase = () => {
             }}
             className="fixed inset-0 z-[100] flex items-center justify-center bg-black/90 p-3 text-white sm:p-6"
           >
-            <div className="relative flex max-h-full w-full max-w-6xl flex-col">
+            <div className="relative flex max-h-[calc(85dvh-1.5rem)] w-full max-w-6xl flex-col">
               <div className="mb-3 flex items-start justify-between gap-4 sm:mb-4">
                 <div>
                   <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#9DD8FF]">
@@ -408,7 +408,7 @@ const VideoShowcase = () => {
                   width={lightboxPhoto.width}
                   height={lightboxPhoto.height}
                   decoding="async"
-                  className="max-h-[72vh] max-w-full object-contain"
+                  className="max-h-[calc(85dvh-6rem)] max-w-full object-contain"
                 />
                 <button
                   type="button"

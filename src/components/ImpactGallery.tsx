@@ -108,10 +108,10 @@ const ImpactGallery = ({
             showNext();
           }
         }}
-        className="m-auto max-h-[92vh] w-[min(94vw,64rem)] max-w-none overflow-visible border-0 bg-transparent p-0 text-white backdrop:bg-[#0d1b4c]/90"
+        className="m-auto max-h-[85dvh] w-[min(92vw,64rem)] max-w-none overflow-hidden border-0 bg-transparent p-0 text-white backdrop:bg-[#0d1b4c]/90"
       >
         {activeImage && (
-          <div className="overflow-hidden rounded-2xl bg-[#0d1b4c] shadow-2xl">
+          <div className="flex max-h-[85dvh] flex-col overflow-hidden rounded-2xl bg-[#0d1b4c] shadow-2xl">
             <div className="flex items-center justify-between gap-4 px-4 py-3 sm:px-6">
               <h2
                 id={`gallery-title-${activityId}`}
@@ -123,13 +123,13 @@ const ImpactGallery = ({
                 type="button"
                 onClick={closeGallery}
                 aria-label="Close photo gallery"
-                className="inline-flex size-10 shrink-0 items-center justify-center rounded-full text-white transition-colors hover:bg-white/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                className="inline-flex size-11 shrink-0 items-center justify-center rounded-full text-white transition-colors hover:bg-white/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
                 <X size={21} aria-hidden="true" />
               </button>
             </div>
 
-            <figure className="relative">
+            <figure className="relative min-h-0 overflow-y-auto overscroll-contain">
               <img
                 src={activeImage.src}
                 srcSet={activeImage.srcSet}
@@ -138,7 +138,7 @@ const ImpactGallery = ({
                 width={activeImage.width}
                 height={activeImage.height}
                 decoding="async"
-                className="mx-auto max-h-[72vh] w-full bg-black/20 object-contain"
+                className="mx-auto max-h-[calc(85dvh-9rem)] w-full bg-black/20 object-contain sm:max-h-[calc(85dvh-8rem)]"
               />
               <figcaption className="px-4 py-3 text-sm text-white/85 sm:px-6">
                 {activeImage.caption}
