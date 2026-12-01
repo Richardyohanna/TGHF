@@ -2,13 +2,16 @@ import { Mail, MapPin, Phone } from "lucide-react";
 import { Link } from "react-router-dom";
 import { contactInfo } from "../contactInfo";
 import { footerQuickLinks, programmeLinks } from "./navigationConfig";
+import { useInvolvementModal } from "./involvementModalContext";
 
 const socialPlatforms = ["Facebook", "Instagram", "X", "YouTube", "LinkedIn"];
 
 const linkClass =
   "text-sm leading-relaxed text-white/80 transition-colors hover:text-white focus-visible:rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white";
 
-const Footer = () => (
+const Footer = () => {
+  const { openModal } = useInvolvementModal();
+  return (
   <footer className="relative isolate overflow-hidden bg-primary-blue text-white">
     <div
       aria-hidden="true"
@@ -72,18 +75,20 @@ const Footer = () => (
             keep children learning and create opportunities for women and girls.
           </p>
           <div className="mt-5 flex flex-wrap gap-3">
-            <Link
-              to="/get-involved"
+            <button
+              type="button"
+              onClick={() => openModal("partner")}
               className="inline-flex min-h-11 items-center justify-center rounded-lg border border-white/60 px-4 py-2 text-sm font-semibold text-white transition-colors hover:border-white hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white active:scale-[0.98]"
             >
               Become a Partner
-            </Link>
-            <Link
-              to="/get-involved"
+            </button>
+            <button
+              type="button"
+              onClick={() => openModal("donation")}
               className="inline-flex min-h-11 items-center justify-center rounded-lg bg-white px-4 py-2 text-sm font-semibold text-primary-blue transition-colors hover:bg-primary-green hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white active:scale-[0.98]"
             >
               Donate Now
-            </Link>
+            </button>
           </div>
           <div className="mt-7">
             <h3 className="text-sm font-bold">Follow TGHF</h3>
@@ -169,6 +174,7 @@ const Footer = () => (
       </div>
     </div>
   </footer>
-);
+  );
+};
 
 export default Footer;

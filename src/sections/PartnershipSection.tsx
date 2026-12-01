@@ -8,8 +8,8 @@ import {
   useTransform,
 } from "framer-motion";
 import { ArrowRight, Handshake, Sprout, Users } from "lucide-react";
-import { Link } from "react-router-dom";
 import Reveal from "../components/Reveal";
+import { useInvolvementModal } from "../components/involvementModalContext";
 
 import backdrop from "../assets/optimized/images/backdrop.webp";
 import reading from "../assets/optimized/images/shake.webp";
@@ -184,6 +184,7 @@ function PhotoFrame() {
 }
 
 export default function PartnershipSection() {
+  const { openModal } = useInvolvementModal();
   const benefitsRef = useRef<HTMLUListElement>(null);
   const reduceMotion = useReducedMotion();
   const benefitsInView = useInView(benefitsRef, {
@@ -257,8 +258,9 @@ export default function PartnershipSection() {
               ))}
             </motion.ul>
 
-            <Link
-              to="/get-involved"
+            <button
+              type="button"
+              onClick={() => openModal("partner")}
               className="group mt-9 inline-flex items-center gap-3 rounded-2xl bg-[#0A5FB4] px-8 py-4 text-base font-bold text-white transition-colors hover:bg-[#084c91] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A5FB4]"
             >
               Become a Partner
@@ -266,7 +268,7 @@ export default function PartnershipSection() {
                 className="h-5 w-5 transition-transform group-hover:translate-x-1"
                 aria-hidden="true"
               />
-            </Link>
+            </button>
           </div>
           </div>
         </Reveal>

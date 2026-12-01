@@ -1,6 +1,7 @@
 
-import { motion } from "framer-motion";
-import { Users } from "lucide-react";
+import { useEffect, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import { Users, X, ArrowUpRight } from "lucide-react";
 
 export interface TeamMember {
   id: string;
@@ -20,12 +21,20 @@ const LeadershipGroup = ({
   id,
   title,
   members,
+  onReadMore,
 }: {
   id: string;
   title: string;
   members: TeamMember[];
+  onReadMore: (member: TeamMember, group: string) => void;
 }) => {
   if (!members.length) return null;
+
+  const roleLabel = title.includes("Trustees")
+    ? "trustee"
+    : title.includes("Advisory")
+      ? "advisor"
+      : "team member";
 
   return (
     <div>
@@ -38,7 +47,7 @@ const LeadershipGroup = ({
       >
         <h3
           id={id}
-          className="text-2xl uppercase font-extrabold tracking-tight text-[#063B70] sm:text-3xl"
+          className="text-2xl font-extrabold uppercase tracking-tight text-[#063B70] sm:text-3xl"
         >
           {title}
         </h3>
@@ -88,10 +97,19 @@ const LeadershipGroup = ({
                 </div>
               )}
 
-              {member.bio && (
-                <p className="mt-3 text-sm leading-7 text-slate-500">
-                  {member.bio}
-                </p>
+              {member.bio?.trim() && (
+                <button
+                  type="button"
+                  onClick={() => onReadMore(member, roleLabel)}
+                  className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-[#0756A3] transition-colors hover:text-[#063B70] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1682C5] focus-visible:ring-offset-2"
+                  aria-label={`Read about ${member.name}, ${roleLabel}`}
+                >
+                  Read About {roleLabel}
+                  <ArrowUpRight
+                    size={16}
+                    className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1"
+                  />
+                </button>
               )}
             </div>
           </motion.article>
@@ -106,44 +124,172 @@ const AboutTeamSection = ({
   advisors,
   management,
 }: AboutTeamSectionProps) => {
+  const [selectedMember, setSelectedMember] = useState<{
+    member: TeamMember;
+    group: string;
+  } | null>(null);
+
+  useEffect(() => {
+    if (!selectedMember) return;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setSelectedMember(null);
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [selectedMember]);
+
+  const openMember = (member: TeamMember, group: string) => {
+    setSelectedMember({ member, group });
+  };
 
   return (
-    <section
-      id="our-team"
-      aria-labelledby="team-heading"
-      className="overflow-hidden bg-white px-5 py-20 sm:px-8 sm:py-24 lg:px-12 lg:py-18"
-    >
-      <div className="mx-auto max-w-7xl">
+    <>
+      <section
+        id="our-team"
+        aria-labelledby="team-heading"
+        className="overflow-hidden bg-white px-5 py-20 sm:px-8 sm:py-24 lg:px-12"
+      >
+        <div className="mx-auto max-w-7xl">
+          <div className="mt-12 sm:mt-16">
+            <LeadershipGroup
+              id="board-of-trustees"
+              title="Board of Trustees"
+              members={trustees}
+              onReadMore={openMember}
+            />
+          </div>
 
-        {/* Board of Trustees */}
-        <div className="mt-12 sm:mt-16">
-          <LeadershipGroup
-            id="board-of-trustees"
-            title="Board of Trustees"
-            members={trustees}
-          />
+          <div className="mt-20 sm:mt-24">
+            <LeadershipGroup
+              id="board-of-advisory"
+              title="Board of Advisory"
+              members={advisors}
+              onReadMore={openMember}
+            />
+          </div>
+
+          <div className="mt-20 sm:mt-24">
+            <LeadershipGroup
+              id="management-team"
+              title="Management Team"
+              members={management}
+              onReadMore={openMember}
+            />
+          </div>
         </div>
+      </section>
 
-        {/* Board of Advisory */}
-        <div className="mt-20 sm:mt-24">
-          <LeadershipGroup
-            id="board-of-advisory"
-            title="Board of Advisory"
-            members={advisors}
-          />
-        </div>
+      {/* Biography Modal */}
+      <AnimatePresence>
+        {selectedMember && (
+          <motion.div
+            className="fixed inset-0 z-[100] flex items-center justify-center overflow-y-auto bg-slate-950/50 px-4 py-6 backdrop-blur-md sm:px-6"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onMouseDown={(event) => {
+              if (event.target === event.currentTarget) {
+                setSelectedMember(null);
+              }
+            }}
+          >
+            <motion.div
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="member-modal-name"
+              initial={{ opacity: 0, scale: 0.96, y: 20 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.96, y: 20 }}
+              transition={{ duration: 0.25 }}
+              className="relative my-auto w-full max-w-2xl overflow-hidden rounded-3xl bg-white shadow-2xl"
+            >
+              {/* Modal Header */}
+              <div className="relative bg-[#F3F8FC] px-6 pb-6 pt-7 sm:px-9 sm:pt-9">
+                <button
+                  type="button"
+                  onClick={() => setSelectedMember(null)}
+                  aria-label="Close biography"
+                  className="absolute right-5 top-5 flex h-10 w-10 items-center justify-center rounded-full bg-white text-slate-600 shadow-sm transition-colors hover:bg-[#EAF2F9] hover:text-[#063B70]"
+                >
+                  <X size={20} />
+                </button>
 
-        {/* Management Team */}
-        <div className="mt-20 sm:mt-24">
-          <LeadershipGroup
-            id="management-team"
-            title="Management Team"
-            members={management}
-          />
-        </div>
+                <div className="flex flex-col items-center gap-5 pr-6 text-center sm:flex-row sm:items-center sm:text-left">
+                  <div className="h-28 w-28 shrink-0 overflow-hidden rounded-2xl bg-[#EAF2F9] sm:h-32 sm:w-32">
+                    {selectedMember.member.image ? (
+                      <img
+                        src={selectedMember.member.image}
+                        alt={`Portrait of ${selectedMember.member.name}`}
+                        className="h-full w-full object-cover object-center"
+                      />
+                    ) : (
+                      <div className="flex h-full items-center justify-center">
+                        <Users
+                          size={48}
+                          className="text-[#0756A3]/30"
+                        />
+                      </div>
+                    )}
+                  </div>
 
-      </div>
-    </section>
+                  <div>
+                    <p className="mb-2 text-xs font-bold uppercase tracking-[0.16em] text-[#1682C5]">
+                      {selectedMember.group}
+                    </p>
+
+                    <h3
+                      id="member-modal-name"
+                      className="text-2xl font-extrabold leading-tight text-[#063B70] sm:text-3xl"
+                    >
+                      {selectedMember.member.name}
+                    </h3>
+
+                    {selectedMember.member.position && (
+                      <p className="mt-2 text-sm font-medium text-slate-500">
+                        {selectedMember.member.position}
+                      </p>
+                    )}
+                  </div>
+                </div>
+              </div>
+
+              {/* Biography Content */}
+              <div className="max-h-[55vh] overflow-y-auto px-6 py-7 sm:px-9 sm:py-8">
+                <h4 className="mb-4 text-sm font-extrabold uppercase tracking-wider text-[#063B70]">
+                  About {selectedMember.group}
+                </h4>
+
+                <p className="whitespace-pre-line text-sm leading-8 text-slate-600 sm:text-base">
+                  {selectedMember.member.bio}
+                </p>
+              </div>
+
+              {/* Modal Footer */}
+              <div className="border-t border-slate-100 px-6 py-4 text-right sm:px-9">
+                <button
+                  type="button"
+                  onClick={() => setSelectedMember(null)}
+                  className="rounded-full bg-[#063B70] px-7 py-3 text-sm font-bold text-white transition-colors hover:bg-[#0756A3] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1682C5] focus-visible:ring-offset-2"
+                >
+                  Close
+                </button>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </>
   );
 };
 

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import type { TouchEvent } from "react";
 import { useInView, useReducedMotion } from "framer-motion";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import { useInvolvementModal } from "../components/involvementModalContext";
 
 import readingImg from "../assets/optimized/images/a1.webp";
 import readingImgSmall from "../assets/optimized/images/a1-480.webp";
@@ -26,7 +27,7 @@ const slides = [
     position: "object-[70%_center]",
     blue: "Turning Surplus Food into",
     green: "Greater Purpose.",
-    text: "TGHF coordinates suitable food donations and redirects them to children, rural schools and community partners."
+    text: "We rescue quality surplus food and deliver it directly to children in rural areas, orphanages, and displaced persons camps."
   },
   {
     image: readingImg,
@@ -116,6 +117,7 @@ const heroCss = `
 
 const Hero = () => {
   const [active, setActive] = useState(0);
+  const { openModal } = useInvolvementModal();
   const touchStart = useRef<{ x: number; y: number } | null>(null);
   const heroRef = useRef<HTMLElement>(null);
   const reduceMotion = useReducedMotion();
@@ -287,8 +289,9 @@ const Hero = () => {
                     style={step(3)}
                     className="hero-reveal mt-6 flex flex-col gap-3 lg:flex-row lg:flex-wrap"
                   >
-                    <a
-                      href="#partnership"
+                    <button
+                      type="button"
+                      onClick={() => openModal("partner")}
                       tabIndex={isActive ? 0 : -1}
                       className="group inline-flex w-full items-center justify-center gap-3 rounded-sm bg-primary-blue px-5 py-3 text-sm font-semibold uppercase tracking-wide text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-primary-green active:translate-y-0 active:scale-[0.98] motion-reduce:transform-none motion-reduce:transition-none lg:w-auto lg:py-2.5"
                     >
@@ -297,9 +300,10 @@ const Hero = () => {
                         size={14}
                         className="transition-transform group-hover:translate-x-1 motion-reduce:transition-none"
                       /> */}
-                    </a>
-                    <a
-                      href={i === 0 ? "#partnership" : "#education"}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => openModal(i === 0 ? "donation" : "sponsor", i === 0 ? { resourceMode: true } : { programme: "back-to-school" })}
                       tabIndex={isActive ? 0 : -1}
                       className="group inline-flex w-full items-center justify-center gap-3 rounded-sm border border-primary-blue px-5 py-3 text-sm font-semibold uppercase tracking-wide text-primary-blue transition-all duration-300 hover:-translate-y-0.5 hover:bg-primary-blue hover:text-white active:translate-y-0 active:scale-[0.98] motion-reduce:transform-none motion-reduce:transition-none lg:w-auto lg:py-2.5"
                     >
@@ -308,7 +312,7 @@ const Hero = () => {
                         size={14}
                         className="transition-transform group-hover:translate-x-1 motion-reduce:transition-none"
                       /> */}
-                    </a>
+                    </button>
                   </div>
                 </div>
               );

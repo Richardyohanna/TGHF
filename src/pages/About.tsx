@@ -3,6 +3,10 @@ import AboutTeamSection from "../sections/AboutTeamSection";
 import AboutUs from "../sections/AboutUs";
 import AboutWhoWeAre from "../sections/AboutWhoWeAre";
 import VideoShowcase from "../sections/VideoShowcase";
+import MariaImage from "../assets/tghf/images/Maria.jpeg";
+import HenryImage from "../assets/tghf/images/Henry N John.jpeg";
+import OchanyaImage from "../assets/tghf/images/Ochanya Okoh.jpeg";
+
 
 
 import type { TeamMember } from "../sections/AboutTeamSection";
@@ -17,6 +21,7 @@ const trustees: TeamMember[] = [
     id: "maria-habib",
     name: "Maria Habib",
     position: "Trustee",
+    image: MariaImage,
   }
 ];
 
@@ -28,6 +33,15 @@ const advisors: TeamMember[] = [
   {
     id: "henry-n-john",
     name: "Henry N John",
+    image: HenryImage,
+  },
+  {
+    id: "ochanya-okoh",
+    name: "Ochanya Okoh",
+    image: OchanyaImage,
+    bio: `Ochanya Okoh is a faith-driven development professional with experience working at the intersection of policy, people and development. She currently serves as the Technical Adviser to the Executive Governor of Benue State on Agriculture, where she contributes to the development and implementation of programmes and initiatives aimed at advancing agricultural development, promoting inclusive economic opportunities and empowering young people and women.
+          Her work spans public-sector development, programme design, stakeholder engagement and strategic partnerships, with a particular interest in building sustainable initiatives that create lasting impact in communities. She is also the convener of the Benue Agripreneurs Community, an initiative supporting young people and women to explore opportunities across the agricultural value chain.
+          Ochanya is a Kashim Ibrahim Fellow and holds a Master's degree in International Relations and Diplomacy, with a specialisation in International Development. She is passionate about human capital development, institutional growth and creating opportunities that enable individuals and communities to thrive.`
   },
   {
     id: "chinwendu-nweke",

@@ -6,6 +6,7 @@ import Navbar from "../components/Navbar";
 import StickyNav from "../components/StickyNav";
 import FloatingDonateButton from "../components/FloatingDonateButton";
 import Footer from "../components/Footer";
+import { InvolvementModalProvider } from "../components/InvolvementModal";
 
 const homepageSectionIds = [
     "home",
@@ -165,6 +166,7 @@ const MainLayout = ({ children }: { children: ReactNode }) => {
               : hash.slice(1) || null;
 
     return (
+      <InvolvementModalProvider>
         <div className="min-h-screen">
             <Navbar
                 activeNavigationId={activeNavigationId}
@@ -179,6 +181,7 @@ const MainLayout = ({ children }: { children: ReactNode }) => {
             <FloatingDonateButton />
             <Footer />
         </div>
+      </InvolvementModalProvider>
     )
 }
 

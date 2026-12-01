@@ -1,9 +1,10 @@
 import { useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Menu, X } from "lucide-react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import Button from "./Button";
 import NavigationMenu from "./NavigationMenu";
+import { useInvolvementModal } from "./involvementModalContext";
 
 type NavbarProps = {
   activeNavigationId: string | null;
@@ -13,11 +14,11 @@ type NavbarProps = {
 const Navbar = ({ activeNavigationId, activeSectionId }: NavbarProps) => {
   const [menuOpen, setMenuOpen] = useState(false);
   const reduceMotion = useReducedMotion();
-  const navigate = useNavigate();
+  const { openModal } = useInvolvementModal();
 
   const goToGetInvolved = () => {
     setMenuOpen(false);
-    navigate("/get-involved");
+    openModal("involvement");
   };
 
   return (
@@ -48,8 +49,8 @@ const Navbar = ({ activeNavigationId, activeSectionId }: NavbarProps) => {
 
         <div className="hidden flex-col items-end gap-10 lg:flex">
           <div className="flex items-center gap-3">
-            <Button onClick={goToGetInvolved}>Support Our Mission</Button>
-            <Button onClick={goToGetInvolved}>Partner With Us</Button>
+            <Button onClick={() => { openModal("donation"); }}>Support Our Mission</Button>
+            <Button onClick={() => { openModal("partner"); }}>Partner With Us</Button>
           </div>
 
           <NavigationMenu
@@ -101,7 +102,7 @@ const Navbar = ({ activeNavigationId, activeSectionId }: NavbarProps) => {
                 activeSectionId={activeSectionId}
               />
               <div className="mt-4 flex flex-col gap-3 pb-2">
-                <Button onClick={goToGetInvolved}>Donate Now</Button>
+                <Button onClick={() => { setMenuOpen(false); openModal("donation"); }}>Donate Now</Button>
                 <Button onClick={goToGetInvolved}>Get Involved</Button>
               </div>
             </div>

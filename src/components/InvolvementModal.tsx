@@ -1,0 +1,182 @@
+import { useEffect, useState } from "react";
+import type { FormEvent, ReactNode } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { X } from "lucide-react";
+
+import {
+  InvolvementContext,
+  type InvolvementModalType,
+  type InvolvementContext as InvolvementContextType,
+} from "./involvementModalContext";
+
+type ModalState = { type: InvolvementModalType; context: InvolvementContextType } | null;
+
+
+const inputClass = "mt-2 min-h-11 w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-800 outline-none transition focus:border-primary-blue focus:ring-2 focus:ring-primary-blue/15";
+const labelClass = "block text-sm font-semibold text-slate-700";
+const required = <span className="text-red-600" aria-hidden="true"> *</span>;
+
+async function submit(type: string, form: HTMLFormElement) {
+  const response = await fetch("/api/submissions", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ type, ...Object.fromEntries(new FormData(form).entries()) }),
+  });
+  if (!response.ok) throw new Error("We could not process your request right now. Please try again.");
+}
+
+function Feedback({ error, success }: { error: string; success: string }) {
+  if (!error && !success) return null;
+  return <div role="status" className={`mt-5 rounded-lg border px-4 py-3 text-sm ${error ? "border-red-200 bg-red-50 text-red-700" : "border-green-200 bg-green-50 text-green-800"}`}>{error || success}</div>;
+}
+
+function PartnerForm({ programme }: { programme?: string }) {
+  const [partnershipType, setPartnershipType] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+  const [success, setSuccess] = useState("");
+  const submitForm = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const form = event.currentTarget;
+    if (!form.checkValidity()) { form.reportValidity(); return; }
+    setLoading(true); setError(""); setSuccess("");
+    try { await submit("partnership", form); setSuccess("Thank you. Your partnership enquiry has been received."); form.reset(); setPartnershipType(""); }
+    catch (submitError) { setError(submitError instanceof Error ? submitError.message : "Submission failed."); }
+    finally { setLoading(false); }
+  };
+  return <form onSubmit={submitForm} className="space-y-5">
+    <input type="hidden" name="programme" value={programme ?? ""} />
+    <div className="grid gap-5 sm:grid-cols-2"><label className={labelClass}>Full Name{required}<input name="fullName" required className={inputClass} /></label><label className={labelClass}>Email Address{required}<input name="email" type="email" required className={inputClass} /></label></div>
+    <div className="grid gap-5 sm:grid-cols-2"><label className={labelClass}>Phone / WhatsApp Number{required}<input name="phone" required className={inputClass} /></label><label className={labelClass}>Organisation Name<input name="organisation" className={inputClass} /></label></div>
+    <label className={labelClass}>Type of Partnership{required}<select name="partnershipType" required value={partnershipType} onChange={(event) => setPartnershipType(event.target.value)} className={inputClass}><option value="">Select a partnership type</option><option>Food Rescue &amp; Supply</option><option>Transport &amp; Logistics</option><option>Education</option><option>Women &amp; Girls&apos; Skills Development</option><option>Other</option></select></label>
+    {partnershipType === "Food Rescue & Supply" && <label className={labelClass}>How would you like to supply food?{required}<select name="foodSupplyMethod" required className={inputClass}><option value="">Select an option</option><option>Donate surplus food.</option><option>Supply food at a discounted price.</option><option>Open to discussing both.</option></select></label>}
+    <label className={labelClass}>How would you like to work with us?{required}<textarea name="proposal" required rows={4} className={inputClass} /></label>
+    <Feedback error={error} success={success} /><button disabled={loading} type="submit" className="min-h-12 w-full rounded-lg bg-primary-blue px-5 py-3 font-bold text-white hover:bg-primary-green disabled:opacity-60">{loading ? "Submitting..." : "SUBMIT PARTNERSHIP ENQUIRY"}</button>
+  </form>;
+}
+
+function SponsorshipForm({ programme }: { programme?: string }) {
+  const [loading, setLoading] = useState(false); const [error, setError] = useState(""); const [success, setSuccess] = useState("");
+  const submitForm = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault(); const form = event.currentTarget;
+    if (!form.checkValidity()) { form.reportValidity(); return; }
+    setLoading(true); setError(""); setSuccess("");
+    try { await submit("sponsorship", form); setSuccess("Thank you. Your sponsorship enquiry has been received."); form.reset(); }
+    catch (submitError) { setError(submitError instanceof Error ? submitError.message : "Submission failed."); }
+    finally { setLoading(false); }
+  };
+  const defaultProgramme = programme === "back-to-school" ? "Supporting Education" : programme === "women-girls-skills" ? "Women and Girls' Skills Development" : programme === "farm-to-school" ? "From Farm to School" : "";
+  return <form onSubmit={submitForm} className="space-y-5">
+    <div className="grid gap-5 sm:grid-cols-2"><label className={labelClass}>Full Name{required}<input name="fullName" required className={inputClass} /></label><label className={labelClass}>Email Address{required}<input name="email" type="email" required className={inputClass} /></label></div>
+    <label className={labelClass}>Organisation Name<input name="organisation" className={inputClass} /></label>
+    <label className={labelClass}>Programme of Interest{required}<select name="programme" required defaultValue={defaultProgramme} className={inputClass}><option value="">Select a programme</option><option>From Farm to School</option><option>Supporting Education</option><option>Women and Girls&apos; Skills Development</option><option>Help me choose a programme</option></select></label>
+    <fieldset><legend className={labelClass}>Type of Support{required}</legend><div className="mt-2 grid grid-cols-2 gap-3"><label className="rounded-lg border border-slate-300 px-4 py-3 text-sm"><input type="radio" name="supportType" value="One-time support" required /> <span className="ml-2">One-time support</span></label><label className="rounded-lg border border-slate-300 px-4 py-3 text-sm"><input type="radio" name="supportType" value="Ongoing support" /> <span className="ml-2">Ongoing support</span></label></div></fieldset>
+    <label className={labelClass}>Estimated Sponsorship Amount<input name="amount" type="text" className={inputClass} /></label><label className={labelClass}>Message / Notes<textarea name="message" rows={4} className={inputClass} /></label>
+    <Feedback error={error} success={success} /><button disabled={loading} type="submit" className="min-h-12 w-full rounded-lg bg-primary-blue px-5 py-3 font-bold text-white hover:bg-primary-green disabled:opacity-60">{loading ? "Submitting..." : "SUBMIT SPONSORSHIP ENQUIRY"}</button>
+  </form>;
+}
+
+function ResourceForm() {
+  const [category, setCategory] = useState(""); const [loading, setLoading] = useState(false); const [error, setError] = useState(""); const [success, setSuccess] = useState("");
+  const submitForm = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault(); const form = event.currentTarget;
+    if (!form.checkValidity()) { form.reportValidity(); return; }
+    setLoading(true); setError(""); setSuccess("");
+    try { await submit(category === "Fresh Produce / Food" ? "food-donation" : "resource-donation", form); setSuccess("Thank you. Your offer has been received. The team must review and confirm whether it can be accepted before arranging collection or delivery."); form.reset(); setCategory(""); }
+    catch (submitError) { setError(submitError instanceof Error ? submitError.message : "Submission failed."); }
+    finally { setLoading(false); }
+  };
+  return <form onSubmit={submitForm} className="space-y-5"><div className="grid gap-5 sm:grid-cols-2"><label className={labelClass}>Full Name / Farm or Business Name{required}<input name="fullName" required className={inputClass} /></label><label className={labelClass}>Email Address{required}<input name="email" type="email" required className={inputClass} /></label></div><label className={labelClass}>Phone / WhatsApp Number{required}<input name="phone" required className={inputClass} /></label><label className={labelClass}>Donation Category{required}<select name="category" required value={category} onChange={(event) => setCategory(event.target.value)} className={inputClass}><option value="">Select a category</option><option>Fresh Produce / Food</option><option>Goods / Educational Supplies</option><option>Other Resources</option></select></label><label className={labelClass}>What Are You Offering?{required}<textarea name="offering" required rows={3} className={inputClass} /></label><div className="grid gap-5 sm:grid-cols-2"><label className={labelClass}>Approximate Quantity{required}<input name="quantity" required className={inputClass} /></label><label className={labelClass}>Town / Pickup Area{required}<input name="town" required className={inputClass} /></label></div>{category === "Fresh Produce / Food" && <label className={labelClass}>When will it be available, and by what date or time would it need to be collected?{required}<input name="availability" required className={inputClass} /></label>}<fieldset><legend className={labelClass}>Logistics Preference{required}</legend><div className="mt-2 grid gap-3 sm:grid-cols-2"><label className="rounded-lg border border-slate-300 px-4 py-3 text-sm"><input type="radio" name="logistics" value="I can deliver." required /> <span className="ml-2">I can deliver.</span></label><label className="rounded-lg border border-slate-300 px-4 py-3 text-sm"><input type="radio" name="logistics" value="I need collection." /> <span className="ml-2">I need collection.</span></label></div></fieldset><p className="rounded-lg bg-amber-50 px-4 py-3 text-sm text-amber-900">Submitting an offer does not mean the donation is accepted. The team will confirm acceptance and arrange collection or delivery.</p><Feedback error={error} success={success} /><button disabled={loading} type="submit" className="min-h-12 w-full rounded-lg bg-primary-blue px-5 py-3 font-bold text-white hover:bg-primary-green disabled:opacity-60">{loading ? "Submitting..." : "SUBMIT RESOURCE OFFER"}</button></form>;
+}
+
+function DonationForm({ programme }: { programme?: string }) {
+  const [amount, setAmount] = useState(""); const [loading, setLoading] = useState(false); const [error, setError] = useState("");
+  const defaultDesignation = programme === "back-to-school" ? "Supporting Education" : programme === "women-girls-skills" ? "Women and Girls' Skills Development" : programme === "farm-to-school" ? "From Farm to School" : "Where Most Needed";
+  const submitForm = (event: FormEvent<HTMLFormElement>) => { event.preventDefault(); if (!amount) { setError("Please select or enter a donation amount."); return; } setLoading(true); setTimeout(() => { setLoading(false); setError("A secure payment gateway is not yet configured. Your payment has not been processed."); }, 350); };
+  return <form onSubmit={submitForm} className="space-y-5"><fieldset><legend className={labelClass}>Donation Amount{required}</legend><div className="mt-3 grid grid-cols-3 gap-2">{["5000","10000","25000","50000","100000"].map((preset) => <button key={preset} type="button" onClick={() => setAmount(preset)} className={`min-h-11 rounded-lg border text-sm font-semibold ${amount === preset ? "border-primary-blue bg-blue-50 text-primary-blue" : "border-slate-300 hover:border-primary-blue"}`}>₦{Number(preset).toLocaleString()}</button>)}</div><label className={labelClass}><span className="mt-3 block text-xs font-normal text-slate-500">Custom amount</span><input type="number" min="1" value={amount} onChange={(event) => setAmount(event.target.value)} className={inputClass} /></label></fieldset><label className={labelClass}>Designation{required}<select name="designation" required defaultValue={defaultDesignation} className={inputClass}><option>Where Most Needed</option><option>From Farm to School</option><option>Supporting Education</option><option>Women and Girls&apos; Skills Development</option></select></label><div className="grid gap-5 sm:grid-cols-2"><label className={labelClass}>Donor Name{required}<input name="donorName" required className={inputClass} /></label><label className={labelClass}>Email Address{required}<input name="email" type="email" required className={inputClass} /></label></div><Feedback error={error} success="" /><button disabled={loading} type="submit" className="min-h-12 w-full rounded-lg bg-primary-blue px-5 py-3 font-bold text-white hover:bg-primary-green disabled:opacity-60">{loading ? "Preparing payment..." : "CONTINUE TO SECURE PAYMENT"}</button></form>;
+}
+
+export function InvolvementModalProvider({ children }: { children: ReactNode }) {
+  const [state, setState] = useState<ModalState>(null);
+  const [resourceMode, setResourceMode] = useState(false);
+  const reduceMotion = useReducedMotion();
+
+  const openModal = (type: InvolvementModalType, context: InvolvementContextType = {}) => {
+    setResourceMode(Boolean(context.resourceMode));
+    setState({ type, context });
+  };
+
+  useEffect(() => {
+    if (!state) return;
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const closeOnEscape = (event: KeyboardEvent) => event.key === "Escape" && setState(null);
+    window.addEventListener("keydown", closeOnEscape);
+    return () => {
+      document.body.style.overflow = previous;
+      window.removeEventListener("keydown", closeOnEscape);
+    };
+  }, [state]);
+
+  const titles: Record<InvolvementModalType, [string, string]> = {
+    involvement: ["Get Involved", "Choose how to support"],
+    partner: ["Partner With Us", "Start a partnership"],
+    sponsor: ["Sponsor a Programme", "Support a programme"],
+    donation: ["Make a Donation", "Choose how to give"],
+  };
+
+  const close = () => setState(null);
+
+  return (
+    <InvolvementContext.Provider value={{ openModal }}>
+      {children}
+      <AnimatePresence>
+        {state && (
+          <motion.div
+            className="fixed inset-0 z-[100] flex items-end justify-center bg-slate-950/55 p-0 backdrop-blur-[3px] sm:items-center sm:p-5"
+            initial={reduceMotion ? false : { opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onMouseDown={(event) => event.target === event.currentTarget && close()}
+          >
+            <motion.div
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="involvement-modal-title"
+              initial={reduceMotion ? false : { opacity: 0, scale: 0.96, y: 16 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.98, y: 10 }}
+              transition={{ duration: reduceMotion ? 0 : 0.22 }}
+              className="flex max-h-[92vh] w-full max-w-2xl flex-col overflow-hidden rounded-t-2xl bg-white shadow-2xl sm:max-h-[86vh] sm:rounded-2xl"
+            >
+              <div className="flex items-start justify-between border-b border-slate-200 px-5 py-4 sm:px-7 sm:py-5">
+                <div><p className="text-xs font-bold uppercase tracking-[0.16em] text-primary-green">{titles[state.type][1]}</p><h2 id="involvement-modal-title" className="mt-1 text-xl font-bold text-primary-blue sm:text-2xl">{titles[state.type][0]}</h2></div>
+                <button type="button" onClick={close} aria-label="Close form" className="ml-4 flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-slate-500 hover:bg-slate-100 hover:text-primary-blue focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary-blue"><X size={20} /></button>
+              </div>
+              <div className="overflow-y-auto px-5 py-5 sm:px-7 sm:py-6">
+                {state.type === "partner" && <PartnerForm programme={state.context.programme} />}
+                {state.type === "sponsor" && <SponsorshipForm programme={state.context.programme} />}
+                {state.type === "donation" && (
+                  <div>
+                    <div className="mb-5 grid grid-cols-2 gap-3">
+                      <button type="button" onClick={() => setResourceMode(false)} className={`rounded-lg border px-3 py-3 text-sm font-semibold ${!resourceMode ? "border-primary-blue bg-blue-50 text-primary-blue" : "border-slate-300"}`}>Donate Money</button>
+                      <button type="button" onClick={() => setResourceMode(true)} className={`rounded-lg border px-3 py-3 text-sm font-semibold ${resourceMode ? "border-primary-blue bg-blue-50 text-primary-blue" : "border-slate-300"}`}>Offer Resources</button>
+                    </div>
+                    {resourceMode ? <ResourceForm /> : <DonationForm programme={state.context.programme} />}
+                  </div>
+                )}
+                {state.type === "involvement" && (
+                  <div className="grid gap-3 sm:grid-cols-3">
+                    <button type="button" onClick={() => setState({ type: "partner", context: state.context })} className="rounded-xl border border-slate-200 p-5 text-left hover:border-primary-blue hover:bg-blue-50"><strong className="block text-primary-blue">Partner With Us</strong><span className="mt-2 block text-sm text-slate-600">Propose or discuss a partnership.</span></button>
+                    <button type="button" onClick={() => setState({ type: "sponsor", context: state.context })} className="rounded-xl border border-slate-200 p-5 text-left hover:border-primary-blue hover:bg-blue-50"><strong className="block text-primary-blue">Sponsor a Programme</strong><span className="mt-2 block text-sm text-slate-600">Support a specific programme.</span></button>
+                    <button type="button" onClick={() => setState({ type: "donation", context: state.context })} className="rounded-xl border border-slate-200 p-5 text-left hover:border-primary-blue hover:bg-blue-50"><strong className="block text-primary-blue">Make a Donation</strong><span className="mt-2 block text-sm text-slate-600">Give financially or offer resources.</span></button>
+                  </div>
+                )}
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </InvolvementContext.Provider>
+  );
+}
