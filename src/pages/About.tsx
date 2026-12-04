@@ -6,7 +6,7 @@ import VideoShowcase from "../sections/VideoShowcase";
 import MariaImage from "../assets/tghf/images/Maria.jpeg";
 import HenryImage from "../assets/tghf/images/Henry N John.jpeg";
 import OchanyaImage from "../assets/tghf/images/Ochanya Okoh.jpeg";
-
+import ChinwenduImage from "../assets/tghf/images/Chinwendu Nweke.jpeg";
 
 
 import type { TeamMember } from "../sections/AboutTeamSection";
@@ -16,12 +16,17 @@ const trustees: TeamMember[] = [
     id: "vera-idoko-martins",
     name: "Vera Idoko Martins",
     position: "Trustee",
+    displayPosition: "Trustee",
   },
   {
     id: "maria-habib",
     name: "Maria Habib",
-    position: "Trustee",
+    position: "Member, Board of Trustees\nFounder, Maribest Training Hub",
     image: MariaImage,
+    displayPosition: "Member, Board of Trustees",
+    bio: `Maria Habib is an educator, teacher trainer and certified instructional designer with more than 10 years of experience in teaching and teacher development. She founded Maribest Training Hub to equip teachers with practical classroom strategies. She also founded a reading clinic where she helps children build their reading skills and confidence.
+
+          Maria is the author of In the Hands of a Woman and founder of the Special Preteen Evangelical Club, a Christian initiative that supports preteens as they grow in their faith. She holds a bachelor’s degree in Sociology, a postgraduate diploma in Education and a professional diploma in Early Childhood Education. AMaster of Education in Educational Technology at the National Open University of Nigeria.`
   }
 ];
 
@@ -29,16 +34,22 @@ const advisors: TeamMember[] = [
   {
     id: "dr-roy-habib",
     name: "Dr Roy Habib",
+    displayPosition: "Advisory Board Member",
   },
   {
     id: "henry-n-john",
     name: "Henry N John",
+    displayPosition: "Advisory Board Member",
+    position: "Advisory Board Member | Agriculture and Food Security Chairman and CEO, Manjat Group of Companies",
+    bio: `Henry N. John grew up farming alongside his parents in Plateau State, Nigeria. His own experience of food insecurity during the COVID-19 lockdown inspired him to establish Manjat Agro Investment Nigeria Limited. Today, he leads the Manjat Group, whose operations include greenhouse farms in Jos and Lagos, rice and yam production, and agricultural logistics.`,
     image: HenryImage,
   },
   {
     id: "ochanya-okoh",
     name: "Ochanya Okoh",
+    displayPosition: "Advisory Board Member",
     image: OchanyaImage,
+    position: "Advisory Board Member | Agricultural Policy and Community Development\nTechnical Adviser to the Executive Governor of Benue State on Agriculture",
     bio: `Ochanya Okoh is a faith-driven development professional with experience working at the intersection of policy, people and development. She currently serves as the Technical Adviser to the Executive Governor of Benue State on Agriculture, where she contributes to the development and implementation of programmes and initiatives aimed at advancing agricultural development, promoting inclusive economic opportunities and empowering young people and women.
           Her work spans public-sector development, programme design, stakeholder engagement and strategic partnerships, with a particular interest in building sustainable initiatives that create lasting impact in communities. She is also the convener of the Benue Agripreneurs Community, an initiative supporting young people and women to explore opportunities across the agricultural value chain.
           Ochanya is a Kashim Ibrahim Fellow and holds a Master's degree in International Relations and Diplomacy, with a specialisation in International Development. She is passionate about human capital development, institutional growth and creating opportunities that enable individuals and communities to thrive.`
@@ -46,10 +57,15 @@ const advisors: TeamMember[] = [
   {
     id: "chinwendu-nweke",
     name: "Chinwendu Nweke",
+    position: "Advisory Board Member | Agribusiness and Food Supply Chains\nFounder and CEO, Bridge Merchant Enterprise",
+    displayPosition: "Advisory Board Member",
+    bio: `Chinwendu Nweke leads Bridge Merchant Enterprise, an agritech company that uses technology to reduce post-harvest losses and improve farmers’ incomes. She has more than eight years of agribusiness leadership experience. Since 2020, she has engaged over 1,300 young people, facilitated the supply of more than 20,000 tons of grain and supported the export of over 2,000 tons of agricultural products. She is a U.S. TechWomen Fellow and a recipient of the Acumen Angel Award.`,
+    image: ChinwenduImage,
   },
   {
     id: "kolade-sofola",
     name: "Kolade Sofola",
+    displayPosition: "Advisory Board Member",
   }
 ];
 

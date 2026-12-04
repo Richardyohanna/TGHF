@@ -7,6 +7,7 @@ export interface TeamMember {
   id: string;
   name: string;
   position?: string;
+  displayPosition?: string;
   image?: string;
   bio?: string;
 }
@@ -83,17 +84,17 @@ const LeadershipGroup = ({
               )}
             </div>
 
-            <div className="px-1 pt-5">
+            <div className="px-1 pt-4">
               <h4 className="text-lg font-bold leading-snug text-[#063B70] sm:text-xl">
                 {member.name}
               </h4>
 
-              {member.position && (
-                <div className="mt-2 flex items-center gap-2">
-                  <span className="h-1 w-5 shrink-0 rounded-full bg-[#1682C5]" />
-                  <p className="text-xs font-bold uppercase tracking-[0.12em] text-[#0756A3] sm:text-sm">
-                    {member.position}
-                  </p>
+              {/* Short designation on team card */}
+              {member.displayPosition && (
+                <div className="mt-1.5">
+                  <span className="inline-flex items-center rounded-full bg-[#EAF2F9] px-2.5 py-1 text-[10px] font-semibold leading-tight text-[#0756A3] sm:text-xs">
+                    {member.displayPosition}
+                  </span>
                 </div>
               )}
 
@@ -101,12 +102,12 @@ const LeadershipGroup = ({
                 <button
                   type="button"
                   onClick={() => onReadMore(member, roleLabel)}
-                  className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-[#0756A3] transition-colors hover:text-[#063B70] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1682C5] focus-visible:ring-offset-2"
+                  className="mt-3 inline-flex items-center gap-1.5 text-xs font-bold text-[#0756A3] transition-colors hover:text-[#063B70] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1682C5] focus-visible:ring-offset-2 sm:text-sm"
                   aria-label={`Read about ${member.name}, ${roleLabel}`}
                 >
                   Read About {roleLabel}
                   <ArrowUpRight
-                    size={16}
+                    size={15}
                     className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1"
                   />
                 </button>
@@ -220,7 +221,7 @@ const AboutTeamSection = ({
                   type="button"
                   onClick={() => setSelectedMember(null)}
                   aria-label="Close biography"
-                  className="absolute right-3 top-3 flex h-11 w-11 items-center justify-center rounded-full bg-white text-slate-600 shadow-sm transition-colors hover:bg-[#EAF2F9] hover:text-[#063B70] sm:right-5 sm:top-5"
+                  className="absolute right-3 top-3 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-white text-slate-600 shadow-sm transition-colors hover:bg-[#EAF2F9] hover:text-[#063B70] sm:right-5 sm:top-5"
                 >
                   <X size={20} />
                 </button>
@@ -243,7 +244,7 @@ const AboutTeamSection = ({
                     )}
                   </div>
 
-                  <div>
+                  <div className="min-w-0">
                     <p className="mb-2 text-xs font-bold uppercase tracking-[0.16em] text-[#1682C5]">
                       {selectedMember.group}
                     </p>
@@ -255,8 +256,9 @@ const AboutTeamSection = ({
                       {selectedMember.member.name}
                     </h3>
 
+                    {/* Full professional designation */}
                     {selectedMember.member.position && (
-                      <p className="mt-2 text-sm font-medium text-slate-500">
+                      <p className="mt-2 text-sm font-semibold leading-relaxed text-[#0756A3] sm:text-base">
                         {selectedMember.member.position}
                       </p>
                     )}
