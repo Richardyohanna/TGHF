@@ -5,10 +5,28 @@ import { motion, useReducedMotion } from "framer-motion";
 
 import Reveal from "../components/Reveal";
 import MobileCardCarousel from "../components/MobileCardCarousel";
-import { homepageImpactStories, impactCategories } from "../impactStories";
+import { homepageImpactStories } from "../impactStories";
+import { usePublicImpacts } from "../hooks/usePublicImpacts";
 
 const OurImpact = () => {
   const reduceMotion = useReducedMotion();
+  const { impacts, loading, isConfigured } = usePublicImpacts();
+  const dynamicStories = isConfigured
+    ? impacts
+        .slice(0, 3)
+        .map((impact) => ({
+          id: impact.slug,
+          title: impact.title,
+          description: impact.excerpt || "",
+          period: impact.impact_date
+            ? new Date(`${impact.impact_date}T12:00:00`).toLocaleDateString("en-NG", {
+                year: "numeric",
+                month: "long",
+                day: "numeric",
+              })
+            : "Published impact",
+        }))
+    : null;
 
   return (
     <section
@@ -45,14 +63,28 @@ const OurImpact = () => {
           ariaLabel="Impact stories"
           className="sm:gap-8  lg:gap-12"
         >
-          {homepageImpactStories.map((story, index) => {
+          {isConfigured && loading ? (
+            <div className="col-span-full py-10 text-center text-sm text-slate-500">
+              Loading published impacts...
+            </div>
+          ) : isConfigured && dynamicStories?.length === 0 ? (
+            <div className="col-span-full rounded-2xl border border-slate-200 bg-slate-50 py-10 text-center text-sm text-slate-500">
+              No published impact stories are available yet.
+            </div>
+          ) : (
+          (dynamicStories
+            ? dynamicStories.map((story) => ({
+                id: story.id,
+                homepagePreview: {
+                  headline: story.title,
+                  period: story.period,
+                  description: story.description,
+                },
+              }))
+            : homepageImpactStories
+          ).map((story, index) => {
             const preview = story.homepagePreview;
-
-            const category = impactCategories.find(
-              (item) => item.id === story.categoryId
-            );
-
-            if (!preview || !category) return null;
+            if (!preview) return null;
 
             return (
               <Reveal
@@ -115,7 +147,8 @@ const OurImpact = () => {
               </Reveal>
             );
 
-          })}
+          })
+          )}
 
         </MobileCardCarousel>
 

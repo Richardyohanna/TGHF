@@ -1,5 +1,6 @@
 import { ArrowLeft, MapPin } from "lucide-react";
 import { Link, useLocation, useParams } from "react-router-dom";
+import { useEffect, useState } from "react";
 
 import ImpactGallery from "../components/ImpactGallery";
 import PagePlaceholder from "../components/PagePlaceholder";
@@ -8,6 +9,9 @@ import { impactActivities, impactCategories } from "../impactStories";
 import { impactStoryPageContent } from "../impactPageContent";
 import type { ImpactSection } from "../impactStories";
 import type { ImpactStoryImage } from "../impactPageContent";
+import { getPublicImpact } from "../services/impactService";
+import { isSupabaseConfigured } from "../services/supabase";
+import type { Impact } from "../types/impact";
 
 const StorySection = ({ section }: { section: ImpactSection }) => (
   <section className="border-t border-slate-200 pt-7 sm:pt-8">
@@ -41,6 +45,82 @@ const StorySection = ({ section }: { section: ImpactSection }) => (
 const ImpactStoryPage = () => {
   const { slug } = useParams();
   const location = useLocation();
+  const [dynamicImpact, setDynamicImpact] = useState<Impact | null>(null);
+  const [dynamicLoading, setDynamicLoading] = useState(isSupabaseConfigured);
+
+  useEffect(() => {
+    if (!isSupabaseConfigured || !slug) return;
+    getPublicImpact(slug)
+      .then(setDynamicImpact)
+      .finally(() => setDynamicLoading(false));
+  }, [slug]);
+
+  if (isSupabaseConfigured) {
+    if (dynamicLoading) {
+      return <main className="flex min-h-[60vh] items-center justify-center bg-white text-sm text-slate-500">Loading impact story...</main>;
+    }
+    if (!dynamicImpact) return <PagePlaceholder title="Impact not found" />;
+
+    return (
+      <main className="bg-white text-slate-700">
+        <article>
+          <header className="px-5 pb-12 pt-8 sm:px-8 sm:pb-16 sm:pt-10 lg:px-12 lg:pb-20">
+            <div className="mx-auto max-w-7xl">
+              <Link
+                to="/impact"
+                className="inline-flex min-h-11 items-center gap-2 rounded-lg px-2 text-sm font-semibold text-primary-blue transition-colors hover:bg-blue-50 hover:text-primary-green"
+              >
+                <ArrowLeft size={18} aria-hidden="true" />
+                Back to Our Impact
+              </Link>
+              <div className={`mt-8 grid items-center gap-8 lg:mt-10 lg:gap-14 ${dynamicImpact.featured_image ? "lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)]" : "grid-cols-1"}`}>
+                <div>
+                  {dynamicImpact.category && <p className="text-xs font-bold uppercase tracking-[0.2em] text-primary-blue">{dynamicImpact.category}</p>}
+                  <h1 className="mt-4 text-3xl font-extrabold leading-[1.1] tracking-tight text-[#063B70] sm:text-4xl lg:text-[3.8rem]">
+                    {dynamicImpact.title}
+                  </h1>
+                  {dynamicImpact.excerpt && <p className="mt-6 max-w-xl text-base leading-7 text-slate-600 sm:text-lg sm:leading-8">{dynamicImpact.excerpt}</p>}
+                  <div className="mt-6 flex flex-col gap-3 text-sm text-slate-500 sm:flex-row sm:flex-wrap sm:gap-x-6">
+                    {dynamicImpact.location && <span className="inline-flex items-start gap-2 leading-6"><MapPin size={16} className="mt-0.5 shrink-0 text-primary-blue" />{dynamicImpact.location}</span>}
+                    {dynamicImpact.impact_date && <span>{new Date(`${dynamicImpact.impact_date}T12:00:00`).toLocaleDateString("en-NG", { year: "numeric", month: "long", day: "numeric" })}</span>}
+                  </div>
+                </div>
+                {dynamicImpact.featured_image && (
+                  <Reveal className="w-full">
+                    <figure className="overflow-hidden rounded-[1.5rem] bg-slate-100 shadow-[0_18px_55px_rgba(15,23,42,0.12)]">
+                      <img src={dynamicImpact.featured_image} alt={dynamicImpact.title} fetchPriority="high" className="max-h-[65vh] w-full object-contain" />
+                    </figure>
+                  </Reveal>
+                )}
+              </div>
+            </div>
+          </header>
+          <section className="bg-[#F8FAFC] px-5 py-14 sm:px-8 sm:py-20 lg:px-12">
+            <div className="mx-auto max-w-4xl">
+              {dynamicImpact.content ? (
+                <div className="prose max-w-none text-slate-600 [&_h2]:mt-8 [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:text-[#063B70] [&_li]:ml-5 [&_ol]:list-decimal [&_p]:mb-4 [&_p]:leading-8 [&_ul]:list-disc" dangerouslySetInnerHTML={{ __html: dynamicImpact.content }} />
+              ) : (
+                <p className="text-base leading-8 text-slate-600">{dynamicImpact.excerpt || "This impact story does not have full content yet."}</p>
+              )}
+            </div>
+          </section>
+          {dynamicImpact.gallery_images.length > 0 && (
+            <section className="px-5 py-12 sm:px-8 sm:py-16 lg:px-12">
+              <div className="mx-auto max-w-7xl">
+                <h2 className="text-3xl font-bold text-[#063B70] sm:text-4xl">Moments from our work</h2>
+                <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                  {dynamicImpact.gallery_images.map((image) => (
+                    <img key={image} src={image} alt={`${dynamicImpact.title} gallery`} loading="lazy" className="aspect-[4/3] w-full rounded-2xl object-cover" />
+                  ))}
+                </div>
+              </div>
+            </section>
+          )}
+        </article>
+      </main>
+    );
+  }
+
   const story = impactActivities.find((activity) => activity.id === slug);
   const returnToHomepage =
     location.state !== null &&

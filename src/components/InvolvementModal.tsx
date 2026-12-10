@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import type { FormEvent, ReactNode } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { X } from "lucide-react";
+import { supabase } from "../services/supabase";
 
 import {
   InvolvementContext,
@@ -90,10 +91,101 @@ function ResourceForm() {
 }
 
 function DonationForm({ programme }: { programme?: string }) {
-  const [amount, setAmount] = useState(""); const [loading, setLoading] = useState(false); const [error, setError] = useState("");
+  const [currency, setCurrency] = useState<"NGN" | "USD">("NGN");
+  const [amount, setAmount] = useState("");
+  const [fullName, setFullName] = useState("");
+  const [email, setEmail] = useState("");
+  const [phone, setPhone] = useState("");
+  const [message, setMessage] = useState("");
+  const [isAnonymous, setIsAnonymous] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
   const defaultDesignation = programme === "back-to-school" ? "Supporting Education" : programme === "women-girls-skills" ? "Women and Girls' Skills Development" : programme === "farm-to-school" ? "From Farm to School" : "Where Most Needed";
-  const submitForm = (event: FormEvent<HTMLFormElement>) => { event.preventDefault(); if (!amount) { setError("Please select or enter a donation amount."); return; } setLoading(true); setTimeout(() => { setLoading(false); setError("A secure payment gateway is not yet configured. Your payment has not been processed."); }, 350); };
-  return <form onSubmit={submitForm} className="space-y-3 sm:space-y-4"><fieldset><legend className={labelClass}>Donation Amount{required}</legend><div className="mt-2 grid grid-cols-3 gap-2">{["5000","10000","25000","50000","100000"].map((preset) => <button key={preset} type="button" onClick={() => setAmount(preset)} className={`min-h-11 rounded-lg border text-sm font-semibold ${amount === preset ? "border-primary-blue bg-blue-50 text-primary-blue" : "border-slate-300 hover:border-primary-blue"}`}>₦{Number(preset).toLocaleString()}</button>)}</div><label className={labelClass}><span className="mt-2 block text-xs font-normal text-slate-500">Custom amount</span><input type="number" min="1" value={amount} onChange={(event) => setAmount(event.target.value)} className={inputClass} /></label></fieldset><label className={labelClass}>Designation{required}<select name="designation" required defaultValue={defaultDesignation} className={inputClass}><option>Where Most Needed</option><option>From Farm to School</option><option>Supporting Education</option><option>Women and Girls&apos; Skills Development</option></select></label><div className="grid gap-3 sm:grid-cols-2 sm:gap-5"><label className={labelClass}>Donor Name{required}<input name="donorName" required className={inputClass} /></label><label className={labelClass}>Email Address{required}<input name="email" type="email" required className={inputClass} /></label></div><Feedback error={error} success="" /><button disabled={loading} type="submit" className="min-h-11 w-full rounded-lg bg-primary-blue px-5 py-2.5 font-bold text-white hover:bg-primary-green disabled:opacity-60">{loading ? "Preparing payment..." : "CONTINUE TO SECURE PAYMENT"}</button></form>;
+  const presets = currency === "NGN" ? ["5000", "10000", "20000", "50000"] : ["10", "25", "50", "100"];
+  const symbol = currency === "NGN" ? "₦" : "$";
+  const submitForm = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    setError("");
+    const numericAmount = Number(amount);
+    if (!amount || !Number.isFinite(numericAmount) || numericAmount <= 0) {
+      setError("Please select or enter a valid donation amount.");
+      return;
+    }
+    if (!email.trim()) {
+      setError("Email address is required.");
+      return;
+    }
+    if (!isAnonymous && !fullName.trim()) {
+      setError("Donor name is required unless you donate anonymously.");
+      return;
+    }
+    if (!supabase) {
+      setError("Secure payment is not configured yet.");
+      return;
+    }
+    setLoading(true);
+    try {
+      const { data, error: functionError } = await supabase.functions.invoke("donate-init", {
+        body: {
+          currency,
+          amount: numericAmount,
+          fullName: fullName.trim(),
+          email: email.trim(),
+          phone: phone.trim(),
+          message: message.trim(),
+          isAnonymous,
+          designation: defaultDesignation,
+        },
+      });
+      if (functionError) throw new Error(functionError.message || "Could not initialize payment.");
+      const checkoutUrl = (data as { checkoutUrl?: string } | null)?.checkoutUrl;
+      if (!checkoutUrl) throw new Error("Flutterwave did not return a checkout URL.");
+      window.location.assign(checkoutUrl);
+    } catch (submitError) {
+      setError(submitError instanceof Error ? submitError.message : "Could not initialize payment.");
+    } finally {
+      setLoading(false);
+    }
+  };
+  return (
+    <form onSubmit={submitForm} className="space-y-3 sm:space-y-4">
+      <fieldset>
+        <legend className={labelClass}>Donation Currency{required}</legend>
+        <div className="mt-2 grid grid-cols-2 gap-2">
+          {(["NGN", "USD"] as const).map((item) => (
+            <button key={item} type="button" onClick={() => { setCurrency(item); setAmount(""); }} className={`min-h-11 rounded-lg border text-sm font-bold ${currency === item ? "border-primary-blue bg-blue-50 text-primary-blue" : "border-slate-300"}`}>
+              {item === "NGN" ? "NGN – ₦" : "USD – $"}
+            </button>
+          ))}
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend className={labelClass}>Donation Amount{required}</legend>
+        <div className="mt-2 grid grid-cols-4 gap-2">
+          {presets.map((preset) => (
+            <button key={preset} type="button" onClick={() => setAmount(preset)} className={`min-h-11 rounded-lg border text-sm font-semibold ${amount === preset ? "border-primary-blue bg-blue-50 text-primary-blue" : "border-slate-300 hover:border-primary-blue"}`}>
+              {symbol}{Number(preset).toLocaleString()}
+            </button>
+          ))}
+        </div>
+        <label className={labelClass}><span className="mt-2 block text-xs font-normal text-slate-500">Custom amount</span><input type="number" min={currency === "NGN" ? "100" : "1"} step={currency === "USD" ? "0.01" : "1"} value={amount} onChange={(event) => setAmount(event.target.value)} className={inputClass} /></label>
+      </fieldset>
+      <label className={labelClass}>Designation<select name="designation" defaultValue={defaultDesignation} className={inputClass}><option>Where Most Needed</option><option>From Farm to School</option><option>Supporting Education</option><option>Women and Girls&apos; Skills Development</option></select></label>
+      <div className="grid gap-3 sm:grid-cols-2 sm:gap-5">
+        <label className={labelClass}>Full Name{!isAnonymous && required}<input value={fullName} onChange={(event) => setFullName(event.target.value)} required={!isAnonymous} disabled={isAnonymous} className={inputClass} /></label>
+        <label className={labelClass}>Email Address{required}<input type="email" value={email} onChange={(event) => setEmail(event.target.value)} required className={inputClass} /></label>
+      </div>
+      <label className={labelClass}>Phone Number (optional)<input type="tel" value={phone} onChange={(event) => setPhone(event.target.value)} className={inputClass} /></label>
+      <label className={labelClass}>Message / Reason (optional)<textarea value={message} onChange={(event) => setMessage(event.target.value)} rows={3} className={inputClass} /></label>
+      <label className="flex items-center gap-2 text-sm font-semibold text-slate-700"><input type="checkbox" checked={isAnonymous} onChange={(event) => { setIsAnonymous(event.target.checked); if (event.target.checked) setFullName(""); }} />Donate anonymously</label>
+      <div className="rounded-lg bg-slate-50 px-4 py-3 text-sm text-slate-700">
+        <div className="flex justify-between"><span>Currency</span><strong>{currency}</strong></div>
+        <div className="mt-2 flex justify-between"><span>Donation amount</span><strong>{symbol}{amount ? Number(amount).toLocaleString(undefined, { minimumFractionDigits: currency === "USD" ? 2 : 0, maximumFractionDigits: 2 }) : "0"}</strong></div>
+      </div>
+      <Feedback error={error} success="" />
+      <button disabled={loading} type="submit" className="min-h-11 w-full rounded-lg bg-primary-blue px-5 py-2.5 font-bold text-white hover:bg-primary-green disabled:opacity-60">{loading ? "Preparing secure payment..." : "Proceed to Payment"}</button>
+    </form>
+  );
 }
 
 export function InvolvementModalProvider({ children }: { children: ReactNode }) {

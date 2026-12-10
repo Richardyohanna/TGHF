@@ -7,6 +7,7 @@ import MariaImage from "../assets/tghf/images/Maria.jpeg";
 import HenryImage from "../assets/tghf/images/Henry N John.jpeg";
 import OchanyaImage from "../assets/tghf/images/Ochanya Okoh.jpeg";
 import ChinwenduImage from "../assets/tghf/images/Chinwendu Nweke.jpeg";
+import vera from "../assets/tghf/images/vera.jpeg";
 
 
 import type { TeamMember } from "../sections/AboutTeamSection";
@@ -15,8 +16,10 @@ const trustees: TeamMember[] = [
   {
     id: "vera-idoko-martins",
     name: "Vera Idoko Martins",
-    position: "Trustee",
-    displayPosition: "Trustee",
+    position: "Member, Board of Trustees \nThe George Hopenest Foundation",
+    displayPosition: "Member, Board of Trustees",
+    image: vera,
+    bio: `Vera Idoko-Martins is an established business owner with more than 20 years of experience in the aviation industry. She combines a talent for building professional relationships and business partnerships with strong marketing and negotiation skills. Throughout her career, these strengths have helped her exceed sales targets and manage competing priorities in fast-paced environments.`
   },
   {
     id: "maria-habib",

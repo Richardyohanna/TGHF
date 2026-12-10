@@ -19,6 +19,7 @@ import {
   impactStoryPageContent,
   type ImpactStoryImage,
 } from "../impactPageContent";
+import { usePublicImpacts } from "../hooks/usePublicImpacts";
 
 const categoryIcons = {
   "feed-a-child": Sprout,
@@ -29,8 +30,39 @@ const categoryIcons = {
   "community-outreach": Users,
 };
 
+const categoryIdFor = (category: string | null): keyof typeof categoryIcons => {
+  if (!category) return "community-outreach";
+  if (category.includes("Feed")) return "feed-a-child";
+  if (category.includes("Education")) return "education-support";
+  if (category.includes("Women's")) return "women-skills";
+  if (category.includes("Health")) return "community-health";
+  if (category.includes("Displaced")) return "displaced-communities";
+  return "community-outreach";
+};
+
 const Impact = () => {
   const reduceMotion = useReducedMotion();
+  const { impacts, loading, isConfigured } = usePublicImpacts();
+  const dynamicActivities = isConfigured
+    ? impacts.map((impact) => ({
+        id: impact.slug,
+        categoryId: categoryIdFor(impact.category),
+        title: impact.title,
+        period: impact.impact_date ?? undefined,
+        location: impact.location ?? undefined,
+        description: impact.excerpt ?? "",
+        partners: [],
+        gallery: impact.featured_image
+          ? [{
+              src: impact.featured_image,
+              width: 1200,
+              height: 800,
+              alt: impact.title,
+              caption: impact.title,
+            }]
+          : [],
+      }))
+    : null;
 
   useEffect(() => {
     const savedScroll = window.sessionStorage.getItem(impactListScrollKey);
@@ -112,8 +144,15 @@ const Impact = () => {
             </h2>
           </div>
 
+          {isConfigured && loading ? (
+            <p className="text-sm text-slate-500">Loading published impacts...</p>
+          ) : isConfigured && dynamicActivities?.length === 0 ? (
+            <p className="rounded-2xl border border-slate-200 bg-slate-50 py-10 text-center text-sm text-slate-500">
+              No published impact stories are available yet.
+            </p>
+          ) : (
           <div className="grid items-stretch gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-7">
-            {impactActivities.map((story, index) => {
+            {(dynamicActivities ?? impactActivities).map((story, index) => {
               const category = impactCategories.find(
                 ({ id }) => id === story.categoryId,
               );
@@ -221,6 +260,7 @@ const Impact = () => {
               );
             })}
           </div>
+          )}
         </div>
       </section>
     </main>
