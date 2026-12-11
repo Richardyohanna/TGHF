@@ -44,7 +44,7 @@ export const navigationItems: NavigationItem[] = [
       { label: "Our Vision & Mission", to: "/about#mission-heading" },
       { label: "Our Team", to: "/about#our-team" },
       { label: "Board of Trustees", to: "/about#board-of-trustees" },
-      { label: "Managing Team", to: "/about#management-team" },
+      { label: "Management Team", to: "/about#management-team" },
     ],
   },
   {

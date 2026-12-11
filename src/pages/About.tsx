@@ -13,6 +13,13 @@ import vera from "../assets/tghf/images/vera.jpeg";
 import type { TeamMember } from "../sections/AboutTeamSection";
 
 const trustees: TeamMember[] = [
+  
+  {
+    id: "queenette-martins",
+    name: "Queenette Martins",
+    position: "Chairman, Board of Trustees \nThe George Hopenest Foundation",
+    displayPosition: "Chairman, Board of Trustees",
+  },
   {
     id: "vera-idoko-martins",
     name: "Vera Idoko Martins",
