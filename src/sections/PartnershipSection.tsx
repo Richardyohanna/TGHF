@@ -17,6 +17,10 @@ import readingSmall from "../assets/optimized/images/shake-480.webp";
 import readingMedium from "../assets/optimized/images/shake-960.webp";
 import handshake from "../assets/optimized/images/manjat_partnership.webp";
 import handshakeSmall from "../assets/optimized/images/manjat_partnership-480.webp";
+import profundis from "../assets/optimized/images/profundis-partnership.webp";
+import profundisSmall from "../assets/optimized/images/profundis-partnership-480.webp";
+import profundisMedium from "../assets/optimized/images/profundis-partnership-960.webp";
+
 
 /**
  * Every photo is cut to the same tilted, rounded frame (drawn from the original
@@ -41,6 +45,16 @@ const slides = [
     height: 1080,
     alt: "Two people shaking hands to seal a partnership agreement",
     caption: "Partnership agreed",
+    position: "50% 55%",
+  },
+
+  {
+    src: profundis,
+    srcSet: `${profundisSmall} 480w, ${profundisMedium} 960w, ${profundis} 966w`,
+    width: 966,
+    height: 1280,
+    alt: "A man and a woman standing together outside during a Profundis partnership visit",
+    caption: "Profundis partnership visit",
     position: "50% 55%",
   },
 ];

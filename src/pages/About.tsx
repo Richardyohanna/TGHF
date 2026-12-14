@@ -3,11 +3,11 @@ import AboutTeamSection from "../sections/AboutTeamSection";
 import AboutUs from "../sections/AboutUs";
 import AboutWhoWeAre from "../sections/AboutWhoWeAre";
 import VideoShowcase from "../sections/VideoShowcase";
-import MariaImage from "../assets/tghf/images/Maria.jpeg";
-import HenryImage from "../assets/tghf/images/Henry N John.jpeg";
-import OchanyaImage from "../assets/tghf/images/Ochanya Okoh.jpeg";
-import ChinwenduImage from "../assets/tghf/images/Chinwendu Nweke.jpeg";
-import vera from "../assets/tghf/images/vera.jpeg";
+import MariaImage from "../assets/optimized/images/Maria.webp";
+import HenryImage from "../assets/optimized/images/Henry N John.webp";
+import OchanyaImage from "../assets/optimized/images/Ochanya Okoh.webp";
+import ChinwenduImage from "../assets/optimized/images/Chinwendu Nweke.webp";
+import vera from "../assets/optimized/images/vera.webp";
 
 
 import type { TeamMember } from "../sections/AboutTeamSection";

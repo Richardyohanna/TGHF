@@ -2,6 +2,8 @@ import foodAtRaco from "./assets/optimized/images/13.webp";
 import foodAtRacoSmall from "./assets/optimized/images/13-480.webp";
 import foodAtRacoMedium from "./assets/optimized/images/13-960.webp";
 import secondRacoDelivery from "./assets/optimized/images/13a.webp";
+import secondRacoDeliverySmall from "./assets/optimized/images/13a-480.webp";
+import secondRacoDeliveryMedium from "./assets/optimized/images/13a-960.webp";
 import racoOrphanage from "./assets/optimized/images/5.webp";
 import racoOrphanageSmall from "./assets/optimized/images/5-480.webp";
 import racoOrphanageMedium from "./assets/optimized/images/5-960.webp";
@@ -26,12 +28,27 @@ import manjatFarm11 from "./assets/optimized/images/manjat/manjat11.webp";
 import manjatFarm12 from "./assets/optimized/images/manjat/manjat12.webp";
 import manjatFarm13 from "./assets/optimized/images/manjat/manjat13.webp";
 import manjatFarm14 from "./assets/optimized/images/manjat/manjat14.webp";
-import communityOutreach from "./assets/tghf/images/22.jpeg";
-import girlsGathering from "./assets/tghf/images/25.jpeg";
-import girlsSchoolVisit from "./assets/tghf/images/27.jpeg";
-import girlsEducationSigns from "./assets/tghf/images/28.jpeg";
-import girlsSchoolGroup from "./assets/tghf/images/30.jpeg";
-import girlsSchoolActivity from "./assets/tghf/images/31.jpeg";
+import manjatFarm15 from "./assets/optimized/images/from-farm-to-school.webp";
+import manjatFarm15Small from "./assets/optimized/images/from-farm-to-school-480.webp";
+import manjatFarm15Medium from "./assets/optimized/images/from-farm-to-school-960.webp";
+import communityOutreach from "./assets/optimized/images/22.webp";
+import communityOutreachSmall from "./assets/optimized/images/22-480.webp";
+import communityOutreachMedium from "./assets/optimized/images/22-960.webp";
+import girlsGathering from "./assets/optimized/images/25.webp";
+import girlsGatheringSmall from "./assets/optimized/images/girls-gathering-480.webp";
+import girlsGatheringMedium from "./assets/optimized/images/girls-gathering-960.webp";
+import girlsSchoolVisit from "./assets/optimized/images/27.webp";
+import girlsSchoolVisitSmall from "./assets/optimized/images/27-480.webp";
+import girlsSchoolVisitMedium from "./assets/optimized/images/27-960.webp";
+import girlsEducationSigns from "./assets/optimized/images/28.webp";
+import girlsEducationSignsSmall from "./assets/optimized/images/28-480.webp";
+import girlsEducationSignsMedium from "./assets/optimized/images/28-960.webp";
+import girlsSchoolGroup from "./assets/optimized/images/30.webp";
+import girlsSchoolGroupSmall from "./assets/optimized/images/30-480.webp";
+import girlsSchoolGroupMedium from "./assets/optimized/images/30-960.webp";
+import girlsSchoolActivity from "./assets/optimized/images/31.webp";
+import girlsSchoolActivitySmall from "./assets/optimized/images/31-480.webp";
+import girlsSchoolActivityMedium from "./assets/optimized/images/31-960.webp";
 
 export type ImpactCategoryId =
   | "feed-a-child"
@@ -182,6 +199,14 @@ const manjatFarmImages: ImpactImage[] = [
     alt: "A TGHF visitor observes crops at Manjat Group's farm",
     caption: "A TGHF visitor observes crops at Manjat Group's farm.",
   },
+    {
+    src: manjatFarm15,
+    srcSet: `${manjatFarm15Small} 480w, ${manjatFarm15Medium} 960w, ${manjatFarm15} 1179w`,
+    width: 1179,
+    height: 1137,
+    alt: "A TGHF visitor observes crops at Manjat Group's farm",
+    caption: "The TGHF Chaiman with Manjat at Manjat Group's farm.",
+  },
   {
     src: manjatFarm3,
     width: 810,
@@ -270,6 +295,7 @@ const manjatFarmImages: ImpactImage[] = [
 
 const secondRacoDeliveryImage: ImpactImage = {
   src: secondRacoDelivery,
+  srcSet: `${secondRacoDeliverySmall} 480w, ${secondRacoDeliveryMedium} 960w, ${secondRacoDelivery} 1571w`,
   width: 1571,
   height: 848,
   alt: "Children gathered with Manjat rice and food supplies at a RACO event",
@@ -279,13 +305,15 @@ const secondRacoDeliveryImage: ImpactImage = {
 const girlsEducationImages: ImpactImage[] = [
   {
     src: girlsGathering,
-    width: 1536,
-    height: 2048,
+    srcSet: `${girlsGatheringSmall} 480w, ${girlsGatheringMedium} 960w, ${girlsGathering} 1440w`,
+    width: 1440,
+    height: 1920,
     alt: "Students gathered in a hall with a community representative",
     caption: "Students and a community representative at a school gathering.",
   },
   {
     src: girlsSchoolVisit,
+    srcSet: `${girlsSchoolVisitSmall} 480w, ${girlsSchoolVisitMedium} 960w, ${girlsSchoolVisit} 1536w`,
     width: 1536,
     height: 2048,
     alt: "A community representative with students outside a school",
@@ -293,6 +321,7 @@ const girlsEducationImages: ImpactImage[] = [
   },
   {
     src: girlsEducationSigns,
+    srcSet: `${girlsEducationSignsSmall} 480w, ${girlsEducationSignsMedium} 960w, ${girlsEducationSigns} 1152w`,
     width: 1152,
     height: 2048,
     alt: "Students holding signs supporting girls' education and opportunity",
@@ -300,6 +329,7 @@ const girlsEducationImages: ImpactImage[] = [
   },
   {
     src: girlsSchoolGroup,
+    srcSet: `${girlsSchoolGroupSmall} 480w, ${girlsSchoolGroupMedium} 960w, ${girlsSchoolGroup} 1596w`,
     width: 1596,
     height: 877,
     alt: "Students gathered with a community representative at an event",
@@ -307,6 +337,7 @@ const girlsEducationImages: ImpactImage[] = [
   },
   {
     src: girlsSchoolActivity,
+    srcSet: `${girlsSchoolActivitySmall} 480w, ${girlsSchoolActivityMedium} 960w, ${girlsSchoolActivity} 1062w`,
     width: 1062,
     height: 573,
     alt: "Students taking part in a gathering with a community representative",
@@ -316,6 +347,7 @@ const girlsEducationImages: ImpactImage[] = [
 
 const communityOutreachImage: ImpactImage = {
   src: communityOutreach,
+  srcSet: `${communityOutreachSmall} 480w, ${communityOutreachMedium} 960w, ${communityOutreach} 963w`,
   width: 963,
   height: 1280,
   alt: "A TGHF volunteer holding a carton among community members at a gathering",
