@@ -17,8 +17,19 @@ const trustees: TeamMember[] = [
   {
     id: "queenette-martins",
     name: "Queenette Martins",
-    position: "Chairman, Board of Trustees \nThe George Hopenest Foundation",
-    displayPosition: "Chairman, Board of Trustees",
+    position: "Founder",
+    displayPosition: "Founder",
+    bio: `Queenette Martins is a Nigerian-Canadian strategic partnerships and financial professional with over a decade of experience spanning banking, business development, relationship management and community development across Nigeria and Canada.
+
+          With a professional background at Zenith Bank, TD Bank and FirstOntario Credit Union, she brings a unique blend of commercial acumen, financial expertise and a people-centred approach to addressing social and sustainability challenges.
+
+          Beyond her corporate experience, Queenette is actively involved in nonprofit governance and board leadership. Her board experience includes BLK Owned Hamilton, Dare to Be Youth Charity, where she has served as Finance Committee Chair, and StarCrest for Women in Africa Foundation, contributing to international relations. Her experience includes strategic leadership, financial oversight,  governance and community development.
+
+          Her passion lies at the intersection of business, sustainability and social impact, with a strong belief that cross-sector collaboration can create meaningful and lasting change. This belief inspired her to establish The George Hopenest Foundation, advancing access to nutritious food, education and economic empowerment for underserved communities.
+
+          In recognition of her professional achievements and community contributions, she was named a Hamilton 40 Under Forty honouree in 2025 and received the Young Achievers Community Award amongst others.
+
+          She believes that sustainable impact is not achieved in isolation, but through intentional leadership, shared responsibility and partnerships that turn opportunities into meaningful outcomes for communities.`
   },
   {
     id: "vera-idoko-martins",
@@ -81,24 +92,41 @@ const advisors: TeamMember[] = [
 
 const management: TeamMember[] = [
   {
-    id: "founder",
-    name: "Founder",
-    position: "Founder / Head of Partnership and Impact",
+    id: "queenette-martins",
+    name: "Queenette Martins",
+    position: "Founder",
+    displayPosition: "Founder",
+    bio: `Queenette Martins is a Nigerian-Canadian strategic partnerships and financial professional with over a decade of experience spanning banking, business development, relationship management and community development across Nigeria and Canada.
+
+          With a professional background at Zenith Bank, TD Bank and FirstOntario Credit Union, she brings a unique blend of commercial acumen, financial expertise and a people-centred approach to addressing social and sustainability challenges.
+
+          Beyond her corporate experience, Queenette is actively involved in nonprofit governance and board leadership. Her board experience includes BLK Owned Hamilton, Dare to Be Youth Charity, where she has served as Finance Committee Chair, and StarCrest for Women in Africa Foundation, contributing to international relations. Her experience includes strategic leadership, financial oversight,  governance and community development.
+
+          Her passion lies at the intersection of business, sustainability and social impact, with a strong belief that cross-sector collaboration can create meaningful and lasting change. This belief inspired her to establish The George Hopenest Foundation, advancing access to nutritious food, education and economic empowerment for underserved communities.
+
+          In recognition of her professional achievements and community contributions, she was named a Hamilton 40 Under Forty honouree in 2025 and received the Young Achievers Community Award amongst others.
+
+          She believes that sustainable impact is not achieved in isolation, but through intentional leadership, shared responsibility and partnerships that turn opportunities into meaningful outcomes for communities.`
   },
   {
-    id: "vera",
-    name: "Vera",
-    position: "Executive Director",
+    id: "vera-idoko-martins",
+    name: "Vera Idoko Martins",
+    position: "Executive Director, The George Hopenest Foundation",
+    displayPosition: "Executive Director",
+    image: vera,
+    bio: `Vera Idoko-Martins is an established business owner with more than 20 years of experience in the aviation industry. She combines a talent for building professional relationships and business partnerships with strong marketing and negotiation skills. Throughout her career, these strengths have helped her exceed sales targets and manage competing priorities in fast-paced environments.`
   },
   {
     id: "dave",
     name: "Dave",
     position: "Logistics Manager",
+    displayPosition: "Logistics Manager",
   },
   {
     id: "joshua-nwake",
     name: "Joshua Nwake",
     position: "RACO Representative",
+    displayPosition: "RACO Representative",
   },
 ];
 
