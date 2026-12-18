@@ -8,6 +8,8 @@ import HenryImage from "../assets/optimized/images/Henry N John.webp";
 import OchanyaImage from "../assets/optimized/images/Ochanya Okoh.webp";
 import ChinwenduImage from "../assets/optimized/images/Chinwendu Nweke.webp";
 import vera from "../assets/optimized/images/vera.webp";
+import queenette from "../assets/tghf/images/queenette martin max.png";
+import kolade from "../assets/tghf/images/kolade sofola.jpeg";
 
 
 import type { TeamMember } from "../sections/AboutTeamSection";
@@ -18,6 +20,7 @@ const trustees: TeamMember[] = [
     id: "queenette-martins",
     name: "Queenette Martins",
     position: "Founder",
+    image: queenette,
     displayPosition: "Founder",
     bio: `Queenette Martins is a Nigerian-Canadian strategic partnerships and financial professional with over a decade of experience spanning banking, business development, relationship management and community development across Nigeria and Canada.
 
@@ -87,6 +90,9 @@ const advisors: TeamMember[] = [
     id: "kolade-sofola",
     name: "Kolade Sofola",
     displayPosition: "Advisory Board Member",
+    position: "Advisory Board Member \nManaging Partner, Kayode Sofola & Associates (KS Legal)",
+    image: kolade,
+    bio: `Kolade Sofola is the Managing Partner of Kayode Sofola & Associates (KS Legal), a fullservice Nigerian law firm with over seven decades of legal heritage. He has extensive experience in infrastructure law, public-private partnerships (PPP), project finance and regulatory reform, combining legal practice with a strong understanding of policy and infrastructure development. Mr. Sofola has also served in a senior government advisory capacity as Special Assistant to the President on Infrastructure, giving him valuable experience at the intersection of law, policy, investment and infrastructure. He holds an LL.B from the University of Nottingham and an LL.M from Cardiff University, where he specialised in Competition Law, Intellectual Property Law and International Sale of Goods Law. His experience positions him to contribute practical perspectives on the legal, regulatory and commercial considerations relevant to investment, international trade and strategic economic partnerships. `
   }
 ];
 
@@ -96,6 +102,7 @@ const management: TeamMember[] = [
     name: "Queenette Martins",
     position: "Founder",
     displayPosition: "Founder",
+    image: queenette,
     bio: `Queenette Martins is a Nigerian-Canadian strategic partnerships and financial professional with over a decade of experience spanning banking, business development, relationship management and community development across Nigeria and Canada.
 
           With a professional background at Zenith Bank, TD Bank and FirstOntario Credit Union, she brings a unique blend of commercial acumen, financial expertise and a people-centred approach to addressing social and sustainability challenges.
