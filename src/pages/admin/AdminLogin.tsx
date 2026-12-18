@@ -1,6 +1,6 @@
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { useNavigate } from "react-router-dom";
-import { resetPassword, signIn } from "../../services/authService";
+import { getAdminAuthorization, resetPassword, signIn, signOut } from "../../services/authService";
 import { isSupabaseConfigured } from "../../services/supabase";
 
 const AdminLogin = () => {
@@ -10,6 +10,18 @@ const AdminLogin = () => {
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
   const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+    void getAdminAuthorization().then((authorization) => {
+      if (active && authorization === "authorized") {
+        navigate("/admin", { replace: true });
+      }
+    });
+    return () => {
+      active = false;
+    };
+  }, [navigate]);
 
   if (!isSupabaseConfigured) {
     return (
@@ -29,13 +41,34 @@ const AdminLogin = () => {
     event.preventDefault();
     setLoading(true);
     setError("");
-    const { error: signInError } = await signIn(email, password);
-    setLoading(false);
+    const { data, error: signInError } = await signIn(email, password);
     if (signInError) {
+      setLoading(false);
       setError(signInError.message);
       return;
     }
-    navigate("/admin", { replace: true });
+    if (!data.session) {
+      setLoading(false);
+      setError("Authentication completed without a usable session. Please try again.");
+      return;
+    }
+
+    const authorization = await getAdminAuthorization();
+    setLoading(false);
+    if (authorization === "authorized") {
+      navigate("/admin", { replace: true });
+      return;
+    }
+    if (authorization === "not-admin") {
+      await signOut();
+      setError("This account is authenticated but is not authorized for the admin dashboard.");
+      return;
+    }
+    if (authorization === "query-error") {
+      setError("Your account is authenticated, but administrator access could not be verified. Please try again.");
+      return;
+    }
+    setError("Your session could not be restored. Please try signing in again.");
   };
 
   const forgotPassword = async () => {

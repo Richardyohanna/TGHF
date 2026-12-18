@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useEditor, EditorContent } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
 import Link from "@tiptap/extension-link";
@@ -14,6 +14,13 @@ import {
 } from "lucide-react";
 import type { Impact, ImpactInput } from "../../types/impact";
 import { slugify, uploadImpactImage, removeImpactImage } from "../../services/impactService";
+import {
+  clearImpactDraft,
+  getImpactDraftScope,
+  loadImpactDraft,
+  saveImpactDraft,
+  type ImpactDraftStatus,
+} from "../../services/impactDraftService";
 
 const categories = [
   "Feed a Child",
@@ -44,6 +51,14 @@ const ImpactForm = ({ impact, onSubmit, submitting = false }: ImpactFormProps) =
   const [gallery, setGallery] = useState<string[]>(impact?.gallery_images ?? []);
   const [error, setError] = useState("");
   const [uploadProgress, setUploadProgress] = useState<number | null>(null);
+  const [draftStatus, setDraftStatus] = useState<ImpactDraftStatus>("idle");
+  const [draftReady, setDraftReady] = useState(false);
+  const [pendingFeatured, setPendingFeatured] = useState<File | null>(null);
+  const [pendingFeaturedPreview, setPendingFeaturedPreview] = useState("");
+  const [pendingGallery, setPendingGallery] = useState<File[]>([]);
+  const [pendingGalleryPreviews, setPendingGalleryPreviews] = useState<Record<string, string>>({});
+  const draftKeyRef = useRef("");
+  const draftTimerRef = useRef<number | null>(null);
 
   const editor = useEditor({
     extensions: [
@@ -53,36 +68,167 @@ const ImpactForm = ({ impact, onSubmit, submitting = false }: ImpactFormProps) =
     content: impact?.content ?? "",
   });
 
+  useEffect(() => {
+    let active = true;
+    void getImpactDraftScope(impact?.id).then((key) => {
+      if (!active) return;
+      draftKeyRef.current = key;
+      const draft = loadImpactDraft(key);
+      if (draft) {
+        setTitle(draft.title || impact?.title || "");
+        setSlug(draft.slug || impact?.slug || "");
+        setExcerpt(draft.excerpt || impact?.excerpt || "");
+        setCategory(draft.category || impact?.category || "");
+        setLocation(draft.location || impact?.location || "");
+        setImpactDate(draft.impactDate || impact?.impact_date || "");
+        setStatus(draft.status);
+        setIsFeatured(draft.isFeatured);
+        setFeaturedImage(draft.featuredImage || impact?.featured_image || "");
+        setGallery(draft.gallery.length ? draft.gallery : (impact?.gallery_images ?? []));
+        editor?.commands.setContent(draft.content || impact?.content || "");
+      }
+      setDraftReady(true);
+    });
+    return () => {
+      active = false;
+    };
+  }, [
+    editor,
+    impact?.category,
+    impact?.content,
+    impact?.excerpt,
+    impact?.featured_image,
+    impact?.gallery_images,
+    impact?.id,
+    impact?.impact_date,
+    impact?.location,
+    impact?.slug,
+    impact?.status,
+    impact?.is_featured,
+    impact?.title,
+  ]);
+
+  useEffect(() => {
+    if (!draftReady || !draftKeyRef.current || !editor) return;
+    if (draftTimerRef.current) window.clearTimeout(draftTimerRef.current);
+    setDraftStatus("saving");
+    draftTimerRef.current = window.setTimeout(() => {
+      try {
+        saveImpactDraft(draftKeyRef.current, {
+          title,
+          slug,
+          excerpt,
+          category,
+          location,
+          impactDate,
+          status,
+          isFeatured,
+          featuredImage,
+          gallery,
+          content: editor.getHTML(),
+          updatedAt: new Date().toISOString(),
+        });
+        setDraftStatus("saved");
+      } catch {
+        setDraftStatus("unable");
+      }
+    }, 600);
+    return () => {
+      if (draftTimerRef.current) window.clearTimeout(draftTimerRef.current);
+    };
+  }, [title, slug, excerpt, category, location, impactDate, status, isFeatured, featuredImage, gallery, editor, draftReady]);
+
+  useEffect(() => {
+    if (!editor) return;
+    const saveContent = () => {
+      if (!draftReady || !draftKeyRef.current) return;
+      if (draftTimerRef.current) window.clearTimeout(draftTimerRef.current);
+      setDraftStatus("saving");
+      draftTimerRef.current = window.setTimeout(() => {
+        try {
+          saveImpactDraft(draftKeyRef.current, {
+            title,
+            slug,
+            excerpt,
+            category,
+            location,
+            impactDate,
+            status,
+            isFeatured,
+            featuredImage,
+            gallery,
+            content: editor.getHTML(),
+            updatedAt: new Date().toISOString(),
+          });
+          setDraftStatus("saved");
+        } catch {
+          setDraftStatus("unable");
+        }
+      }, 600);
+    };
+    editor.on("update", saveContent);
+    return () => {
+      editor.off("update", saveContent);
+    };
+  }, [editor, draftReady, title, slug, excerpt, category, location, impactDate, status, isFeatured, featuredImage, gallery]);
+
   const handleFeaturedUpload = async (file?: File) => {
     if (!file) return;
-    setError("");
-    setUploadProgress(0);
-    try {
-      const uploaded = await uploadImpactImage(file, "featured", setUploadProgress);
-      if (featuredPath) await removeImpactImage(featuredPath).catch(() => undefined);
-      setFeaturedImage(uploaded.url);
-      setFeaturedPath(uploaded.path);
-    } catch (uploadError) {
-      setError(uploadError instanceof Error ? uploadError.message : "Image upload failed.");
-    } finally {
-      setUploadProgress(null);
+    if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
+      setError("Only JPG, PNG, and WebP images are supported.");
+      return;
     }
+    if (file.size > 5 * 1024 * 1024) {
+      setError("Featured image must be smaller than 5 MB.");
+      return;
+    }
+    setError("");
+    if (pendingFeaturedPreview) URL.revokeObjectURL(pendingFeaturedPreview);
+    setPendingFeatured(file);
+    setPendingFeaturedPreview(URL.createObjectURL(file));
   };
 
-  const handleGalleryUpload = async (files: FileList | null) => {
+  const handleGallerySelection = (files: FileList | null) => {
     if (!files?.length) return;
     setError("");
-    setUploadProgress(0);
-    try {
-      const uploads = await Promise.all(
-        Array.from(files).map((file) => uploadImpactImage(file, "gallery")),
+    const additions: File[] = [];
+    for (const file of Array.from(files)) {
+      if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
+        setError("Only JPG, PNG, and WebP images are supported.");
+        continue;
+      }
+      if (file.size > 5 * 1024 * 1024) {
+        setError("Each gallery image must be smaller than 5 MB.");
+        continue;
+      }
+      const duplicate = pendingGallery.some((item) =>
+        item.name === file.name && item.size === file.size && item.lastModified === file.lastModified
       );
-      setGallery((current) => [...current, ...uploads.map((item) => item.url)]);
-    } catch (uploadError) {
-      setError(uploadError instanceof Error ? uploadError.message : "Image upload failed.");
-    } finally {
-      setUploadProgress(null);
+      if (!duplicate) additions.push(file);
     }
+    if (!additions.length) return;
+    setPendingGallery((current) => [...current, ...additions]);
+    setPendingGalleryPreviews((current) => ({
+      ...current,
+      ...Object.fromEntries(additions.map((file) => [
+        `${file.name}-${file.size}-${file.lastModified}`,
+        URL.createObjectURL(file),
+      ])),
+    }));
+  };
+
+  const removePendingGalleryImage = (file: File) => {
+    const key = `${file.name}-${file.size}-${file.lastModified}`;
+    const preview = pendingGalleryPreviews[key];
+    if (preview) URL.revokeObjectURL(preview);
+    setPendingGallery((current) => current.filter((item) =>
+      !(item.name === file.name && item.size === file.size && item.lastModified === file.lastModified)
+    ));
+    setPendingGalleryPreviews((current) => {
+      const next = { ...current };
+      delete next[key];
+      return next;
+    });
   };
 
   const removeGalleryImage = async (url: string) => {
@@ -105,23 +251,80 @@ const ImpactForm = ({ impact, onSubmit, submitting = false }: ImpactFormProps) =
       setError("Slug is required.");
       return;
     }
+    setUploadProgress(pendingFeatured || pendingGallery.length ? 0 : null);
+    let nextFeaturedImage = featuredImage || null;
+    let nextGallery = [...gallery];
+    try {
+      if (pendingFeatured) {
+        const uploaded = await uploadImpactImage(pendingFeatured, "featured", setUploadProgress);
+        if (featuredPath) await removeImpactImage(featuredPath).catch(() => undefined);
+        nextFeaturedImage = uploaded.url;
+        setFeaturedImage(uploaded.url);
+        setFeaturedPath(uploaded.path);
+        setPendingFeatured(null);
+        if (pendingFeaturedPreview) URL.revokeObjectURL(pendingFeaturedPreview);
+        setPendingFeaturedPreview("");
+      }
+
+      if (pendingGallery.length) {
+        const uploads = await Promise.allSettled(
+          pendingGallery.map((file, index) =>
+            uploadImpactImage(file, "gallery", (progress) =>
+              setUploadProgress(Math.round(((index + progress / 100) / pendingGallery.length) * 100))
+            )
+          ),
+        );
+        const successful = uploads
+          .filter((item): item is PromiseFulfilledResult<{ path: string; url: string }> => item.status === "fulfilled")
+          .map((item) => item.value.url);
+        const failedCount = uploads.filter((item) => item.status === "rejected").length;
+        nextGallery = [...new Set([...nextGallery, ...successful])];
+        setGallery(nextGallery);
+        if (failedCount) {
+          setError(`${failedCount} gallery image${failedCount === 1 ? "" : "s"} could not be uploaded. Successfully uploaded images were kept.`);
+        }
+        for (const preview of Object.values(pendingGalleryPreviews)) URL.revokeObjectURL(preview);
+        setPendingGallery([]);
+        setPendingGalleryPreviews({});
+      }
+    } catch (uploadError) {
+      setError(uploadError instanceof Error ? uploadError.message : "Image upload failed.");
+      setUploadProgress(null);
+      return;
+    } finally {
+      setUploadProgress(null);
+    }
+
     await onSubmit({
       title: title.trim(),
       slug: slugify(slug),
       excerpt: excerpt.trim() || null,
       content: editor?.getHTML() || null,
-      featured_image: featuredImage || null,
-      gallery_images: gallery,
+      featured_image: nextFeaturedImage,
+      gallery_images: nextGallery,
       category: category || null,
       location: location.trim() || null,
       impact_date: impactDate || null,
       status,
       is_featured: isFeatured,
     });
+    if (draftKeyRef.current) clearImpactDraft(draftKeyRef.current);
+    setDraftStatus("idle");
   };
 
   return (
     <form onSubmit={submit} className="space-y-6">
+      {draftReady && (
+        <p aria-live="polite" className={`text-xs font-bold ${draftStatus === "unable" ? "text-red-700" : "text-slate-500"}`}>
+          {draftStatus === "saving"
+            ? "Saving draft..."
+            : draftStatus === "saved"
+            ? "Draft saved"
+            : draftStatus === "unable"
+            ? "Unable to save draft"
+            : ""}
+        </p>
+      )}
       {error && <p className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">{error}</p>}
       <div className="grid gap-6 rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 lg:grid-cols-2">
         <label className="text-sm font-bold text-slate-700">
@@ -196,10 +399,15 @@ const ImpactForm = ({ impact, onSubmit, submitting = false }: ImpactFormProps) =
       <div className="grid gap-6 lg:grid-cols-2">
         <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6">
           <h2 className="font-extrabold text-[#063B70]">Featured image</h2>
-          {featuredImage ? (
+          {pendingFeaturedPreview || featuredImage ? (
             <div className="relative mt-4 overflow-hidden rounded-xl bg-slate-100">
-              <img src={featuredImage} alt="Featured preview" className="aspect-[16/10] w-full object-cover" />
-              <button type="button" onClick={() => setFeaturedImage("")} aria-label="Remove featured image" className="absolute right-2 top-2 rounded-full bg-white p-2 text-slate-700 shadow"><X size={16} /></button>
+              <img src={pendingFeaturedPreview || featuredImage} alt="Featured preview" className="aspect-[16/10] w-full object-cover" />
+              <button type="button" onClick={() => {
+                if (pendingFeaturedPreview) URL.revokeObjectURL(pendingFeaturedPreview);
+                setPendingFeatured(null);
+                setPendingFeaturedPreview("");
+                setFeaturedImage("");
+              }} aria-label="Remove featured image" className="absolute right-2 top-2 rounded-full bg-white p-2 text-slate-700 shadow"><X size={16} /></button>
             </div>
           ) : (
             <label className="mt-4 flex min-h-40 cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed border-slate-300 text-slate-500 hover:border-[#07549A]">
@@ -214,10 +422,10 @@ const ImpactForm = ({ impact, onSubmit, submitting = false }: ImpactFormProps) =
             <h2 className="font-extrabold text-[#063B70]">Gallery images</h2>
             <label className="cursor-pointer rounded-lg border border-slate-300 px-3 py-2 text-xs font-bold text-[#07549A]">
               Add images
-              <input type="file" multiple accept="image/jpeg,image/png,image/webp" className="hidden" onChange={(e) => handleGalleryUpload(e.target.files)} />
+              <input type="file" multiple accept="image/jpeg,image/png,image/webp" className="hidden" onChange={(e) => handleGallerySelection(e.target.files)} />
             </label>
           </div>
-          {gallery.length === 0 ? (
+          {gallery.length === 0 && pendingGallery.length === 0 ? (
             <p className="mt-4 text-sm text-slate-500">No gallery images added.</p>
           ) : (
             <div className="mt-4 grid grid-cols-2 gap-3">
@@ -227,6 +435,15 @@ const ImpactForm = ({ impact, onSubmit, submitting = false }: ImpactFormProps) =
                   <button type="button" onClick={() => removeGalleryImage(url)} aria-label="Remove gallery image" className="absolute right-1 top-1 rounded-full bg-white p-1.5 text-slate-700 shadow"><X size={14} /></button>
                 </div>
               ))}
+              {pendingGallery.map((file) => {
+                const key = `${file.name}-${file.size}-${file.lastModified}`;
+                return (
+                  <div key={key} className="relative overflow-hidden rounded-lg">
+                    <img src={pendingGalleryPreviews[key]} alt={`Pending gallery preview: ${file.name}`} className="aspect-square w-full object-cover" />
+                    <button type="button" onClick={() => removePendingGalleryImage(file)} aria-label={`Remove pending gallery image ${file.name}`} className="absolute right-1 top-1 rounded-full bg-white p-1.5 text-slate-700 shadow"><X size={14} /></button>
+                  </div>
+                );
+              })}
             </div>
           )}
         </div>

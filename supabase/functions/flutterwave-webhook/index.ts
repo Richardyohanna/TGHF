@@ -59,9 +59,33 @@ Deno.serve(async (request) => {
     );
     if (!verificationResponse.ok) {
       console.error("Independent Flutterwave verification failed", verificationResponse.status);
+      return new Response(JSON.stringify({ received: false }), {
+        status: 502,
+        headers: jsonHeaders,
+      });
     }
 
-    return new Response(JSON.stringify({ received: true }), {
+    const verificationResult = await verificationResponse.json();
+    if (!["successful", "failed", "pending"].includes(verificationResult.status)) {
+      console.error("Donation verification returned an unexpected response.");
+      return new Response(JSON.stringify({ received: false }), {
+        status: 502,
+        headers: jsonHeaders,
+      });
+    }
+    if (
+      verificationResult.status === "pending" ||
+      (verificationResult.status === "successful" &&
+        (verificationResult.emailStatuses?.donor !== "sent" ||
+          verificationResult.emailStatuses?.admin !== "sent"))
+    ) {
+      return new Response(JSON.stringify({ received: false, status: verificationResult.status }), {
+        status: 503,
+        headers: jsonHeaders,
+      });
+    }
+
+    return new Response(JSON.stringify({ received: true, status: verificationResult.status }), {
       status: 200,
       headers: jsonHeaders,
     });

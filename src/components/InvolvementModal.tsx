@@ -3,6 +3,7 @@ import type { FormEvent, ReactNode } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { X } from "lucide-react";
 import { supabase } from "../services/supabase";
+import { getSubmissionSuccessMessage, submitFormSubmission, type SubmissionType } from "../services/submissions";
 
 import {
   InvolvementContext,
@@ -17,18 +18,16 @@ const inputClass = "mt-1.5 min-h-11 w-full rounded-lg border border-slate-300 bg
 const labelClass = "block text-sm font-semibold text-slate-700";
 const required = <span className="text-red-600" aria-hidden="true"> *</span>;
 
-async function submit(type: string, form: HTMLFormElement) {
-  const response = await fetch("/api/submissions", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ type, ...Object.fromEntries(new FormData(form).entries()) }),
-  });
-  if (!response.ok) throw new Error("We could not process your request right now. Please try again.");
+function Honeypot() {
+  return <div aria-hidden="true" className="absolute left-[-10000px] top-auto h-px w-px overflow-hidden"><label>Website<input name="website" value="" readOnly tabIndex={-1} autoComplete="off" /></label></div>;
+}
+
+async function submit(type: SubmissionType, form: HTMLFormElement) {
+  return submitFormSubmission(type, form);
 }
 
 function Feedback({ error, success }: { error: string; success: string }) {
-  if (!error && !success) return null;
-  return <div role="status" className={`mt-5 rounded-lg border px-4 py-3 text-sm ${error ? "border-red-200 bg-red-50 text-red-700" : "border-green-200 bg-green-50 text-green-800"}`}>{error || success}</div>;
+  return <><Honeypot />{(error || success) && <div role="status" className={`mt-5 rounded-lg border px-4 py-3 text-sm ${error ? "border-red-200 bg-red-50 text-red-700" : "border-green-200 bg-green-50 text-green-800"}`}>{error || success}</div>}</>;
 }
 
 function PartnerForm({ programme }: { programme?: string }) {
@@ -41,7 +40,7 @@ function PartnerForm({ programme }: { programme?: string }) {
     const form = event.currentTarget;
     if (!form.checkValidity()) { form.reportValidity(); return; }
     setLoading(true); setError(""); setSuccess("");
-    try { await submit("partnership", form); setSuccess("Thank you. Your partnership enquiry has been received."); form.reset(); setPartnershipType(""); }
+    try { const result = await submit("partnership", form); setSuccess(getSubmissionSuccessMessage(result.notificationStatus, "Thank you. Your partnership enquiry has been received.")); if (result.notificationStatus === "sent") { form.reset(); setPartnershipType(""); } }
     catch (submitError) { setError(submitError instanceof Error ? submitError.message : "Submission failed."); }
     finally { setLoading(false); }
   };
@@ -57,12 +56,13 @@ function PartnerForm({ programme }: { programme?: string }) {
 }
 
 function SponsorshipForm({ programme }: { programme?: string }) {
+  const [currency, setCurrency] = useState<"NGN" | "USD">("NGN");
   const [loading, setLoading] = useState(false); const [error, setError] = useState(""); const [success, setSuccess] = useState("");
   const submitForm = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault(); const form = event.currentTarget;
     if (!form.checkValidity()) { form.reportValidity(); return; }
     setLoading(true); setError(""); setSuccess("");
-    try { await submit("sponsorship", form); setSuccess("Thank you. Your sponsorship enquiry has been received."); form.reset(); }
+    try { const result = await submit("sponsorship", form); setSuccess(getSubmissionSuccessMessage(result.notificationStatus, "Thank you. Your sponsorship enquiry has been received.")); if (result.notificationStatus === "sent") { form.reset(); setCurrency("NGN"); } }
     catch (submitError) { setError(submitError instanceof Error ? submitError.message : "Submission failed."); }
     finally { setLoading(false); }
   };
@@ -72,7 +72,11 @@ function SponsorshipForm({ programme }: { programme?: string }) {
     <label className={labelClass}>Organisation Name<input name="organisation" className={inputClass} /></label>
     <label className={labelClass}>Programme of Interest{required}<select name="programme" required defaultValue={defaultProgramme} className={inputClass}><option value="">Select a programme</option><option>From Farm to School</option><option>Supporting Education</option><option>Women and Girls&apos; Skills Development</option><option>Help me choose a programme</option></select></label>
     <fieldset><legend className={labelClass}>Type of Support{required}</legend><div className="mt-2 grid grid-cols-2 gap-2"><label className="rounded-lg border border-slate-300 px-3 py-2.5 text-sm"><input type="radio" name="supportType" value="One-time support" required /> <span className="ml-2">One-time support</span></label><label className="rounded-lg border border-slate-300 px-3 py-2.5 text-sm"><input type="radio" name="supportType" value="Ongoing support" /> <span className="ml-2">Ongoing support</span></label></div></fieldset>
-    <label className={labelClass}>Estimated Sponsorship Amount<input name="amount" type="text" className={inputClass} /></label><label className={labelClass}>Message / Notes<textarea name="message" rows={4} className={inputClass} /></label>
+    <div className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_minmax(0,0.8fr)] sm:gap-5">
+      <label className={labelClass}>Estimated Sponsorship Amount<input name="estimatedAmount" type="number" min="0.01" step="0.01" inputMode="decimal" placeholder={currency === "NGN" ? "e.g. NGN 500000" : "e.g. USD 1000"} className={inputClass} /></label>
+      <label className={labelClass}>Currency{required}<select name="currency" required value={currency} onChange={(event) => { const selectedCurrency = event.currentTarget.value; if (selectedCurrency === "NGN" || selectedCurrency === "USD") setCurrency(selectedCurrency); }} className={inputClass}><option value="NGN">NGN – Nigerian Naira (₦)</option><option value="USD">USD – United States Dollar ($)</option></select></label>
+    </div>
+    <label className={labelClass}>Message / Notes<textarea name="message" rows={4} className={inputClass} /></label>
     <Feedback error={error} success={success} /><button disabled={loading} type="submit" className="min-h-11 w-full rounded-lg bg-primary-blue px-5 py-2.5 font-bold text-white hover:bg-primary-green disabled:opacity-60">{loading ? "Submitting..." : "SUBMIT SPONSORSHIP ENQUIRY"}</button>
   </form>;
 }
@@ -83,7 +87,7 @@ function ResourceForm() {
     event.preventDefault(); const form = event.currentTarget;
     if (!form.checkValidity()) { form.reportValidity(); return; }
     setLoading(true); setError(""); setSuccess("");
-    try { await submit(category === "Fresh Produce / Food" ? "food-donation" : "resource-donation", form); setSuccess("Thank you. Your offer has been received. The team must review and confirm whether it can be accepted before arranging collection or delivery."); form.reset(); setCategory(""); }
+    try { const result = await submit(category === "Fresh Produce / Food" ? "food-donation" : "resource-donation", form); setSuccess(getSubmissionSuccessMessage(result.notificationStatus, "Thank you. Your offer has been received. The team must review and confirm whether it can be accepted before arranging collection or delivery.")); if (result.notificationStatus === "sent") { form.reset(); setCategory(""); } }
     catch (submitError) { setError(submitError instanceof Error ? submitError.message : "Submission failed."); }
     finally { setLoading(false); }
   };

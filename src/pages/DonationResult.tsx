@@ -4,12 +4,14 @@ import { CheckCircle2, CircleAlert, Clock3 } from "lucide-react";
 import { supabase } from "../services/supabase";
 
 type ResultState = "loading" | "successful" | "failed" | "pending";
+type ReceiptStatus = "pending" | "sent" | "failed";
 
 const DonationResult = () => {
   const [params] = useSearchParams();
   const [state, setState] = useState<ResultState>("loading");
   const [amount, setAmount] = useState<number | null>(null);
   const [currency, setCurrency] = useState("");
+  const [receiptStatus, setReceiptStatus] = useState<ReceiptStatus>("pending");
   const txRef = params.get("tx_ref") ?? "";
   const transactionId = params.get("transaction_id") ?? "";
   const redirectStatus = params.get("status");
@@ -34,9 +36,15 @@ const DonationResult = () => {
           setState("pending");
           return;
         }
-        const result = data as { status?: string; amount?: number; currency?: string } | null;
+        const result = data as {
+          status?: string;
+          amount?: number;
+          currency?: string;
+          emailStatuses?: { donor?: ReceiptStatus };
+        } | null;
         setAmount(typeof result?.amount === "number" ? result.amount : null);
         setCurrency(result?.currency ?? "");
+        setReceiptStatus(result?.emailStatuses?.donor ?? "pending");
         setState(result?.status === "successful" ? "successful" : result?.status === "failed" ? "failed" : "pending");
       } catch {
         if (active) setState("pending");
@@ -90,6 +98,13 @@ const DonationResult = () => {
               {currency === "NGN" ? "₦" : "$"}{amount.toLocaleString(undefined, { minimumFractionDigits: currency === "USD" ? 2 : 0, maximumFractionDigits: 2 })}
             </p>
           </div>
+        )}
+        {state === "successful" && receiptStatus !== "sent" && (
+          <p role="status" className="mt-5 rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
+            {receiptStatus === "pending"
+              ? "Your donation is confirmed. Receipt email delivery is still processing."
+              : "Your donation is confirmed, but we could not confirm receipt email delivery. Your donation remains recorded."}
+          </p>
         )}
         {txRef && (
           <p className="mt-5 break-all text-xs text-slate-500">

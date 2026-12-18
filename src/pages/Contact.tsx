@@ -2,6 +2,7 @@ import { useState } from "react";
 import type { FormEvent } from "react";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { contactInfo } from "../contactInfo";
+import { getSubmissionSuccessMessage, submitFormSubmission } from "../services/submissions";
 
 const Contact = () => {
   const [loading, setLoading] = useState(false);
@@ -19,17 +20,12 @@ const Contact = () => {
     }
     setLoading(true);
     try {
-      const response = await fetch("/api/submissions", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          type: "contact",
-          ...Object.fromEntries(new FormData(form).entries()),
-        }),
-      });
-      if (!response.ok) throw new Error("We could not send your message right now. Please try again.");
-      setSuccess("Thank you. Your message has been received. We aim to respond within two working days.");
-      form.reset();
+      const result = await submitFormSubmission("contact", form);
+      setSuccess(getSubmissionSuccessMessage(
+        result.notificationStatus,
+        "Thank you. Your message has been received. We aim to respond within two working days.",
+      ));
+      if (result.notificationStatus === "sent") form.reset();
     } catch (submitError) {
       setError(submitError instanceof Error ? submitError.message : "We could not send your message.");
     } finally {
@@ -56,6 +52,7 @@ const Contact = () => {
 
           <form onSubmit={submit} className="rounded-2xl border border-slate-200 p-5 shadow-sm sm:p-7">
             <h2 className="text-xl font-bold text-primary-blue">Send a Message</h2>
+            <div aria-hidden="true" className="absolute left-[-10000px] top-auto h-px w-px overflow-hidden"><label>Website<input name="website" value="" readOnly tabIndex={-1} autoComplete="off" /></label></div>
             <div className="mt-6 grid gap-5 sm:grid-cols-2">
               <label className="block text-sm font-semibold text-slate-700">Full Name <span className="text-red-600">*</span><input name="fullName" required className="mt-2 min-h-11 w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm outline-none focus:border-primary-blue focus:ring-2 focus:ring-primary-blue/15" /></label>
               <label className="block text-sm font-semibold text-slate-700">Email Address <span className="text-red-600">*</span><input name="email" type="email" required className="mt-2 min-h-11 w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm outline-none focus:border-primary-blue focus:ring-2 focus:ring-primary-blue/15" /></label>
