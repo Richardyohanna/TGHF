@@ -10,7 +10,7 @@ import ChinwenduImage from "../assets/optimized/images/Chinwendu Nweke.webp";
 import vera from "../assets/optimized/images/vera.webp";
 import queenette from "../assets/tghf/images/queenette martin max.png";
 import kolade from "../assets/tghf/images/kolade sofola.jpeg";
-
+import Roy from "../assets/tghf/images/Dr Roy.jpeg";
 
 import type { TeamMember } from "../sections/AboutTeamSection";
 
@@ -59,6 +59,15 @@ const advisors: TeamMember[] = [
     id: "dr-roy-habib",
     name: "Dr Roy Habib",
     displayPosition: "Advisory Board Member",
+    image: Roy,
+    position: "Advisory Board Member \nWing Commander, Nigerian Air Force Chief Consultant Obstetrician and Gynaecologist, MBBS, FWACS, FMCOG",
+    bio: `Dr. Roy Habib is a medical specialist and senior officer of the Nigerian Air Force with 16 years of military service. His professional experience spans specialist healthcare, military leadership and administration, with a strong commitment to maternal and reproductive health.
+
+          He holds a medical degree from the University of Benin and is a Fellow of both the West African College of Surgeons and the National Postgraduate Medical College of Nigeria, specialising in Obstetrics and Gynaecology.
+
+          Dr. Habib also distinguished himself at the Armed Forces Command and Staff College, Jaji, where he graduated as the third-best participant overall in the Senior Course.
+
+          His career reflects a commitment to healthcare, leadership, professional excellence and national service.`
   },
   {
     id: "henry-n-john",
