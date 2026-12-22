@@ -23,12 +23,9 @@ import {
 } from "../../services/impactDraftService";
 
 const categories = [
-  "Feed a Child",
-  "Education Support",
-  "Women's Skills Development",
-  "Community Health",
-  "Support for Displaced Communities",
-  "Community Outreach",
+  "Food Security & Child Nutrition",
+  "Education & Learning Opportunities",
+  "Skills Development & Economic Empowerment",
 ];
 
 interface ImpactFormProps {

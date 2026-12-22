@@ -69,6 +69,7 @@ const socialPlatforms = [
   },
   {
     name: "X",
+    link: "https://x.com/tgh_foundation1",
     icon: (
       <path d="M18.9 2.8h3.3L15 10.9l8.5 10.3h-6.7l-5.3-6.6-5.9 6.6H2.3l7.7-8.6L1.9 2.8h6.9l4.8 6.1 5.3-6.1Zm-1.2 16.5h1.8L8.7 4.6H6.8l10.9 14.7Z" />
     ),
@@ -222,12 +223,13 @@ const WhoWeAre = () => {
               aria-label="Social media platforms"
               className="mt-3 flex items-center lg:items-start justify-between gap-1 sm:mt-4 sm:grid sm:grid-cols-2 sm:gap-2 lg:flex lg:flex-col"
             >
-              {socialPlatforms.map(({ name, icon }) => (
+              {socialPlatforms.map(({ name, icon, link }) => (
                 <li key={name} className="flex min-w-0 justify-center sm:justify-start">
                   <div className="group flex min-h-11 items-center justify-center gap-3 rounded-xl border border-transparent px-1.5 py-1.5 text-white transition-colors duration-300 hover:border-white/20 hover:bg-white/10 sm:w-full sm:justify-start sm:rounded-2xl sm:px-3 sm:py-2.5">
                     <span
                       role="img"
                       aria-label={name}
+                      onClick={() => window.open(link, "_blank")}
                       className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/15 transition-colors duration-300 group-hover:bg-white/25 sm:h-11 sm:w-11"
                     >
                       <svg

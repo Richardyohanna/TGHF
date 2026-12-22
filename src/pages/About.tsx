@@ -8,7 +8,7 @@ import HenryImage from "../assets/optimized/images/Henry N John.webp";
 import OchanyaImage from "../assets/optimized/images/Ochanya Okoh.webp";
 import ChinwenduImage from "../assets/optimized/images/Chinwendu Nweke.webp";
 import vera from "../assets/optimized/images/vera.webp";
-import queenette from "../assets/tghf/images/queenette martin max.png";
+import queenette from "../assets/tghf/images/queenette martin original.png.jpeg";
 import kolade from "../assets/tghf/images/kolade sofola.jpeg";
 import Roy from "../assets/tghf/images/Dr Roy.jpeg";
 
