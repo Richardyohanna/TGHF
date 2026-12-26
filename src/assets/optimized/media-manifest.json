@@ -52,6 +52,17 @@
       "posterWidth": 360,
       "posterHeight": 640,
       "usedByWebsite": true
+    },
+    {
+      "source": "src/assets/videos/thanksgiving by Mr Joshua enhanced.mp4",
+      "optimizedLocal": "src/assets/optimized/videos/mr-joshua-thanksgiving.mp4",
+      "remotePath": "videos/mr-joshua-thanksgiving.mp4",
+      "sourceBytes": 5277775,
+      "optimizedBytes": 2821453,
+      "poster": "src/assets/optimized/images/tghf/images/mr-joshua-thanksgiving-poster.webp",
+      "posterWidth": 360,
+      "posterHeight": 640,
+      "usedByWebsite": true
     }
   ]
 }

@@ -3,6 +3,7 @@ import video37 from "../assets/optimized/videos/37.mp4";
 import veraVideo from "../assets/optimized/videos/vera-idoko.mp4";
 import founderRecentEventVideo from "../assets/optimized/videos/founder-recent-event.mp4";
 import mrJoshuaRacoVideo from "../assets/optimized/videos/mr-joshua-raco.mp4";
+import mrJoshuaThanksgivingVideo from "../assets/optimized/videos/mr-joshua-thanksgiving.mp4";
 import veraVideoPoster from "../assets/optimized/images/tghf/images/vera-video-poster.webp";
 import testimonyVideo from "../assets/optimized/videos/testimony.mp4";
 import storyVideoPoster from "../assets/optimized/images/tghf/images/story-video-poster.webp";
@@ -10,6 +11,7 @@ import communityVideoPoster from "../assets/optimized/images/tghf/images/communi
 import testimonyVideoPoster from "../assets/optimized/images/tghf/images/testimony-video-poster.webp";
 import founderRecentEventPoster from "../assets/optimized/images/tghf/images/founder-recent-event-poster.webp";
 import mrJoshuaRacoPoster from "../assets/optimized/images/tghf/images/mr-joshua-raco-poster.webp";
+import mrJoshuaThanksgivingPoster from "../assets/optimized/images/tghf/images/mr-joshua-thanksgiving-poster.webp";
 import photo5 from "../assets/optimized/images/5.webp";
 import photo5Small from "../assets/optimized/images/5-480.webp";
 import photo5Medium from "../assets/optimized/images/5-960.webp";
@@ -54,7 +56,8 @@ export interface TGHFPhoto {
 }
 
 export const tghfVideos: TGHFVideo[] = [
-  {
+  
+    {
     id: "founder-recent-event",
     title: "The Founder at a Recent TGHF Event",
     description: "The TGHF Founder shares reflections on a recent event organised by the foundation.",
@@ -68,6 +71,21 @@ export const tghfVideos: TGHFVideo[] = [
     videoWidth: 576,
     videoHeight: 1024,
   },
+  {
+    id: "mr-joshua-thanksgiving",
+    title: "Mr Joshua's Thanksgiving Message",
+    description: "Mr Joshua shares a message of gratitude with the TGHF community.",
+    category: "Foundation Messages",
+    publishedAt: "2026-12-26",
+    thumbnail: mrJoshuaThanksgivingPoster,
+    videoUrl: mrJoshuaThanksgivingVideo,
+    fallbackVideoUrl: mrJoshuaThanksgivingVideo,
+    thumbnailWidth: 360,
+    thumbnailHeight: 640,
+    videoWidth: 360,
+    videoHeight: 640,
+  },
+
   {
     id: "mr-joshua-raco",
     title: "Mr Joshua on the RACO Partnership",
