@@ -9,6 +9,9 @@ export interface TeamMember {
   position?: string;
   displayPosition?: string;
   image?: string;
+  imageSrcSet?: string;
+  imageWidth?: number;
+  imageHeight?: number;
   bio?: string;
 }
 
@@ -68,8 +71,13 @@ const LeadershipGroup = ({
               {member.image ? (
                 <img
                   src={member.image}
+                  srcSet={member.imageSrcSet}
+                  sizes="(max-width: 639px) 45vw, (max-width: 1023px) 30vw, (max-width: 1279px) 23vw, 220px"
                   alt={`Portrait of ${member.name}`}
+                  width={member.imageWidth}
+                  height={member.imageHeight}
                   loading="lazy"
+                  decoding="async"
                   className="h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
                 />
               ) : (
@@ -231,7 +239,12 @@ const AboutTeamSection = ({
                     {selectedMember.member.image ? (
                       <img
                         src={selectedMember.member.image}
+                        srcSet={selectedMember.member.imageSrcSet}
+                        sizes="(max-width: 640px) 80vw, 128px"
                         alt={`Portrait of ${selectedMember.member.name}`}
+                        width={selectedMember.member.imageWidth}
+                        height={selectedMember.member.imageHeight}
+                        decoding="async"
                         className="h-full w-full object-cover object-center"
                       />
                     ) : (

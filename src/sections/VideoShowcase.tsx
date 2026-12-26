@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion, useInView, useReducedMotion } from "framer-motion";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 
 import { tghfPhotos, tghfVideos } from "../data/videoData";
@@ -8,8 +8,14 @@ import type { TGHFPhoto, TGHFVideo } from "../data/videoData";
 const VideoShowcase = () => {
   const reduceMotion = useReducedMotion();
   const [activeVideo, setActiveVideo] = useState<TGHFVideo>(tghfVideos[0]);
+  const [fallbackVideoId, setFallbackVideoId] = useState<string | null>(null);
   const [lightboxPhoto, setLightboxPhoto] = useState<TGHFPhoto | null>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
+  const videoInView = useInView(videoRef, { once: true, margin: "200px" });
+  const videoUrl =
+    fallbackVideoId === activeVideo.id
+      ? activeVideo.fallbackVideoUrl
+      : activeVideo.videoUrl;
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const lightboxOpenerRef = useRef<HTMLButtonElement | null>(null);
   const isLightboxOpen = lightboxPhoto !== null;
@@ -129,19 +135,31 @@ const VideoShowcase = () => {
             >
               <div className="overflow-hidden bg-[#063B70] shadow-sm">
                 <video
-                  key={activeVideo.id}
+                  key={`${activeVideo.id}-${videoUrl}`}
                   ref={videoRef}
-                  className="aspect-video w-full bg-black"
+                  className="aspect-video w-full bg-black object-contain"
                   controls
                   playsInline
                   preload="none"
-                  poster={activeVideo.thumbnail}
+                  poster={videoInView ? activeVideo.thumbnail : undefined}
+                  width={activeVideo.videoWidth}
+                  height={activeVideo.videoHeight}
+                  onError={() => {
+                    if (videoUrl !== activeVideo.fallbackVideoUrl) {
+                      setFallbackVideoId(activeVideo.id);
+                    }
+                  }}
                   aria-label={activeVideo.title}
                 >
-                  <source src={activeVideo.videoUrl} type="video/mp4" />
+                  <source src={videoUrl} type="video/mp4" />
                   Your browser does not support HTML video playback.
                 </video>
               </div>
+              {fallbackVideoId === activeVideo.id && (
+                <p role="status" className="mt-3 text-sm text-slate-600">
+                  The hosted video could not be reached. Press play to continue with the local copy.
+                </p>
+              )}
               <div className="border-b border-slate-200 py-5 sm:py-6">
                 <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#1682C5]">
                   {activeVideo.category}

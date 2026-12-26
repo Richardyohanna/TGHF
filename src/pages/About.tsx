@@ -8,11 +8,36 @@ import HenryImage from "../assets/optimized/images/Henry N John.webp";
 import OchanyaImage from "../assets/optimized/images/Ochanya Okoh.webp";
 import ChinwenduImage from "../assets/optimized/images/Chinwendu Nweke.webp";
 import vera from "../assets/optimized/images/vera.webp";
-import queenette from "../assets/tghf/images/queenette martin original.png.jpeg";
-import kolade from "../assets/tghf/images/kolade sofola.jpeg";
-import Roy from "../assets/tghf/images/Dr Roy.jpeg";
+import queenette from "../assets/optimized/images/tghf/queenette-martins.webp";
+import queenetteSmall from "../assets/optimized/images/tghf/queenette-martins-480.webp";
+import queenetteMedium from "../assets/optimized/images/tghf/queenette-martins-960.webp";
+import kolade from "../assets/optimized/images/tghf/kolade-sofola.webp";
+import koladeSmall from "../assets/optimized/images/tghf/kolade-sofola-480.webp";
+import koladeMedium from "../assets/optimized/images/tghf/kolade-sofola-960.webp";
+import Roy from "../assets/optimized/images/tghf/dr-roy-habib.webp";
+import RoySmall from "../assets/optimized/images/tghf/dr-roy-habib-480.webp";
+import RoyMedium from "../assets/optimized/images/tghf/dr-roy-habib-960.webp";
 
 import type { TeamMember } from "../sections/AboutTeamSection";
+
+const queenettePortrait = {
+  image: queenette,
+  imageSrcSet: `${queenetteSmall} 480w, ${queenetteMedium} 960w, ${queenette} 1120w`,
+  imageWidth: 1120,
+  imageHeight: 1600,
+};
+const koladePortrait = {
+  image: kolade,
+  imageSrcSet: `${koladeSmall} 480w, ${koladeMedium} 960w, ${kolade} 1179w`,
+  imageWidth: 1179,
+  imageHeight: 1454,
+};
+const royPortrait = {
+  image: Roy,
+  imageSrcSet: `${RoySmall} 480w, ${RoyMedium} 960w, ${Roy} 1420w`,
+  imageWidth: 1420,
+  imageHeight: 1408,
+};
 
 const trustees: TeamMember[] = [
   
@@ -20,7 +45,7 @@ const trustees: TeamMember[] = [
     id: "queenette-martins",
     name: "Queenette Martins",
     position: "Founder",
-    image: queenette,
+    ...queenettePortrait,
     displayPosition: "Founder",
     bio: `Queenette Martins is a Nigerian-Canadian strategic partnerships and financial professional with over a decade of experience spanning banking, business development, relationship management and community development across Nigeria and Canada.
 
@@ -59,7 +84,7 @@ const advisors: TeamMember[] = [
     id: "dr-roy-habib",
     name: "Dr Roy Habib",
     displayPosition: "Advisory Board Member",
-    image: Roy,
+    ...royPortrait,
     position: "Advisory Board Member \nWing Commander, Nigerian Air Force Chief Consultant Obstetrician and Gynaecologist, MBBS, FWACS, FMCOG",
     bio: `Dr. Roy Habib is a medical specialist and senior officer of the Nigerian Air Force with 16 years of military service. His professional experience spans specialist healthcare, military leadership and administration, with a strong commitment to maternal and reproductive health.
 
@@ -100,7 +125,7 @@ const advisors: TeamMember[] = [
     name: "Kolade Sofola",
     displayPosition: "Advisory Board Member",
     position: "Advisory Board Member \nManaging Partner, Kayode Sofola & Associates (KS Legal)",
-    image: kolade,
+    ...koladePortrait,
     bio: `Kolade Sofola is the Managing Partner of Kayode Sofola & Associates (KS Legal), a fullservice Nigerian law firm with over seven decades of legal heritage. He has extensive experience in infrastructure law, public-private partnerships (PPP), project finance and regulatory reform, combining legal practice with a strong understanding of policy and infrastructure development. Mr. Sofola has also served in a senior government advisory capacity as Special Assistant to the President on Infrastructure, giving him valuable experience at the intersection of law, policy, investment and infrastructure. He holds an LL.B from the University of Nottingham and an LL.M from Cardiff University, where he specialised in Competition Law, Intellectual Property Law and International Sale of Goods Law. His experience positions him to contribute practical perspectives on the legal, regulatory and commercial considerations relevant to investment, international trade and strategic economic partnerships. `
   }
 ];
@@ -111,7 +136,7 @@ const management: TeamMember[] = [
     name: "Queenette Martins",
     position: "Founder",
     displayPosition: "Founder",
-    image: queenette,
+    ...queenettePortrait,
     bio: `Queenette Martins is a Nigerian-Canadian strategic partnerships and financial professional with over a decade of experience spanning banking, business development, relationship management and community development across Nigeria and Canada.
 
           With a professional background at Zenith Bank, TD Bank and FirstOntario Credit Union, she brings a unique blend of commercial acumen, financial expertise and a people-centred approach to addressing social and sustainability challenges.

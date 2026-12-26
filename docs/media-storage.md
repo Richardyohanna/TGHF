@@ -1,9 +1,20 @@
 # TGHF media storage
 
 The site uses optimized WebP images from `src/assets/optimized/images/` and compressed
-H.264/AAC MP4 files from `src/assets/optimized/videos/`. Image source files and the
-three featured video originals are retained locally under `src/assets/originals/`,
-which is excluded from Git.
+H.264/AAC MP4 files from `src/assets/optimized/videos/`. Image sources are retained
+under `src/assets/originals/images/` and `src/assets/tghf/images/`; video sources are
+retained under `src/assets/originals/videos/` and `src/assets/videos/`. The incoming
+MP4s in `src/assets/videos/` are excluded from Git.
+
+Impact images uploaded through the admin are resized to at most 1920 pixels on the
+longest edge and encoded as WebP at quality 86 when that reduces the file size. Smaller
+source files are kept as-is. New About-page videos use tracked local MP4s from
+`src/assets/optimized/videos/` until they are uploaded to external storage; their
+original MP4s remain in the ignored `src/assets/videos/` folder.
+
+About-page videos are sorted newest-first by their `publishedAt` date in
+`src/data/videoData.ts`. Add that date for each new entry; the showcase sorts the list
+automatically.
 
 ## Optional external video hosting
 
@@ -21,8 +32,8 @@ object storage instead:
 5. Rebuild and deploy the site. The code appends `videos/<filename>` to this URL.
 
 The public base URL is not a secret. Do not put storage service-role keys or other
-credentials in a `VITE_` variable. The local optimized files remain as a fallback
-when the variable is empty.
+credentials in a `VITE_` variable. The local optimized files remain available when the
+variable is empty and are used if a configured remote video fails to load.
 
 The exact local and remote video paths are recorded in
 `src/assets/optimized/media-manifest.json`. No files have been uploaded externally;

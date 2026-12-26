@@ -748,5 +748,65 @@
     "optimizedBytes": 125234,
     "sourceWidth": 1346,
     "sourceHeight": 1169
+  },
+  {
+    "source": "src/assets/tghf/images/queenette martin original.png.jpeg",
+    "optimized": "src/assets/optimized/images/tghf/queenette-martins.webp",
+    "width": 1120,
+    "height": 1600,
+    "sourceBytes": 122103,
+    "optimizedBytes": 88888,
+    "responsive480": {
+      "path": "src/assets/optimized/images/tghf/queenette-martins-480.webp",
+      "width": 480,
+      "height": 686,
+      "bytes": 22580
+    },
+    "responsive960": {
+      "path": "src/assets/optimized/images/tghf/queenette-martins-960.webp",
+      "width": 960,
+      "height": 1371,
+      "bytes": 68144
+    }
+  },
+  {
+    "source": "src/assets/tghf/images/kolade sofola.jpeg",
+    "optimized": "src/assets/optimized/images/tghf/kolade-sofola.webp",
+    "width": 1179,
+    "height": 1454,
+    "sourceBytes": 116819,
+    "optimizedBytes": 87096,
+    "responsive480": {
+      "path": "src/assets/optimized/images/tghf/kolade-sofola-480.webp",
+      "width": 480,
+      "height": 592,
+      "bytes": 19322
+    },
+    "responsive960": {
+      "path": "src/assets/optimized/images/tghf/kolade-sofola-960.webp",
+      "width": 960,
+      "height": 1184,
+      "bytes": 55926
+    }
+  },
+  {
+    "source": "src/assets/tghf/images/Dr Roy.jpeg",
+    "optimized": "src/assets/optimized/images/tghf/dr-roy-habib.webp",
+    "width": 1420,
+    "height": 1408,
+    "sourceBytes": 129349,
+    "optimizedBytes": 91710,
+    "responsive480": {
+      "path": "src/assets/optimized/images/tghf/dr-roy-habib-480.webp",
+      "width": 480,
+      "height": 476,
+      "bytes": 26738
+    },
+    "responsive960": {
+      "path": "src/assets/optimized/images/tghf/dr-roy-habib-960.webp",
+      "width": 960,
+      "height": 952,
+      "bytes": 56862
+    }
   }
 ]

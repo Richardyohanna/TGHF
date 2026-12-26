@@ -109,15 +109,17 @@ export const uploadImpactImage = async (
     throw new Error("Each image must be smaller than 5 MB.");
   }
 
-  onProgress?.(15);
-  const extension = file.name.split(".").pop()?.toLowerCase() || "jpg";
+  onProgress?.(10);
+  const uploadFile = await optimizeImpactImage(file);
+  onProgress?.(20);
+  const extension = uploadFile.name.split(".").pop()?.toLowerCase() || "jpg";
   const path = `${folder}/${crypto.randomUUID()}.${extension}`;
   const { error } = await supabase.storage
     .from("tghf-impacts")
-    .upload(path, file, {
+    .upload(path, uploadFile, {
       cacheControl: "3600",
       upsert: false,
-      contentType: file.type,
+      contentType: uploadFile.type,
     });
   if (error) throw error;
   onProgress?.(100);
@@ -126,6 +128,47 @@ export const uploadImpactImage = async (
     data: { publicUrl },
   } = supabase.storage.from("tghf-impacts").getPublicUrl(path);
   return { path, url: publicUrl };
+};
+
+const optimizeImpactImage = async (file: File) => {
+  const image = await createImageBitmap(file);
+  try {
+    const scale = Math.min(1, 1920 / Math.max(image.width, image.height));
+    const width = Math.round(image.width * scale);
+    const height = Math.round(image.height * scale);
+    const canvas = document.createElement("canvas");
+    canvas.width = width;
+    canvas.height = height;
+    const context = canvas.getContext("2d");
+    if (!context) throw new Error("Could not prepare the image for upload.");
+
+    context.drawImage(image, 0, 0, width, height);
+    const optimized = await new Promise<Blob>((resolve, reject) => {
+      canvas.toBlob(
+        (blob) => {
+          if (!blob) {
+            reject(new Error("Could not optimize the image for upload."));
+            return;
+          }
+          resolve(blob);
+        },
+        "image/webp",
+        0.86,
+      );
+    });
+    if (optimized.type !== "image/webp") {
+      throw new Error("This browser cannot encode WebP images.");
+    }
+    if (optimized.size >= file.size) return file;
+
+    const baseName = file.name.replace(/\.[^.]+$/, "");
+    return new File([optimized], `${baseName}.webp`, {
+      type: "image/webp",
+      lastModified: file.lastModified,
+    });
+  } finally {
+    image.close();
+  }
 };
 
 export const removeImpactImage = async (path: string) => {

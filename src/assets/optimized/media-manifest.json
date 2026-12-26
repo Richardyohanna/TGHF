@@ -19,6 +19,39 @@
       "optimizedLocal": "src/assets/optimized/videos/testimony.mp4",
       "remotePath": "videos/testimony.mp4",
       "usedByWebsite": true
+    },
+    {
+      "source": "src/assets/videos/Vera Idoko.mp4",
+      "optimizedLocal": "src/assets/optimized/videos/vera-idoko.mp4",
+      "remotePath": "videos/vera-idoko.mp4",
+      "sourceBytes": 5587891,
+      "optimizedBytes": 4167355,
+      "poster": "src/assets/optimized/images/tghf/images/vera-video-poster.webp",
+      "posterWidth": 464,
+      "posterHeight": 832,
+      "usedByWebsite": true
+    },
+    {
+      "source": "src/assets/videos/queenette video 2.mp4",
+      "optimizedLocal": "src/assets/optimized/videos/founder-recent-event.mp4",
+      "remotePath": "videos/founder-recent-event.mp4",
+      "sourceBytes": 7038894,
+      "optimizedBytes": 5418663,
+      "poster": "src/assets/optimized/images/tghf/images/founder-recent-event-poster.webp",
+      "posterWidth": 576,
+      "posterHeight": 1024,
+      "usedByWebsite": true
+    },
+    {
+      "source": "src/assets/videos/Mr Joshua Clean Version.mp4",
+      "optimizedLocal": "src/assets/optimized/videos/mr-joshua-raco.mp4",
+      "remotePath": "videos/mr-joshua-raco.mp4",
+      "sourceBytes": 14126744,
+      "optimizedBytes": 8547245,
+      "poster": "src/assets/optimized/images/tghf/images/mr-joshua-raco-poster.webp",
+      "posterWidth": 360,
+      "posterHeight": 640,
+      "usedByWebsite": true
     }
   ]
 }
