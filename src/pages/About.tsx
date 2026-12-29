@@ -17,6 +17,7 @@ import koladeMedium from "../assets/optimized/images/tghf/kolade-sofola-960.webp
 import Roy from "../assets/optimized/images/tghf/dr-roy-habib.webp";
 import RoySmall from "../assets/optimized/images/tghf/dr-roy-habib-480.webp";
 import RoyMedium from "../assets/optimized/images/tghf/dr-roy-habib-960.webp";
+import Joshua from "../assets/tghf/images/joshua.jpeg";
 
 import type { TeamMember } from "../sections/AboutTeamSection";
 
@@ -168,6 +169,8 @@ const management: TeamMember[] = [
     name: "Joshua Nwake",
     position: "RACO Representative",
     displayPosition: "RACO Representative",
+    image: Joshua,
+    bio: `Joshua Nwake is a representative of the RACO partnership, contributing to the foundation's initiatives and programs. His role involves coordinating efforts between RACO and The George Hopenest Foundation to enhance community support and development.`
   },
 ];
 
