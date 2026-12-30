@@ -35,14 +35,15 @@ const marqueeCss = `
 `;
 
 const socialPlatforms = [
-  {
-    name: "Facebook",
-    icon: (
-      <path d="M13.2 21v-8h2.7l.4-3h-3.1V8.1c0-.9.3-1.5 1.6-1.5h1.7V3.9c-.8-.1-1.6-.2-2.5-.2-2.5 0-4.2 1.5-4.2 4.3V10H7v3h2.8v8h3.4Z" />
-    ),
-  },
+  // {
+  //   name: "Facebook",
+  //   icon: (
+  //     <path d="M13.2 21v-8h2.7l.4-3h-3.1V8.1c0-.9.3-1.5 1.6-1.5h1.7V3.9c-.8-.1-1.6-.2-2.5-.2-2.5 0-4.2 1.5-4.2 4.3V10H7v3h2.8v8h3.4Z" />
+  //   ),
+  // },
   {
     name: "Instagram",
+    link: 'https://www.instagram.com/tghf001',
     icon: (
       <>
         <rect
@@ -74,22 +75,23 @@ const socialPlatforms = [
       <path d="M18.9 2.8h3.3L15 10.9l8.5 10.3h-6.7l-5.3-6.6-5.9 6.6H2.3l7.7-8.6L1.9 2.8h6.9l4.8 6.1 5.3-6.1Zm-1.2 16.5h1.8L8.7 4.6H6.8l10.9 14.7Z" />
     ),
   },
-  {
-    name: "YouTube",
-    icon: (
-      <>
-        <path
-          d="M23 7.1a3 3 0 0 0-2.1-2.2C19 4.4 12 4.4 12 4.4s-7 0-8.9.5A3 3 0 0 0 1 7.1a31 31 0 0 0-.5 4.9A31 31 0 0 0 1 17a3 3 0 0 0 2.1 2.2c1.9.5 8.9.5 8.9.5s7 0 8.9-.5A3 3 0 0 0 23 17a31 31 0 0 0 .5-5 31 31 0 0 0-.5-4.9Z"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.8"
-        />
-        <path d="m10 15.5 5.2-3.5L10 8.5v7Z" />
-      </>
-    ),
-  },
+  // {
+  //   name: "YouTube",
+  //   icon: (
+  //     <>
+  //       <path
+  //         d="M23 7.1a3 3 0 0 0-2.1-2.2C19 4.4 12 4.4 12 4.4s-7 0-8.9.5A3 3 0 0 0 1 7.1a31 31 0 0 0-.5 4.9A31 31 0 0 0 1 17a3 3 0 0 0 2.1 2.2c1.9.5 8.9.5 8.9.5s7 0 8.9-.5A3 3 0 0 0 23 17a31 31 0 0 0 .5-5 31 31 0 0 0-.5-4.9Z"
+  //         fill="none"
+  //         stroke="currentColor"
+  //         strokeWidth="1.8"
+  //       />
+  //       <path d="m10 15.5 5.2-3.5L10 8.5v7Z" />
+  //     </>
+  //   ),
+  // },
   {
     name: "LinkedIn",
+    link: 'https://www.linkedin.com/company/thegeorge-hopenest-foundation',
     icon: (
       <path d="M20.4 3H3.6A.6.6 0 0 0 3 3.6v16.8a.6.6 0 0 0 .6.6h16.8a.6.6 0 0 0 .6-.6V3.6a.6.6 0 0 0-.6-.6ZM8.3 18H5.4V9.1h2.9V18ZM6.9 7.9a1.7 1.7 0 1 1 0-3.4 1.7 1.7 0 0 1 0 3.4ZM18 18h-2.9v-4.3c0-1 0-2.2-1.4-2.2s-1.6 1.1-1.6 2.1V18H9.2V9.1H12v1.2h.1c.4-.7 1.3-1.5 2.7-1.5 2.9 0 3.4 1.9 3.4 4.3V18Z" />
     ),
@@ -225,11 +227,11 @@ const WhoWeAre = () => {
             >
               {socialPlatforms.map(({ name, icon, link }) => (
                 <li key={name} className="flex min-w-0 justify-center sm:justify-start">
-                  <div className="group flex min-h-11 items-center justify-center gap-3 rounded-xl border border-transparent px-1.5 py-1.5 text-white transition-colors duration-300 hover:border-white/20 hover:bg-white/10 sm:w-full sm:justify-start sm:rounded-2xl sm:px-3 sm:py-2.5">
+                  <div onClick={() => window.open(link, "_blank")} className="group flex min-h-11 items-center cursor-pointer justify-center gap-3 rounded-xl border border-transparent px-1.5 py-1.5 text-white transition-colors duration-300 hover:border-white/20 hover:bg-white/10 sm:w-full sm:justify-start sm:rounded-2xl sm:px-3 sm:py-2.5">
                     <span
                       role="img"
                       aria-label={name}
-                      onClick={() => window.open(link, "_blank")}
+                      
                       className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/15 transition-colors duration-300 group-hover:bg-white/25 sm:h-11 sm:w-11"
                     >
                       <svg

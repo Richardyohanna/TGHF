@@ -4,8 +4,6 @@ import { contactInfo } from "../contactInfo";
 import { footerQuickLinks, programmeLinks } from "./navigationConfig";
 import { useInvolvementModal } from "./involvementModalContext";
 
-const socialPlatforms = ["Facebook", "Instagram", "X", "YouTube", "LinkedIn"];
-
 const linkClass =
   "text-sm leading-relaxed text-white/80 transition-colors hover:text-white focus-visible:rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white";
 
@@ -40,6 +38,36 @@ const Footer = () => {
             education while creating practical skills opportunities for women
             and girls.
           </p>
+          <div className="mt-5 border-t border-white/20 pt-4">
+            <h2 className="text-sm font-bold">Organization Information</h2>
+            <dl className="mt-3 space-y-2 text-sm leading-relaxed text-white/85">
+              <div>
+                <dt className="font-semibold text-white">Organization</dt>
+                <dd>THE GEORGE HOPENEST FOUNDATION</dd>
+              </div>
+              <div>
+                <dt className="font-semibold text-white">Google for Nonprofits Charity ID</dt>
+                <dd>8215579</dd>
+              </div>
+              <div>
+                <dt className="font-semibold text-white">Registration authority</dt>
+                <dd>Corporate Affairs Commission (CAC), Nigeria</dd>
+              </div>
+              <div>
+                <dt className="font-semibold text-white">Official website</dt>
+                <dd>
+                  <a
+                    href="https://thegeorgehopenestfoundation.org"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={linkClass}
+                  >
+                    thegeorgehopenestfoundation.org
+                  </a>
+                </dd>
+              </div>
+            </dl>
+          </div>
         </div>
 
         <nav aria-label="Footer quick links">
@@ -92,21 +120,9 @@ const Footer = () => {
           </div>
           <div className="mt-7">
             <h3 className="text-sm font-bold">Follow TGHF</h3>
-            <ul
-              aria-label="Social media platforms; official profile links are not confirmed"
-              className="mt-3 flex flex-wrap gap-2"
-            >
-              {socialPlatforms.map((platform) => (
-                <li
-                  key={platform}
-                  className="rounded-full border border-white/25 px-3 py-1 text-xs text-white/80"
-                >
-                  {platform}
-                </li>
-              ))}
-            </ul>
             <p className="mt-2 text-xs leading-relaxed text-white/70">
-              Official profile links will be added when confirmed.
+              We are verifying our official social media profile links before
+              publishing them here.
             </p>
           </div>
         </div>
