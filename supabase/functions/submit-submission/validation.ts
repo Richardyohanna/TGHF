@@ -14,6 +14,11 @@ export const submissionDefinitions = {
     fields: ["fullName", "email", "organisation", "programme", "supportType", "estimatedAmount", "currency", "message"],
     required: ["fullName", "email", "programme", "supportType", "currency"],
   },
+  "donation-enquiry": {
+    label: "Donation enquiry",
+    fields: ["fullName", "email", "phone", "organization", "donationType", "preferredCurrency", "proposedAmount", "programme", "message"],
+    required: ["fullName", "email", "donationType", "preferredCurrency"],
+  },
   "food-donation": {
     label: "Food donation offer",
     fields: ["fullName", "email", "phone", "category", "offering", "quantity", "town", "availability", "logistics"],
@@ -43,6 +48,7 @@ const fieldLimits: Record<string, number> = {
   fullName: 200,
   email: 254,
   phone: 50,
+  organization: 300,
   subject: 300,
   message: 5000,
   organisation: 300,
@@ -52,6 +58,9 @@ const fieldLimits: Record<string, number> = {
   proposal: 5000,
   supportType: 100,
   currency: 3,
+  donationType: 100,
+  preferredCurrency: 64,
+  proposedAmount: 30,
   category: 100,
   offering: 5000,
   quantity: 200,
@@ -156,6 +165,34 @@ export function validateSubmission(body: unknown): ValidationResult {
   if (type === "sponsorship" &&
     !isOneOf(fields.supportType, ["One-time support", "Ongoing support"])) {
     return { ok: false, error: "Select a valid sponsorship support type." };
+  }
+  if (type === "donation-enquiry") {
+    if (!isOneOf(fields.donationType ?? "", [
+      "Individual Donation",
+      "Corporate Sponsorship",
+      "Programme Sponsorship",
+      "General Support",
+    ])) {
+      return { ok: false, error: "Select a valid donation type." };
+    }
+    if (!isOneOf(fields.preferredCurrency ?? "", ["NGN", "USD", "OTHER"])) {
+      return { ok: false, error: "Select a valid preferred donation currency." };
+    }
+    if (fields.programme && !isOneOf(fields.programme, [
+      "From Farm to School: Feed a Child",
+      "Education Support",
+      "Women and Girls Empowerment",
+      "General Foundation Support",
+      "Other",
+    ])) {
+      return { ok: false, error: "Select a valid programme or cause." };
+    }
+    if (fields.proposedAmount &&
+      (!/^\d{1,15}(?:\.\d{1,2})?$/.test(fields.proposedAmount) ||
+        !Number.isFinite(Number(fields.proposedAmount)) ||
+        Number(fields.proposedAmount) <= 0)) {
+      return { ok: false, error: "Enter a valid positive proposed donation amount with up to two decimal places." };
+    }
   }
   if (type === "sponsorship" && !isOneOf(String(fields.currency ?? ""), ["NGN", "USD"])) {
     return { ok: false, error: "Select NGN or USD as the sponsorship currency." };

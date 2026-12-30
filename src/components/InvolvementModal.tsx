@@ -94,7 +94,168 @@ function ResourceForm() {
   return <form onSubmit={submitForm} className="space-y-3 sm:space-y-4"><div className="grid gap-3 sm:grid-cols-2 sm:gap-5"><label className={labelClass}>Full Name / Farm or Business Name{required}<input name="fullName" required className={inputClass} /></label><label className={labelClass}>Email Address{required}<input name="email" type="email" required className={inputClass} /></label></div><label className={labelClass}>Phone / WhatsApp Number{required}<input name="phone" required className={inputClass} /></label><label className={labelClass}>Donation Category{required}<select name="category" required value={category} onChange={(event) => setCategory(event.target.value)} className={inputClass}><option value="">Select a category</option><option>Fresh Produce / Food</option><option>Goods / Educational Supplies</option><option>Other Resources</option></select></label><label className={labelClass}>What Are You Offering?{required}<textarea name="offering" required rows={3} className={inputClass} /></label><div className="grid gap-3 sm:grid-cols-2 sm:gap-5"><label className={labelClass}>Approximate Quantity{required}<input name="quantity" required className={inputClass} /></label><label className={labelClass}>Town / Pickup Area{required}<input name="town" required className={inputClass} /></label></div>{category === "Fresh Produce / Food" && <label className={labelClass}>When will it be available, and by what date or time would it need to be collected?{required}<input name="availability" required className={inputClass} /></label>}<fieldset><legend className={labelClass}>Logistics Preference{required}</legend><div className="mt-2 grid gap-2 sm:grid-cols-2"><label className="rounded-lg border border-slate-300 px-3 py-2.5 text-sm"><input type="radio" name="logistics" value="I can deliver." required /> <span className="ml-2">I can deliver.</span></label><label className="rounded-lg border border-slate-300 px-3 py-2.5 text-sm"><input type="radio" name="logistics" value="I need collection." /> <span className="ml-2">I need collection.</span></label></div></fieldset><p className="rounded-lg bg-amber-50 px-4 py-3 text-sm text-amber-900">Submitting an offer does not mean the donation is accepted. The team will confirm acceptance and arrange collection or delivery.</p><Feedback error={error} success={success} /><button disabled={loading} type="submit" className="min-h-11 w-full rounded-lg bg-primary-blue px-5 py-2.5 font-bold text-white hover:bg-primary-green disabled:opacity-60">{loading ? "Submitting..." : "SUBMIT RESOURCE OFFER"}</button></form>;
 }
 
-function DonationForm({ programme }: { programme?: string }) {
+function DonationEnquiryForm({ programme, onClose }: { programme?: string; onClose: () => void }) {
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+  const [submitted, setSubmitted] = useState(false);
+  const defaultProgramme = programme === "farm-to-school"
+    ? "From Farm to School: Feed a Child"
+    : programme === "back-to-school"
+    ? "Education Support"
+    : programme === "women-girls-skills"
+    ? "Women and Girls Empowerment"
+    : "";
+
+  const submitForm = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const form = event.currentTarget;
+    if (!form.checkValidity()) {
+      form.reportValidity();
+      return;
+    }
+
+    setLoading(true);
+    setError("");
+    try {
+      const result = await submit("donation-enquiry", form);
+      if (
+        result.notificationStatus !== "sent" ||
+        result.emailStatuses.admin !== "sent" ||
+        result.emailStatuses.visitor !== "sent"
+      ) {
+        setError("We could not confirm delivery of your enquiry and acknowledgement emails. Please try again or contact the foundation directly.");
+        return;
+      }
+      form.reset();
+      setSubmitted(true);
+    } catch (submitError) {
+      setError(submitError instanceof Error ? submitError.message : "We could not send your donation enquiry. Please try again.");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  if (submitted) {
+    return (
+      <section aria-live="polite" className="rounded-xl border border-green-200 bg-green-50 p-5 sm:p-7">
+        <h3 className="text-xl font-bold text-primary-blue">
+          Thank You for Your Interest in Supporting TGHF!
+        </h3>
+        <p className="mt-4 leading-relaxed text-slate-700">
+          Your donation enquiry has been received successfully. Our team will review your message and contact you using the details provided.
+        </p>
+        <p className="mt-3 leading-relaxed text-slate-700">
+          We sincerely appreciate your interest in supporting our work.
+        </p>
+        <button
+          type="button"
+          onClick={onClose}
+          className="mt-6 min-h-11 rounded-lg bg-primary-blue px-5 py-2.5 font-bold text-white hover:bg-primary-green focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-blue"
+        >
+          Close
+        </button>
+      </section>
+    );
+  }
+
+  return (
+    <>
+      <section
+        aria-labelledby="donation-platform-update-heading"
+        className="mb-5 rounded-xl border border-blue-100 bg-blue-50 p-4 sm:p-5"
+      >
+        <h3 id="donation-platform-update-heading" className="text-lg font-bold text-primary-blue sm:text-xl">
+          We Are Currently Updating Our Donation Platform
+        </h3>
+        <p className="mt-3 text-sm leading-relaxed text-slate-700 sm:text-base">
+          Thank you for your interest in supporting The George Hopenest Foundation.
+        </p>
+        <p className="mt-2 text-sm leading-relaxed text-slate-700 sm:text-base">
+          We are currently working on improving our donation and payment system to make contributing to our programmes easier and more secure.
+        </p>
+        <p className="mt-2 text-sm leading-relaxed text-slate-700 sm:text-base">
+          In the meantime, if you would like to support our work or make a donation, kindly complete the enquiry form below. A member of our team will contact you with the necessary information and guide you through the next steps.
+        </p>
+        <p className="mt-2 text-sm leading-relaxed text-slate-700 sm:text-base">
+          Thank you for your patience and for supporting our mission.
+        </p>
+      </section>
+
+      <form onSubmit={submitForm} className="space-y-3 sm:space-y-4">
+        <Honeypot />
+        <div className="grid gap-3 sm:grid-cols-2 sm:gap-5">
+          <label className={labelClass}>
+            Full Name{required}
+            <input name="fullName" required maxLength={200} autoComplete="name" className={inputClass} />
+          </label>
+          <label className={labelClass}>
+            Email Address{required}
+            <input name="email" type="email" required maxLength={254} autoComplete="email" className={inputClass} />
+          </label>
+        </div>
+        <div className="grid gap-3 sm:grid-cols-2 sm:gap-5">
+          <label className={labelClass}>
+            Phone Number (optional)
+            <input name="phone" type="tel" maxLength={50} autoComplete="tel" className={inputClass} />
+          </label>
+          <label className={labelClass}>
+            Organization Name (optional)
+            <input name="organization" maxLength={300} autoComplete="organization" className={inputClass} />
+          </label>
+        </div>
+        <label className={labelClass}>
+          Donation Type{required}
+          <select name="donationType" required defaultValue="" className={inputClass}>
+            <option value="">Select a donation type</option>
+            <option>Individual Donation</option>
+            <option>Corporate Sponsorship</option>
+            <option>Programme Sponsorship</option>
+            <option>General Support</option>
+          </select>
+        </label>
+        <label className={labelClass}>
+          Preferred Donation Currency{required}
+          <select name="preferredCurrency" required defaultValue="" className={inputClass}>
+            <option value="">Select a currency</option>
+            <option value="NGN">Nigerian Naira (NGN)</option>
+            <option value="USD">US Dollars (USD)</option>
+            <option value="OTHER">Other</option>
+          </select>
+        </label>
+        <label className={labelClass}>
+          Proposed Donation Amount (optional)
+          <input name="proposedAmount" type="number" min="0.01" max="999999999999999" step="0.01" inputMode="decimal" className={inputClass} />
+        </label>
+        <label className={labelClass}>
+          Programme or Cause You Would Like to Support (optional)
+          <select name="programme" defaultValue={defaultProgramme} className={inputClass}>
+            <option value="">Select a programme or cause</option>
+            <option>From Farm to School: Feed a Child</option>
+            <option>Education Support</option>
+            <option>Women and Girls Empowerment</option>
+            <option>General Foundation Support</option>
+            <option>Other</option>
+          </select>
+        </label>
+        <label className={labelClass}>
+          Additional Message (optional)
+          <textarea name="message" rows={4} maxLength={5000} className={inputClass} />
+        </label>
+        {error && <p role="alert" className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">{error}</p>}
+        <button
+          disabled={loading}
+          type="submit"
+          className="min-h-11 w-full rounded-lg bg-primary-blue px-5 py-2.5 font-bold text-white hover:bg-primary-green disabled:cursor-not-allowed disabled:opacity-60"
+        >
+          {loading ? "Sending enquiry..." : "Send Donation Enquiry"}
+        </button>
+      </form>
+    </>
+  );
+}
+
+// Keep the verified checkout component available for a future payment-gateway re-enable.
+export function DonationPaymentForm({ programme }: { programme?: string }) {
   const [currency, setCurrency] = useState<"NGN" | "USD">("NGN");
   const [amount, setAmount] = useState("");
   const [fullName, setFullName] = useState("");
@@ -258,7 +419,7 @@ export function InvolvementModalProvider({ children }: { children: ReactNode }) 
                       <button type="button" onClick={() => setResourceMode(false)} className={`rounded-lg border px-3 py-3 text-sm font-semibold ${!resourceMode ? "border-primary-blue bg-blue-50 text-primary-blue" : "border-slate-300"}`}>Donate Money</button>
                       <button type="button" onClick={() => setResourceMode(true)} className={`rounded-lg border px-3 py-3 text-sm font-semibold ${resourceMode ? "border-primary-blue bg-blue-50 text-primary-blue" : "border-slate-300"}`}>Offer Resources</button>
                     </div>
-                    {resourceMode ? <ResourceForm /> : <DonationForm programme={state.context.programme} />}
+                    {resourceMode ? <ResourceForm /> : <DonationEnquiryForm programme={state.context.programme} onClose={close} />}
                   </div>
                 )}
                 {state.type === "involvement" && (

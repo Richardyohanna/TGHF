@@ -5,6 +5,7 @@ export type SubmissionType =
   | "contact"
   | "partnership"
   | "sponsorship"
+  | "donation-enquiry"
   | "food-donation"
   | "resource-donation";
 

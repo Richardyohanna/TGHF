@@ -75,12 +75,13 @@ Email failure does not roll back a saved or published impact.
 
 ## Public form submissions
 
-The Contact, Partner, Sponsor, and resource-offer forms use the `submit-submission`
+The Contact, Partner, Sponsor, donation-enquiry, and resource-offer forms use the `submit-submission`
 Edge Function. It saves submissions before attempting Resend notification delivery.
 Public visitors cannot read or change submission records; authenticated administrators
 can read them through the `public.is_admin()` policy. No newsletter signup form currently
 uses the submissions endpoint. Sponsorship `estimatedAmount` and `currency` are stored
-as separate typed values in the existing `form_data` JSONB; no schema migration is needed.
+as separate typed values in the existing `form_data` JSONB. The donation enquiry
+uses the `donation-enquiry` submission type; apply its migration with `supabase db push`.
 
 Initialize and link the Supabase project if it has not already been linked, then apply
 the submissions table and rate-limit function migration and deploy the Edge Function.
@@ -126,12 +127,16 @@ supabase db push --local
 supabase functions serve --no-verify-jwt --env-file supabase/.env.local
 ```
 
-The function accepts five request types: contact, partnership, sponsorship,
-food-donation, and resource-donation. A per-browser request ID prevents duplicate
+The function accepts six request types: contact, partnership, sponsorship,
+donation-enquiry, food-donation, and resource-donation. Donation enquiries are emailed
+to the configured `ADMIN_EMAIL` contact inbox, with the donor email as Reply-To; a
+branded acknowledgement is sent to the donor. Payment checkout is temporarily not
+rendered in the public donation modal; the existing payment integration code remains
+available for later re-enabling. A per-browser request ID prevents duplicate
 records on retry, a honeypot rejects basic bots, and the function limits each source
 IP to five attempts per minute. Resend failures leave the database record intact and
-return `notificationSent: false`; the UI reports that distinction instead of claiming
-email delivery.
+return `notificationSent: false`; the donation form reports delivery failures instead
+of claiming success.
 
 ## 5. Password reset
 

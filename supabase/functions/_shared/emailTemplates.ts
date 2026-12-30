@@ -13,6 +13,7 @@ type SubmissionType =
   | "contact"
   | "partnership"
   | "sponsorship"
+  | "donation-enquiry"
   | "food-donation"
   | "resource-donation";
 
@@ -24,6 +25,7 @@ const submissionLabels: Record<SubmissionType, string> = {
   contact: "Contact Enquiry",
   partnership: "Partnership Enquiry",
   sponsorship: "Sponsorship Enquiry",
+  "donation-enquiry": "Donation Enquiry",
   "food-donation": "Food Donation Offer",
   "resource-donation": "Resource Donation Offer",
 };
@@ -32,6 +34,7 @@ const adminSubjects: Record<SubmissionType, string> = {
   contact: "New Contact Enquiry – TGHF Website",
   partnership: "New Partnership Enquiry – TGHF Website",
   sponsorship: "New Sponsorship Enquiry – TGHF Website",
+  "donation-enquiry": "New Donation Enquiry – TGHF",
   "food-donation": "New Food Donation Offer – TGHF",
   "resource-donation": "New Resource Donation Offer – TGHF",
 };
@@ -40,6 +43,7 @@ const visitorSubjects: Record<SubmissionType, string> = {
   contact: "We've received your message – The George Hopenest Foundation",
   partnership: "We've received your partnership enquiry – The George Hopenest Foundation",
   sponsorship: "We've received your sponsorship enquiry – The George Hopenest Foundation",
+  "donation-enquiry": "We've received your donation enquiry – The George Hopenest Foundation",
   "food-donation": "We've received your food donation offer – The George Hopenest Foundation",
   "resource-donation": "We've received your resource offer – The George Hopenest Foundation",
 };
@@ -51,11 +55,15 @@ const fieldLabels: Record<string, string> = {
   message: "Message",
   phone: "Phone",
   organisation: "Organisation",
+  organization: "Organization name",
   partnershipType: "Partnership type",
   foodSupplyMethod: "Food supply method",
   programme: "Programme",
   proposal: "Partnership proposal",
   supportType: "Support type",
+  donationType: "Donation type",
+  preferredCurrency: "Preferred donation currency",
+  proposedAmount: "Proposed donation amount",
   estimatedAmount: "Estimated sponsorship amount",
   currency: "Selected currency",
   amount: "Legacy estimated amount",
@@ -186,10 +194,14 @@ export function createSubmissionVisitorEmail(
   const subject = visitorSubjects[type];
   const heading = type === "contact"
     ? "Thank you for contacting TGHF"
+    : type === "donation-enquiry"
+    ? "Thank you for your donation enquiry"
     : type === "sponsorship"
     ? "Thank you for your sponsorship enquiry"
     : "Thank you for supporting TGHF";
-  const message = type === "contact"
+  const message = type === "donation-enquiry"
+    ? "Your donation enquiry has been received. Our team will review your message and contact you using the details provided. This is an enquiry only; no payment has been taken."
+    : type === "contact"
     ? "Your message has been received. The appropriate team will review your enquiry and respond as soon as possible."
     : `Your ${label} has been received. Thank you for your interest in supporting the work of The George Hopenest Foundation. The appropriate team will review your enquiry and respond as soon as possible.`;
   const estimatedAmount = type === "sponsorship"

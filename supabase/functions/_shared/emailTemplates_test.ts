@@ -71,6 +71,42 @@ Deno.test("sponsorship emails include the selected currency and clarify the enqu
   }
 });
 
+Deno.test("donation enquiry emails include all submitted details and TGHF acknowledgement", () => {
+  const fields = {
+    fullName: "Ada Example",
+    email: "ada@example.org",
+    phone: "08000000000",
+    organization: "Example Company",
+    donationType: "Corporate Sponsorship",
+    preferredCurrency: "USD",
+    proposedAmount: "250.50",
+    programme: "Education Support",
+    message: "<Please contact me.>",
+  };
+  const admin = createSubmissionAdminEmail(
+    "donation-enquiry",
+    fields.fullName,
+    fields.email,
+    fields,
+    "2026-12-30T12:00:00.000Z",
+    "https://tghf.example",
+  );
+  const visitor = createSubmissionVisitorEmail(
+    "donation-enquiry",
+    fields.fullName,
+    "https://tghf.example",
+    fields,
+  );
+
+  assert(admin.subject === "New Donation Enquiry – TGHF", "Admin subject should identify a donation enquiry.");
+  assert(admin.text.includes("Organization name: Example Company"), "Admin email should include the organization.");
+  assert(admin.text.includes("Preferred donation currency: USD"), "Admin email should include currency.");
+  assert(admin.text.includes("Proposed donation amount: 250.50"), "Admin email should include the proposed amount.");
+  assert(admin.html.includes("&lt;Please contact me.&gt;"), "Submitted message must be escaped in HTML.");
+  assert(visitor.subject.includes("donation enquiry"), "Donor acknowledgement subject should identify the enquiry.");
+  assert(visitor.text.includes("no payment has been taken"), "Acknowledgement must clarify that no payment was taken.");
+});
+
 Deno.test("sponsorship emails omit an amount when the optional field is empty", () => {
   const fields = {
     programme: "Supporting Education",
@@ -99,7 +135,7 @@ Deno.test("sponsorship emails omit an amount when the optional field is empty", 
 });
 
 Deno.test("all transactional email types use the shared public logo URL", () => {
-  const submissions = ["contact", "partnership", "sponsorship", "food-donation", "resource-donation"] as const;
+  const submissions = ["contact", "partnership", "sponsorship", "donation-enquiry", "food-donation", "resource-donation"] as const;
   const templates = submissions.flatMap((type) => [
     createSubmissionVisitorEmail(type, "Ada", "https://tghf.example"),
     createSubmissionAdminEmail(type, "Ada", "ada@example.org", { message: "Hello" }, "2026-12-18T12:00:00.000Z", "https://tghf.example"),

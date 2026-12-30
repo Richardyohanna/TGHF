@@ -174,54 +174,7 @@ const AboutUs = () => {
             </p>
             </div>
 
-            <section
-              aria-labelledby="organization-information-heading"
-              className="mx-auto mt-8 max-w-4xl rounded-2xl border border-primary-blue/15 bg-[#F3F8FC] p-5 text-left sm:p-7"
-            >
-              <h3
-                id="organization-information-heading"
-                className="text-lg font-bold text-primary-blue sm:text-xl"
-              >
-                Organization Information
-              </h3>
-              <dl className="mt-4 grid gap-4 text-sm sm:grid-cols-2 sm:text-base">
-                <div>
-                  <dt className="font-semibold text-slate-700">Organization</dt>
-                  <dd className="mt-1 text-slate-600">
-                    THE GEORGE HOPENEST FOUNDATION
-                  </dd>
-                </div>
-                <div>
-                  <dt className="font-semibold text-slate-700">
-                    Google for Nonprofits Charity ID
-                  </dt>
-                  <dd className="mt-1 font-bold text-primary-blue">8215579</dd>
-                </div>
-                <div>
-                  <dt className="font-semibold text-slate-700">
-                    Registration authority
-                  </dt>
-                  <dd className="mt-1 text-slate-600">
-                    Corporate Affairs Commission (CAC), Nigeria
-                  </dd>
-                </div>
-                <div>
-                  <dt className="font-semibold text-slate-700">
-                    Official website
-                  </dt>
-                  <dd className="mt-1">
-                    <a
-                      href="https://thegeorgehopenestfoundation.org"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="font-medium text-primary-blue underline underline-offset-2 hover:text-primary-green"
-                    >
-                      thegeorgehopenestfoundation.org
-                    </a>
-                  </dd>
-                </div>
-              </dl>
-            </section>
+
 
 
           </div>

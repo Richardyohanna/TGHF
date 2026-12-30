@@ -80,6 +80,55 @@ Deno.test("accepts the partnership and sponsorship form payloads", () => {
   assertEquals(sponsorship.ok, true);
 });
 
+Deno.test("validates donation enquiry choices and optional amount", () => {
+  const base = {
+    type: "donation-enquiry",
+    requestId,
+    fullName: "Ada Example",
+    email: "ada@example.org",
+    donationType: "Corporate Sponsorship",
+    preferredCurrency: "OTHER",
+    organization: "Example Company",
+    programme: "From Farm to School: Feed a Child",
+    proposedAmount: "250.50",
+    message: "Please share more information.",
+  };
+  const valid = validateSubmission(base);
+  assertEquals(valid.ok, true);
+  if (valid.ok) {
+    assertEquals(valid.value.fields.fullName, "Ada Example");
+    assertEquals(valid.value.fields.proposedAmount, "250.50");
+  }
+
+  for (const donationType of [
+    "Individual Donation",
+    "Corporate Sponsorship",
+    "Programme Sponsorship",
+    "General Support",
+  ]) {
+    assertEquals(validateSubmission({ ...base, donationType }).ok, true);
+  }
+  for (const preferredCurrency of ["NGN", "USD", "OTHER"]) {
+    assertEquals(validateSubmission({ ...base, preferredCurrency }).ok, true);
+  }
+  for (const programme of [
+    "From Farm to School: Feed a Child",
+    "Education Support",
+    "Women and Girls Empowerment",
+    "General Foundation Support",
+    "Other",
+  ]) {
+    assertEquals(validateSubmission({ ...base, programme }).ok, true);
+  }
+
+  assertEquals(validateSubmission({ ...base, donationType: "Unlisted option" }).ok, false);
+  assertEquals(validateSubmission({ ...base, preferredCurrency: "EUR" }).ok, false);
+  assertEquals(validateSubmission({ ...base, programme: "Unlisted programme" }).ok, false);
+  for (const proposedAmount of ["0", "-1", "1.234", "1e3", "1000000000000000"]) {
+    assertEquals(validateSubmission({ ...base, proposedAmount }).ok, false);
+  }
+});
+
 Deno.test("accepts numeric NGN and USD sponsorship amounts and an empty optional amount", () => {
   const base = {
     type: "sponsorship",
