@@ -164,21 +164,80 @@ function DonationEnquiryForm({ programme, onClose }: { programme?: string; onClo
         aria-labelledby="donation-platform-update-heading"
         className="mb-5 rounded-xl border border-blue-100 bg-blue-50 p-4 sm:p-5"
       >
-        <h3 id="donation-platform-update-heading" className="text-lg font-bold text-primary-blue sm:text-xl">
-          We Are Currently Updating Our Donation Platform
-        </h3>
-        <p className="mt-3 text-sm leading-relaxed text-slate-700 sm:text-base">
-          Thank you for your interest in supporting The George Hopenest Foundation.
-        </p>
-        <p className="mt-2 text-sm leading-relaxed text-slate-700 sm:text-base">
-          We are currently working on improving our donation and payment system to make contributing to our programmes easier and more secure.
-        </p>
-        <p className="mt-2 text-sm leading-relaxed text-slate-700 sm:text-base">
-          In the meantime, if you would like to support our work or make a donation, kindly complete the enquiry form below. A member of our team will contact you with the necessary information and guide you through the next steps.
-        </p>
-        <p className="mt-2 text-sm leading-relaxed text-slate-700 sm:text-base">
-          Thank you for your patience and for supporting our mission.
-        </p>
+
+        <div>
+          <h3
+            id="donation-platform-update-heading"
+            className="text-lg font-bold text-primary-blue sm:text-xl"
+          >
+            Support Our Mission Through Bank Transfer
+          </h3>
+
+          <p className="mt-3 text-sm leading-relaxed text-slate-700 sm:text-base">
+            Thank you for your interest in supporting The George Hopenest Foundation.
+            Your contribution helps us continue our programmes and make a meaningful
+            difference in the lives of those we serve.
+          </p>
+
+          <p className="mt-2 text-sm leading-relaxed text-slate-700 sm:text-base">
+            While we continue improving our online donation platform, you can make
+            a direct bank transfer using the official account details below.
+          </p>
+
+          <div className="mt-5 rounded-xl border border-slate-200 bg-slate-50 p-4">
+            <h4 className="text-base font-bold text-primary-blue">
+              Naira Account (NGN)
+            </h4>
+
+            <div className="mt-3 space-y-2 text-sm text-slate-700">
+              <p>
+                <strong>Bank Name:</strong> WEMA Bank
+              </p>
+              <p>
+                <strong>Account Name:</strong> THE GEORGE HOPENEST FOUNDATION
+              </p>
+              <p className="flex flex-wrap items-center gap-2">
+                <strong>Account Number:</strong>
+                <span className="font-bold tracking-wide">0128337477</span>
+              </p>
+            </div>
+          </div>
+
+          <div className="mt-4 rounded-xl border border-slate-200 bg-slate-50 p-4">
+            <h4 className="text-base font-bold text-primary-blue">
+              Dollar Account (USD)
+            </h4>
+
+            <div className="mt-3 space-y-2 text-sm text-slate-700">
+              <p>
+                <strong>Bank Name:</strong> WEMA Bank
+              </p>
+              <p>
+                <strong>Account Name:</strong> THE GEORGE HOPENEST FOUNDATION
+              </p>
+              <p className="flex flex-wrap items-center gap-2">
+                <strong>Account Number:</strong>
+                <span className="font-bold tracking-wide">0622274742</span>
+              </p>
+            </div>
+          </div>
+
+          <p className="mt-4 text-sm leading-relaxed text-slate-700 sm:text-base">
+            After making a transfer, kindly complete the enquiry form below and
+            include your payment details so our team can confirm and acknowledge
+            your donation.
+          </p>
+
+          <p className="mt-2 text-sm leading-relaxed text-slate-700 sm:text-base">
+            If you need assistance or additional information before making a
+            donation, please use the enquiry form below.
+          </p>
+
+          <p className="mt-3 text-sm font-medium leading-relaxed text-slate-700">
+            Thank you for your generosity and for supporting our mission.
+          </p>
+        </div>
+
       </section>
 
       <form onSubmit={submitForm} className="space-y-3 sm:space-y-4">
