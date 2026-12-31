@@ -18,6 +18,8 @@ import Roy from "../assets/optimized/images/tghf/dr-roy-habib.webp";
 import RoySmall from "../assets/optimized/images/tghf/dr-roy-habib-480.webp";
 import RoyMedium from "../assets/optimized/images/tghf/dr-roy-habib-960.webp";
 import Joshua from "../assets/tghf/images/joshua.jpeg";
+import sampson from "../assets/tghf/images/sampson.jpeg";
+import david from "../assets/tghf/images/David.jpeg";
 
 import type { TeamMember } from "../sections/AboutTeamSection";
 
@@ -160,9 +162,22 @@ const management: TeamMember[] = [
   },
   {
     id: "dave",
-    name: "Dave",
+    name: "David Olokor",
+    image: david,
     position: "Logistics Manager",
     displayPosition: "Logistics Manager",
+  },
+    {
+    id: "sampson-enejo",
+    name: "Sampson Enejo",
+    position: "Head of Grants & Resource Mobilization, The George Hopenest Foundation",
+    displayPosition: "Head of Grants & Resource Mobilization",
+    image: sampson,
+    bio: `Sampson brings over 13 years of professional experience spanning oil and gas, real estate, and business development, with expertise in grant development, donor engagement, and sustainable resource mobilization.
+
+          At The George Hopenest Foundation, he leads funding initiatives, develops compelling grant proposals, and strengthens donor relationships to support the Foundation’s long-term sustainability and programme delivery.
+
+          He is passionate about ethical fundraising, financial accountability, and translating ambitious programme goals into meaningful, measurable community impact.`
   },
   {
     id: "joshua-nwake",
