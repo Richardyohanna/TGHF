@@ -8,7 +8,7 @@ const socialPlatforms = [
 
   {
     name: "Instagram",
-    url: "https://www.instagram.com/tghf001",
+    url: "https://www.instagram.com/the.georgehopenestfoundation?cnvx=eWloODhqOHpiOTJj",
   },
   {
     name: "X",

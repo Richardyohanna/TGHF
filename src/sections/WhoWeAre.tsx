@@ -43,7 +43,7 @@ const socialPlatforms = [
   // },
   {
     name: "Instagram",
-    link: 'https://www.instagram.com/tghf001',
+    link: 'https://www.instagram.com/the.georgehopenestfoundation?cnvx=eWloODhqOHpiOTJj',
     icon: (
       <>
         <rect
